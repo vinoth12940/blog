@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="840" viewBox="0 0 1440 840">
+  <defs>
+    <linearGradient id="pipeGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#16243d"/>
+    </linearGradient>
+    <marker id="pArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="1440" height="840" fill="url(#pipeGrad)"/>
+
+  <text x="720" y="56" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="600" fill="#34d399" letter-spacing="4">ONE REQUEST, COMPARED STAGE BY STAGE</text>
+  <text x="720" y="104" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="36" font-weight="700" fill="#f8fafc">Production as the Verifier</text>
+  <text x="720" y="136" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15" fill="#94a3b8">The model runs once. Its output is replayed to both APIs, and every stage around the model call must match exactly.</text>
+
+  <!-- input path -->
+  <g font-family="Inter, Arial, sans-serif" text-anchor="middle">
+    <rect x="70" y="200" width="170" height="70" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>
+    <text x="155" y="228" font-size="14" font-weight="600" fill="#f8fafc">Request</text>
+    <text x="155" y="250" font-size="11.5" fill="#94a3b8">accepted or rejected</text>
+
+    <rect x="290" y="200" width="170" height="70" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="1.2"/>
+    <text x="375" y="228" font-size="14" font-weight="600" fill="#f8fafc">Validate + resolve</text>
+    <text x="375" y="250" font-size="11.5" fill="#94a3b8">settings, limits</text>
+
+    <rect x="510" y="200" width="170" height="70" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="1.2"/>
+    <text x="595" y="228" font-size="14" font-weight="600" fill="#f8fafc">Build prompt</text>
+    <text x="595" y="250" font-size="11.5" fill="#94a3b8">piece by piece</text>
+
+    <rect x="730" y="200" width="170" height="70" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="1.2"/>
+    <text x="815" y="228" font-size="14" font-weight="600" fill="#f8fafc">Tokenize</text>
+    <text x="815" y="250" font-size="11.5" fill="#94a3b8">input tokens</text>
+
+    <rect x="950" y="200" width="170" height="70" rx="10" fill="#1e293b" stroke="#34d399" stroke-width="1.2"/>
+    <text x="1035" y="228" font-size="14" font-weight="600" fill="#f8fafc">Safety classifiers</text>
+    <text x="1035" y="250" font-size="11.5" fill="#94a3b8">screening</text>
+
+    <rect x="1170" y="186" width="200" height="98" rx="12" fill="#231a33" stroke="#a78bfa" stroke-width="1.6"/>
+    <text x="1270" y="222" font-size="15" font-weight="700" fill="#a78bfa">Model</text>
+    <text x="1270" y="244" font-size="11.5" fill="#cbd5e1">runs ONCE &#8212; replies are</text>
+    <text x="1270" y="262" font-size="11.5" fill="#cbd5e1">nondeterministic</text>
+    <text x="1270" y="280" font-size="11.5" fill="#94a3b8">output replayed to Rust</text>
+  </g>
+  <g stroke="#475569" stroke-width="2">
+    <line x1="240" y1="235" x2="282" y2="235" marker-end="url(#pArrow)"/>
+    <line x1="460" y1="235" x2="502" y2="235" marker-end="url(#pArrow)"/>
+    <line x1="680" y1="235" x2="722" y2="235" marker-end="url(#pArrow)"/>
+    <line x1="900" y1="235" x2="942" y2="235" marker-end="url(#pArrow)"/>
+    <line x1="1120" y1="235" x2="1162" y2="235" marker-end="url(#pArrow)"/>
+  </g>
+
+  <!-- output path -->
+  <g font-family="Inter, Arial, sans-serif" text-anchor="middle">
+    <rect x="1170" y="330" width="200" height="70" rx="10" fill="#1e293b" stroke="#60a5fa" stroke-width="1.2"/>
+    <text x="1270" y="358" font-size="14" font-weight="600" fill="#f8fafc">Sort tokens</text>
+    <text x="1270" y="380" font-size="11.5" fill="#94a3b8">text / thinking / tool calls</text>
+
+    <rect x="880" y="330" width="220" height="70" rx="10" fill="#1e293b" stroke="#60a5fa" stroke-width="1.2"/>
+    <text x="990" y="358" font-size="14" font-weight="600" fill="#f8fafc">Stream to customer</text>
+    <text x="990" y="380" font-size="11.5" fill="#94a3b8">reply, token by token</text>
+
+    <rect x="610" y="330" width="200" height="70" rx="10" fill="#1e293b" stroke="#60a5fa" stroke-width="1.2"/>
+    <text x="710" y="358" font-size="14" font-weight="600" fill="#f8fafc">Count usage</text>
+    <text x="710" y="380" font-size="11.5" fill="#94a3b8">limits + billing, counted once</text>
+  </g>
+  <g stroke="#475569" stroke-width="2">
+    <line x1="1270" y1="284" x2="1270" y2="322" marker-end="url(#pArrow)"/>
+    <line x1="1162" y1="365" x2="1108" y2="365" marker-end="url(#pArrow)"/>
+    <line x1="872" y1="365" x2="818" y2="365" marker-end="url(#pArrow)"/>
+  </g>
+
+  <!-- checkpoint comparison band -->
+  <rect x="70" y="440" width="1300" height="120" rx="12" fill="#111418" stroke="#fbbf24" stroke-width="1.2"/>
+  <g font-family="Inter, Arial, sans-serif" text-anchor="middle">
+    <text x="720" y="470" font-size="15" font-weight="700" fill="#fbbf24">CHECKPOINTS: COMPARE PYTHON AND RUST AT EVERY STAGE, EXACT MATCH</text>
+    <text x="720" y="494" font-size="13.5" fill="#cbd5e1">Each step yields a comparable result: error or not, each prompt piece, tokens, verdicts, usage.</text>
+    <text x="720" y="516" font-size="13.5" fill="#cbd5e1">The first stage that differs localizes the bug. Diffs are recorded as <tspan font-weight="600" fill="#f8fafc">shape, never text</tspan></text>
+    <text x="720" y="534" font-size="13.5" fill="#cbd5e1">&#8212; customer requests and replies are never read by anyone.</text>
+    <text x="720" y="554" font-size="12.5" fill="#94a3b8">Fingerprint = step + piece + first diff byte + length delta &#8212; one bug, one fingerprint.</text>
+  </g>
+
+  <!-- example record -->
+  <g font-family="JetBrains Mono, monospace" text-anchor="start">
+    <rect x="70" y="590" width="620" height="190" rx="12" fill="#0d1117" stroke="#334155" stroke-width="1"/>
+    <text x="95" y="626" font-size="13" font-weight="600" fill="#94a3b8">Example diff record (values illustrative)</text>
+    <text x="95" y="656" font-size="13.5" fill="#e5e5e5">step:       build prompt</text>
+    <text x="95" y="680" font-size="13.5" fill="#e5e5e5">piece:      2</text>
+    <text x="95" y="704" font-size="13.5" fill="#e5e5e5">first diff: byte 17</text>
+    <text x="95" y="728" font-size="13.5" fill="#e5e5e5">python:     190 bytes</text>
+    <text x="95" y="752" font-size="13.5" fill="#e5e5e5">rust:       190 bytes</text>
+  </g>
+
+  <!-- example bug -->
+  <g font-family="Inter, Arial, sans-serif" text-anchor="start">
+    <rect x="720" y="590" width="650" height="190" rx="12" fill="#0d1117" stroke="#334155" stroke-width="1"/>
+    <text x="745" y="626" font-size="13" font-weight="600" fill="#94a3b8">A real difference the shadow caught</text>
+    <text x="745" y="656" font-size="13.5" fill="#e5e5e5">Python escapes characters such as emoji inside JSON</text>
+    <text x="745" y="678" font-size="13.5" fill="#e5e5e5">tool calls as text codes. Rust wrote them raw.</text>
+    <text x="745" y="704" font-size="13.5" fill="#cbd5e1">Result: prompts differed by a few bytes. The request still</text>
+    <text x="745" y="726" font-size="13.5" fill="#cbd5e1">succeeded, the model still answered &#8212; sometimes slightly</text>
+    <text x="745" y="748" font-size="13.5" fill="#cbd5e1">differently. No error was ever raised.</text>
+  </g>
+</svg>

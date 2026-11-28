@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="840" viewBox="0 0 1440 840">
+  <defs>
+    <linearGradient id="loopGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#16243d"/>
+    </linearGradient>
+    <marker id="lArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect width="1440" height="840" fill="url(#loopGrad)"/>
+
+  <text x="720" y="56" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="17" font-weight="600" fill="#a78bfa" letter-spacing="4">HOW THE FIXES ACTUALLY GOT MADE</text>
+  <text x="720" y="104" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="36" font-weight="700" fill="#f8fafc">Three Nested Verification Loops</text>
+  <text x="720" y="136" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="15" fill="#94a3b8">Fast inner loop for hypotheses, slower outer loop for production truth, memory loop so no correction is made twice.</text>
+
+  <!-- inner loop -->
+  <g font-family="Inter, Arial, sans-serif" text-anchor="middle">
+    <rect x="70" y="180" width="400" height="300" rx="14" fill="#1e293b" stroke="#34d399" stroke-width="1.4"/>
+    <text x="270" y="216" font-size="14" font-weight="700" fill="#34d399" letter-spacing="3">INNER LOOP &#183; SECONDS</text>
+    <text x="270" y="246" font-size="19" font-weight="700" fill="#f8fafc">Agent sandbox</text>
+    <text x="270" y="278" font-size="13" fill="#cbd5e1">Input check rebuilds both prompts locally:</text>
+    <text x="270" y="298" font-size="13" fill="#cbd5e1">under a second, no model call needed</text>
+    <text x="270" y="324" font-size="13" fill="#cbd5e1">Output check runs both versions against</text>
+    <text x="270" y="344" font-size="13" fill="#cbd5e1">a fake model with a scripted reply</text>
+    <text x="270" y="374" font-size="13" fill="#94a3b8">Agent sees only the fingerprint, writes its own</text>
+    <text x="270" y="394" font-size="13" fill="#94a3b8">reproduction, edits Rust until versions match,</text>
+    <text x="270" y="414" font-size="13" fill="#94a3b8">then adds a test that fails old and passes new</text>
+    <text x="270" y="448" font-size="13.5" font-weight="600" fill="#34d399">Wrong guesses cost seconds, not users</text>
+  </g>
+
+  <!-- seam -->
+  <g font-family="Inter, Arial, sans-serif" text-anchor="middle">
+    <rect x="510" y="255" width="200" height="150" rx="12" fill="#2a2317" stroke="#fbbf24" stroke-width="1.4"/>
+    <text x="610" y="288" font-size="13" font-weight="700" fill="#fbbf24" letter-spacing="2">THE SEAM</text>
+    <text x="610" y="316" font-size="16" font-weight="700" fill="#f8fafc">Human review</text>
+    <text x="610" y="342" font-size="12.5" fill="#cbd5e1">Engineers review proposed fixes</text>
+    <text x="610" y="362" font-size="12.5" fill="#cbd5e1">in Slack before anything deploys</text>
+    <text x="610" y="388" font-size="12" fill="#94a3b8">Rejected the web-search shortcut:</text>
+    <text x="610" y="406" font-size="12" fill="#94a3b8">matching output, throwaway code</text>
+  </g>
+
+  <!-- outer loop -->
+  <g font-family="Inter, Arial, sans-serif" text-anchor="middle">
+    <rect x="750" y="180" width="400" height="300" rx="14" fill="#1e293b" stroke="#60a5fa" stroke-width="1.4"/>
+    <text x="950" y="216" font-size="14" font-weight="700" fill="#60a5fa" letter-spacing="3">OUTER LOOP &#183; PRODUCTION</text>
+    <text x="950" y="246" font-size="19" font-weight="700" fill="#f8fafc">Shadowed live traffic</text>
+    <text x="950" y="278" font-size="13" fill="#cbd5e1">Fix deploys; builds with and without it</text>
+    <text x="950" y="298" font-size="13" fill="#cbd5e1">are compared on real requests</text>
+    <text x="950" y="324" font-size="13" fill="#cbd5e1">Requests grouped by kind: model, prompt</text>
+    <text x="950" y="344" font-size="13" fill="#cbd5e1">caching, tools, extended thinking</text>
+    <text x="950" y="374" font-size="13" fill="#94a3b8">Is the bug&#8217;s fingerprint gone from the</text>
+    <text x="950" y="394" font-size="13" fill="#94a3b8">new build? If not, back to the inner</text>
+    <text x="950" y="414" font-size="13" fill="#94a3b8">loop with better evidence</text>
+    <text x="950" y="448" font-size="13.5" font-weight="600" fill="#60a5fa">Catches what the sandbox misconfigured</text>
+  </g>
+
+  <!-- coordinator strip -->
+  <g font-family="Inter, Arial, sans-serif" text-anchor="middle">
+    <rect x="1190" y="180" width="180" height="300" rx="14" fill="#1e293b" stroke="#64748b" stroke-width="1.2"/>
+    <text x="1280" y="212" font-size="13" font-weight="700" fill="#cbd5e1" letter-spacing="2">COORDINATOR</text>
+    <text x="1280" y="240" font-size="12.5" fill="#cbd5e1">Groups diff records</text>
+    <text x="1280" y="260" font-size="12.5" fill="#cbd5e1">every 10&#8211;30 minutes</text>
+    <text x="1280" y="290" font-size="12.5" fill="#cbd5e1">One worker agent per</text>
+    <text x="1280" y="310" font-size="12.5" fill="#cbd5e1">new kind of record</text>
+    <text x="1280" y="340" font-size="12.5" fill="#cbd5e1">One Slack thread per</text>
+    <text x="1280" y="360" font-size="12.5" fill="#cbd5e1">worker, humans follow</text>
+    <text x="1280" y="390" font-size="12.5" fill="#cbd5e1">and steer in place</text>
+    <text x="1280" y="426" font-size="12" fill="#94a3b8">One common bug can</text>
+    <text x="1280" y="444" font-size="12" fill="#94a3b8">fill hundreds of</text>
+    <text x="1280" y="462" font-size="12" fill="#94a3b8">thousands of records</text>
+  </g>
+
+  <!-- memory loop band -->
+  <g font-family="Inter, Arial, sans-serif" text-anchor="start">
+    <rect x="70" y="510" width="1300" height="150" rx="14" fill="#231a33" stroke="#a78bfa" stroke-width="1.4"/>
+    <text x="100" y="546" font-size="14" font-weight="700" fill="#a78bfa" letter-spacing="3">MEMORY LOOP &#183; CORRECTIONS BECOME INFRASTRUCTURE</text>
+    <text x="100" y="576" font-size="13.5" fill="#cbd5e1">&#8220;Port exactly what Python did&#8221; &#8212; one engineer&#8217;s correction became a rule; an agent then found <tspan font-weight="600" fill="#f8fafc">seven more places</tspan> the port relied on a guess.</text>
+    <text x="100" y="602" font-size="13.5" fill="#cbd5e1">June: one agent processed ~60 review comments, grouped recurring problems, and proposed the rules that landed in CLAUDE.md.</text>
+    <text x="100" y="628" font-size="13.5" fill="#cbd5e1">Lessons hardened into permanent checks: drift-detecting tests, lints for flagged patterns, and a merge check requiring any Python change to carry a matching Rust change.</text>
+  </g>
+
+  <!-- flow arrows between loops -->
+  <g stroke="#94a3b8" stroke-width="2">
+    <line x1="470" y1="300" x2="502" y2="300" marker-end="url(#lArrow)"/>
+    <line x1="710" y1="300" x2="742" y2="300" marker-end="url(#lArrow)"/>
+    <line x1="1150" y1="300" x2="1182" y2="300" marker-end="url(#lArrow)"/>
+  </g>
+
+  <text x="720" y="712" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="14.5" fill="#e5e5e5">Each loop can catch what the one inside it misses. Humans moved to the seam first, then to the edge: writing the rules agents work within.</text>
+  <text x="720" y="748" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="12" fill="#64748b">Source: Anthropic Engineering, &#8220;Migrating our Messages API to Rust&#8221; &#8212; November 25, 2026</text>
+</svg>

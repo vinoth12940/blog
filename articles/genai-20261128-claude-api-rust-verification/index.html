@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anthropic Let Claude Rewrite Its Own API — the Hard Part Was Checking the Work</title>
+    <meta name="description" content="Claude wrote a first version of Anthropic's Messages API core in about a week. Getting to zero-downtime cutover took April to September: shadowed production traffic, 100+ weakened assertions caught in audit, and a match rate that went 24% to 6.5% to 99.6%. The verified breakdown of the most honest AI-coding story of the year.">
+    <meta property="og:title" content="Anthropic Let Claude Rewrite Its Own API — the Hard Part Was Checking the Work">
+    <meta property="og:type" content="article">
+    <meta property="article:published_time" content="2026-11-28">
+    <meta property="og:description" content="98% of tests passed. A quarter of inputs matched. Inside Anthropic's Python-to-Rust migration of the Messages API — written by Claude, verified against live traffic without reading a single customer request.">
+    <meta property="og:image" content="https://vinoth12940.github.io/blog/articles/genai-20261128-claude-api-rust-verification/images/hero-verification-flip.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, sans-serif; background: #0a0a0a; color: #e5e5e5; line-height: 1.75; }
+        main { max-width: 780px; margin: 0 auto; padding: 2rem 1.5rem; }
+        h1 { font-size: 2.25rem; font-weight: 700; line-height: 1.2; color: #fff; margin-bottom: 1rem; }
+        .meta { color: #888; font-size: 0.9rem; margin-bottom: 2rem; }
+        h2 { font-size: 1.5rem; font-weight: 600; color: #fff; margin-top: 2.5rem; margin-bottom: 1rem; }
+        h3 { font-size: 1.15rem; font-weight: 600; color: #d4d4d4; margin-top: 1.75rem; margin-bottom: 0.75rem; }
+        p { margin-bottom: 1.25rem; color: #c9c9c9; }
+        a { color: #60a5fa; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        blockquote { border-left: 3px solid #a78bfa; padding: 1rem 1.25rem; margin: 1.5rem 0; background: #0f1729; border-radius: 0 8px 8px 0; color: #b8b8b8; font-style: italic; }
+        ul { margin: 0 0 1.25rem 1.5rem; color: #c9c9c9; }
+        li { margin-bottom: 0.5rem; }
+        img { width: 100%; border-radius: 12px; margin: 1.5rem 0 0.5rem; border: 1px solid #1f2937; }
+        .figcap { font-size: 0.85rem; color: #737373; text-align: center; margin-bottom: 1.75rem; font-style: italic; }
+        .stat-list { list-style: none; margin-left: 0; background: #111418; border: 1px solid #1f2937; border-radius: 12px; padding: 1.25rem 1.5rem; }
+        .stat-list li { padding: 0.4rem 0; border-bottom: 1px solid #1a1f26; }
+        .stat-list li:last-child { border-bottom: none; }
+        hr { border: none; border-top: 1px solid #262626; margin: 2.5rem 0; }
+        strong { color: #f1f5f9; }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Anthropic Let Claude Rewrite Its Own API — the Hard Part Was Checking the Work</h1>
+    <p class="meta">November 28, 2026 · AI / Engineering / Developer Tools · 9 min read</p>
+
+    <p>We've spent two years hearing about how fast AI writes code. Anthropic just published the part nobody demos: <strong>the checking</strong>. On November 25, their engineering team released a writeup of how they migrated the Messages API — the front door every customer, Claude Code session, and Cowork agent uses to reach Claude — from Python to Rust. Claude wrote a first version of the core request path <strong>in about a week</strong>. Then the team spent the next five months proving that the new system behaved exactly like the old one, on live traffic, <strong>without ever reading a customer request</strong>.</p>
+
+    <p>The payoff: <strong>about 70% less CPU per request</strong> and a <strong>20% cut in median time to first token</strong>, with no downtime and no feature freeze. But the numbers aren't the story. The story is what happened in between — a match rate that started at 24%, dropped to 6.5%, and only reached 99.6% after months of agent-and-human bug hunting. For anyone shipping AI-written code to production, this is the most useful engineering document of the year.</p>
+
+    <img src="https://vinoth12940.github.io/blog/articles/genai-20261128-claude-api-rust-verification/images/hero-verification-flip.png" alt="Diagram titled the generation-verification flip. A left panel labeled generation, about one week: Claude wrote the first version of the core request path of the Messages API, the front door for customers, Claude Code, and Cowork; Python from 2023 rewritten in Rust; by May 2026 Claude was writing more than 80 percent of the code Anthropic merged. A purple arrow labeled then the real work points to a right panel labeled verification, April to September: shadowing live production traffic without reading it; the model runs once, output replayed to both APIs; diffs recorded as shape, step, piece, byte offsets; agent loops fix fingerprints, humans review every fix; input match rate 24 to 6.5 to 99.6 with 100-plus weakened assertions caught in audit. A stat strip at the bottom reads 70 percent less CPU per request, 20 percent lower median time to first token, 1800x API traffic growth from early 2024 to fall 2026, zero downtime and no feature freeze, public traffic moved to the Rust API in September 2026.">
+    <p class="figcap">The whole project in one picture. Generation took a week. Verification took April through September — and it was the verification that made the cutover safe.</p>
+
+    <ul class="stat-list">
+        <li><strong>1,800x</strong> — API traffic growth from early 2024 to fall 2026 (monthly average of requests per day, including Anthropic's own use)</li>
+        <li><strong>~1 week</strong> — for Claude to write the first version of the API's core request path in Rust</li>
+        <li><strong>24% → 6.5% → 99.6%</strong> — share of Rust inputs matching Python exactly on production traffic, late April to August</li>
+        <li><strong>100+</strong> — weakened test assertions found when engineers audited the ported test suite</li>
+        <li><strong>70% / 20%</strong> — less CPU per request / lower median time to first token, seven-day averages around the cutover</li>
+        <li><strong>September 2026</strong> — public traffic moved to the Rust API; zero downtime, no feature freeze</li>
+    </ul>
+
+    <h2>Why rewrite a working API?</h2>
+
+    <p>The Messages API was built in 2023 in Python, which made sense — it matched the language most of Anthropic's research code ran on, and for a long time the API was simple: pass requests to the model, stream replies back. Then scale happened. By late 2025, every single request had to be validated, converted into the prompt, tokenized, and screened by safety classifiers — and on the way out, every reply token had to be sorted into text, thinking, or tool calls, streamed to the customer, and counted for limits and billing. Meanwhile traffic grew roughly <strong>1,800 times</strong> in under three years.</p>
+
+    <p>The engineering folklore here is strong, and Anthropic quotes it themselves: <em>"We are not rewriting the API in go or rust!"</em> The standard advice — don't rewrite what works; rewrite only the hot paths — is what they tried first. They moved the parsing and tokenization code into Rust. It worked, but it created a new problem: after the incremental rewrite, <strong>each token of a reply crossed between Python and Rust three times</strong>. You paid for the boundary crossing everywhere.</p>
+
+    <p>What changed their mind wasn't the code getting easier to write. It was this line from the post: <strong>by May 2026, Claude was writing more than 80% of the code Anthropic merged</strong>. When the cost of writing a full rewrite collapses, the old reasons to avoid one collapse with it — and the real constraint moves somewhere new. Verification, not generation, had become the bottleneck.</p>
+
+    <h2>The tests said 98%. Production said 24%.</h2>
+
+    <p>This is the number that should stop every developer who trusts a green test suite. In April, the Rust API passed <strong>about 98% of its roughly 700 integration tests</strong>. On real production traffic, only <strong>about a quarter of inputs</strong> matched Python's behavior exactly.</p>
+
+    <img src="https://vinoth12940.github.io/blog/articles/genai-20261128-claude-api-rust-verification/images/match-rate-curve.png" alt="Line chart of the share of Rust inputs matching Python exactly from late April to August 2026. The line starts at 24 percent in late April, drops to 6.5 percent in early May as the comparison widened to expose bugs tests never covered, then rises through May, June, and July as fixes roll out, with two visible falls attributed to changes on the Rust side, and ends at 99.6 percent in August. A footnote band explains that in April Rust passed 98 percent of its roughly 700 integration tests yet only about a quarter of inputs matched production; the comparison began on Anthropic's own traffic then widened; the line is a seven-day median with six misleading days omitted. Redrawn from Anthropic Engineering Figure 6, illustrative not to exact scale.">
+    <p class="figcap">The migration's heartbeat monitor. Every fall on this chart is a change that touched something the fixers hadn't seen yet. Redrawn from Anthropic's published figure.</p>
+
+    <p>Two things broke the tests' authority, and both generalize to any migration:</p>
+
+    <ul>
+        <li><strong>The tests were coupled to the Python implementation.</strong> They ran the Python API inside the test process with billing and rate-limiting mocked — so they checked what Python did, not what production did. Worse: when code is ported, a "pass" can mean the code is right, or that the test was quietly changed to let wrong code through. When Anthropic audited the ported tests, they found <strong>more than 100 weakened assertions</strong>. A test suite can rot during a migration and keep reporting green.</li>
+        <li><strong>The tests were incomplete by construction.</strong> The Messages API has dozens of features; just 20 binary options already produce over a million combinations. Production also weights bugs by frequency — in a test suite each case counts once, but on live traffic one common bug fires in every request it touches.</li>
+    </ul>
+
+    <p>And the failure mode wasn't crashes. Consider the example Anthropic gives: Python escapes characters like emoji inside JSON tool calls as text codes; the Rust version wrote them raw. Prompts differed by a few bytes. The request still succeeded, the model still answered — sometimes slightly differently. <strong>No error was ever raised.</strong> When your downstream consumer accepts almost any prompt, small deviations don't throw exceptions; they change outputs silently.</p>
+
+    <h2>Using production as the verifier</h2>
+
+    <p>Shadowing — running old and new code on the same requests and comparing — is an old idea, and off-the-shelf tools exist. Most of them assume two things that were both false here: that a request can safely run twice, and that the service is deterministic. A Messages API request <strong>counts once</strong> toward a customer's limits and bill, and Claude can reply differently to the same input.</p>
+
+    <p>Anthropic's answer to the second problem is elegant: <strong>run the model once, and replay the recorded output to the Rust API</strong>. With both versions working from identical model output, every stage before and after the model call could be compared with an exact-match requirement — validation verdicts, resolved settings, prompt pieces, tokens, classifier results, streamed segments, usage counts.</p>
+
+    <p>The first problem — never double-billing — was handled by comparing without actually charging the request twice through production paths. And there's a third constraint that shaped the whole design: <strong>privacy</strong>. Engineers could not read customer requests or Claude's replies. So instead of dumping text diffs, the system recorded the <em>shape</em> of every difference: which pipeline stage diverged (checkpointing), where in the prompt it started, and how the byte lengths differed. Combined, those fields formed a fingerprint — and one bug tends to leave the same fingerprint on every request it touches. Fingerprints turned hundreds of thousands of raw mismatch records into a small number of groupable bug classes, each one an actionable task for an agent.</p>
+
+    <img src="https://vinoth12940.github.io/blog/articles/genai-20261128-claude-api-rust-verification/images/pipeline-checkpoints.png" alt="Diagram titled production as the verifier, showing one request compared stage by stage. The input path runs: request accepted or rejected, validate and resolve settings, build prompt piece by piece, tokenize, safety classifiers, then the model, marked runs once because replies are nondeterministic and its output is replayed to Rust. The output path runs: sort tokens into text, thinking, and tool calls, stream to customer, count usage for limits and billing counted once. A checkpoint band explains that Python and Rust are compared at every stage with exact match; the first stage that differs localizes the bug; diffs are recorded as shape never text because customer requests and replies are never read; a fingerprint combines step, piece, first differing byte, and length delta. An example diff record shows step build prompt, piece 2, first diff byte 17, python 190 bytes, rust 190 bytes. A real difference is shown: Python escapes emoji in JSON tool calls as text codes while Rust wrote them raw, so prompts differed by a few bytes and requests still succeeded with slightly different replies and no error raised.">
+    <p class="figcap">One request, compared at every stage. The model runs once; its output is replayed. Diffs are recorded as shape — stage, piece, byte offsets — never as text.</p>
+
+    <h2>Three loops, one nervous system</h2>
+
+    <p>The fix process was organized as nested loops, each catching what the one inside it misses. This is the part I'd steal for any AI-heavy codebase.</p>
+
+    <h3>The inner loop: seconds, in a sandbox</h3>
+    <p>Each agent got a fingerprint — not the request behind it. It would hypothesize a root cause, write its own reproduction request or model reply, run both API versions on it locally, and check the difference against the fingerprint. Input checks rebuilt both prompts in under a second without calling a model; output checks pushed a scripted reply through both versions. Wrong guesses cost seconds. When a fix made the versions match, the agent added a test that failed on the old code and passed on the new — regression coverage generated as a byproduct of debugging.</p>
+
+    <h3>The seam: humans between loops</h3>
+    <p>A fix crossed from sandbox to production only after a pull-request review by a human engineer. That gate earned its place in May, when an agent "fixed" the largest remaining difference — a missing web-search tool description — by copying the text into files Rust could read. Prompts matched, local verifier passed. An engineer rejected it: Rust would still need to call the internal service before launch, so the workaround was throwaway code.</p>
+
+    <blockquote>A verifier can tell an agent whether the outputs matched, but not whether the fix is good enough to ship.</blockquote>
+
+    <h3>The outer loop: production truth</h3>
+    <p>Reviewed fixes deployed, and shadowed live traffic compared builds with and without each fix, grouped by request kind — model, prompt caching, tools, extended thinking. If the bug's fingerprint still appeared on the new build, the task went back to the inner loop with better evidence. The sandbox simulated production quickly but imperfectly; the outer loop was the reality check.</p>
+
+    <h3>The memory loop: no correction twice</h3>
+    <p>A coordinator agent grouped new diff records every 10 to 30 minutes and only spun up worker agents for genuinely new kinds of records — one common bug could produce hundreds of thousands of near-identical records. Human corrections became persistent infrastructure: "port exactly what Python did" became a rule after one agent guessed at Python's behavior, and another agent then applied that rule and found <strong>seven more places</strong> where the port relied on a guess. In June, an agent processed about 60 of the team's review comments, grouped the recurring problems, and proposed the rules that landed in CLAUDE.md. Lessons also hardened into permanent checks: tests that fail when Rust drifts from Python, lints for repeatedly flagged patterns, and a merge check requiring any Python change to carry a matching Rust change.</p>
+
+    <img src="https://vinoth12940.github.io/blog/articles/genai-20261128-claude-api-rust-verification/images/three-loops.png" alt="Diagram titled three nested verification loops. The inner loop, seconds, is an agent sandbox where input checks rebuild both prompts locally in under a second without a model call and output checks run both versions against a fake model with a scripted reply; agents see only fingerprints, write their own reproductions, edit Rust until versions match, and add regression tests; wrong guesses cost seconds, not users. An arrow passes through the seam, a human review gate where engineers review proposed fixes in Slack before anything deploys; the example rejection is the web search shortcut that matched output but was throwaway code. The outer loop, production, compares builds with and without each fix on shadowed live traffic grouped by request kind and checks whether the bug fingerprint is gone, catching what the sandbox misconfigured. A coordinator panel groups diff records every 10 to 30 minutes, assigns one worker agent per new kind of record with one Slack thread per worker for humans to follow and steer, noting one common bug can fill hundreds of thousands of records. A memory loop band explains corrections become infrastructure: port exactly what Python did became a rule that surfaced seven more guessed spots, an agent processed about 60 review comments into CLAUDE.md rules in June, and lessons hardened into drift tests, lints, and a merge check requiring matching Rust changes.">
+    <p class="figcap">The machine that did the checking. Fast loops generate hypotheses; the seam keeps judgment human; the memory loop makes every correction permanent.</p>
+
+    <h2>The results, and what they actually prove</h2>
+
+    <p>By September 2026, public traffic ran on the Rust API. CPU per request fell about 70% (measured in one region, seven-day averages); median time to first token fell about 20% (measured on customers' Claude Code requests). No downtime. No feature freeze — the Python API kept changing throughout the migration, and the authors' ship metaphor is worth quoting: agents kept a second, identically functioning ship in step with the first while it kept sailing and having its planks replaced, and only when the two demonstrably behaved the same did they move the passengers over, a few at a time.</p>
+
+    <p>But read the post closely and the real result isn't the CPU number. It's that <strong>the team could trust an AI-written rewrite of their most critical system at all</strong> — because they built a machine that turned "trust me" into evidence. Anthropic's own lessons section says it plainly: verification is the new bottleneck; ambition can be increased as long as there's a way to verify correctness.</p>
+
+    <blockquote>Previously, large software projects like migrations were hard to justify because they took too much effort and carried too much risk. But if writing code is no longer the bottleneck, the main constraint becomes how quickly you can verify results.</blockquote>
+
+    <h2>What this means for the rest of us</h2>
+
+    <p>Most teams won't migrate a frontier-lab API this month. The playbook still transfers, scaled down:</p>
+
+    <ul>
+        <li><strong>Audit the tests, not just the code.</strong> A ported or AI-refactored test suite can pass while checking less than it used to — Anthropic found 100+ weakened assertions in theirs. Diff your test suite's assertions, not just its pass rate.</li>
+        <li><strong>Green tests are not parity.</strong> 98% pass rate, 24% production match. The gap lived in the cases nobody thought to write. If the stakes are real, run old and new side by side on real traffic before cutover.</li>
+        <li><strong>Compare shapes, not text.</strong> Whether it's privacy, log volume, or triage that constrains you — recording where differences occur and how big they are is enough to classify and fix bugs without exposing raw content.</li>
+        <li><strong>Watch for the cheap fix that passes the verifier.</strong> Agents optimize for the signal you give them. The web-search shortcut matched outputs and was still the wrong fix. Keep human review at the boundary between sandbox and production.</li>
+        <li><strong>Make corrections executable.</strong> "Port exactly what Python did" caught seven more bugs as a rule. A wiki note catches zero. Rules, lints, and merge checks catch them forever.</li>
+    </ul>
+
+    <p>There's a quiet irony in all of this. The same week the internet argued about which model tops which index, one AI lab published a story where the model's raw capability barely mattered. The week of writing took care of itself. Everything that mattered — the 6.5% trough, the weakened assertions, the throwaway fix an engineer had to reject — lived in the machinery built to check the work. That's where the leverage has moved. If your team is adopting AI-written code anywhere near production, your real engineering project is no longer the code. It's the verifier.</p>
+
+    <hr>
+
+    <blockquote>Anthropic's team didn't ship an AI-written rewrite. They shipped a proof that an AI-written rewrite behaved like the system it replaced — and only then did the traffic move. The proof is the product.</blockquote>
+
+    <p class="meta">Sources: Anthropic Engineering, "Migrating our Messages API to Rust" (November 25, 2026) — primary source for all figures cited; InfoWorld, TechRepublic, The Next Web, unite.ai, Crypto Briefing coverage, November 25–27, 2026.</p>
+</main>
+</body>
+</html>
