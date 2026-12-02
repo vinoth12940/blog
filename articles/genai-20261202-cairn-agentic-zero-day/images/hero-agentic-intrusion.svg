@@ -32,23 +32,23 @@
   </g>
 
   <line x1="160" y1="338" x2="140" y2="376" stroke="#64748b" stroke-width="1" marker-end="url(#arrow)"/>
-  <line x1="340" y1="338" x2="340" y2="376" stroke="#64748b" stroke-width="1" marker-end="url(#arrow)"/>
-  <line x1="520" y1="338" x2="540" y2="376" stroke="#64748b" stroke-width="1" marker-end="url(#arrow)"/>
+  <line x1="340" y1="338" x2="345" y2="376" stroke="#64748b" stroke-width="1" marker-end="url(#arrow)"/>
+  <line x1="520" y1="338" x2="550" y2="376" stroke="#64748b" stroke-width="1" marker-end="url(#arrow)"/>
 
   <g>
-    <rect x="60" y="384" width="160" height="64" rx="8" fill="#1e1e2e" stroke="#475569" stroke-width="0.8"/>
+    <rect x="50" y="384" width="180" height="64" rx="8" fill="#1e1e2e" stroke="#475569" stroke-width="0.8"/>
     <text x="140" y="406" text-anchor="middle" font-size="13" font-weight="500" fill="#cbd5e1" dominant-baseline="central">Redis server</text>
-    <text x="140" y="426" text-anchor="middle" font-size="11" fill="#64748b" dominant-baseline="central">16+ hrs of attempts — failed</text>
+    <text x="140" y="426" text-anchor="middle" font-size="11" fill="#64748b" dominant-baseline="central">16+ hrs — failed</text>
   </g>
   <g>
-    <rect x="260" y="384" width="160" height="64" rx="8" fill="#1e1e2e" stroke="#475569" stroke-width="0.8"/>
-    <text x="340" y="406" text-anchor="middle" font-size="13" font-weight="500" fill="#cbd5e1" dominant-baseline="central">GPU server</text>
-    <text x="340" y="426" text-anchor="middle" font-size="11" fill="#64748b" dominant-baseline="central">6+ hrs, 30K guesses — failed</text>
+    <rect x="255" y="384" width="180" height="64" rx="8" fill="#1e1e2e" stroke="#475569" stroke-width="0.8"/>
+    <text x="345" y="406" text-anchor="middle" font-size="13" font-weight="500" fill="#cbd5e1" dominant-baseline="central">GPU server</text>
+    <text x="345" y="426" text-anchor="middle" font-size="11" fill="#64748b" dominant-baseline="central">6+ hrs, 30K guesses — failed</text>
   </g>
   <g>
-    <rect x="460" y="384" width="160" height="64" rx="8" fill="#2b1d15" stroke="#D85A30" stroke-width="1"/>
-    <text x="540" y="406" text-anchor="middle" font-size="13" font-weight="500" fill="#F5C4B3" dominant-baseline="central">Medical imaging app</text>
-    <text x="540" y="426" text-anchor="middle" font-size="11" fill="#F0997B" dominant-baseline="central">11 min to zero-day — breached</text>
+    <rect x="460" y="384" width="180" height="64" rx="8" fill="#2b1d15" stroke="#D85A30" stroke-width="1"/>
+    <text x="550" y="406" text-anchor="middle" font-size="13" font-weight="500" fill="#F5C4B3" dominant-baseline="central">Medical imaging app</text>
+    <text x="550" y="426" text-anchor="middle" font-size="11" fill="#F0997B" dominant-baseline="central">zero-day in 11 min</text>
   </g>
 
   <line x1="540" y1="448" x2="400" y2="486" stroke="#D85A30" stroke-width="1" marker-end="url(#arrow)"/>

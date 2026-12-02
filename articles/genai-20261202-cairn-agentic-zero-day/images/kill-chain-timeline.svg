@@ -51,6 +51,6 @@
 
   <g>
     <rect x="60" y="740" width="560" height="44" rx="8" fill="#1e1e2e" stroke="#334155" stroke-width="0.8" stroke-dasharray="4 3"/>
-    <text x="340" y="762" text-anchor="middle" font-size="12" fill="#94a3b8" dominant-baseline="central">Before this target: 16+ hours of failed Redis exploits, 6+ hours of failed credential guessing</text>
+    <text x="340" y="762" text-anchor="middle" font-size="12" fill="#94a3b8" dominant-baseline="central">Before this: 16+ hrs of failed Redis exploits, 6+ hrs of failed credential guessing</text>
   </g>
 </svg>
