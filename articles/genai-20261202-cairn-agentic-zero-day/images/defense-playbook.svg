@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="760" viewBox="0 0 680 760" font-family="Inter, DejaVu Sans, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#64748b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="680" height="760" fill="#0f172a"/>
+  <text x="340" y="46" text-anchor="middle" font-size="18" font-weight="700" fill="#f1f5f9">Hardening against agent-speed attacks</text>
+  <text x="340" y="68" text-anchor="middle" font-size="12" fill="#94a3b8">Every stage of the Cairn intrusion maps to a control you can ship this week</text>
+
+  <text x="195" y="96" text-anchor="middle" font-size="13" font-weight="600" fill="#F0997B">Attack stage</text>
+  <text x="485" y="96" text-anchor="middle" font-size="13" font-weight="600" fill="#5DCAA5">Control</text>
+
+  <g>
+    <rect x="60" y="110" width="270" height="52" rx="8" fill="#2b1d15" stroke="#D85A30" stroke-width="0.8"/>
+    <text x="195" y="136" text-anchor="middle" font-size="12" fill="#F5C4B3" dominant-baseline="central">Breadth-first endpoint probing</text>
+    <line x1="334" y1="136" x2="346" y2="136" stroke="#64748b" stroke-width="1" marker-end="url(#arrow)"/>
+    <rect x="350" y="110" width="270" height="52" rx="8" fill="#12291f" stroke="#1D9E75" stroke-width="0.8"/>
+    <text x="485" y="136" text-anchor="middle" font-size="12" fill="#9FE1CB" dominant-baseline="central">Alert on enumeration bursts</text>
+  </g>
+  <g>
+    <rect x="60" y="182" width="270" height="52" rx="8" fill="#2b1d15" stroke="#D85A30" stroke-width="0.8"/>
+    <text x="195" y="208" text-anchor="middle" font-size="12" fill="#F5C4B3" dominant-baseline="central">Path traversal in upload param</text>
+    <line x1="334" y1="208" x2="346" y2="208" stroke="#64748b" stroke-width="1" marker-end="url(#arrow)"/>
+    <rect x="350" y="182" width="270" height="52" rx="8" fill="#12291f" stroke="#1D9E75" stroke-width="0.8"/>
+    <text x="485" y="208" text-anchor="middle" font-size="12" fill="#9FE1CB" dominant-baseline="central">Normalize upload filenames</text>
+  </g>
+  <g>
+    <rect x="60" y="254" width="270" height="52" rx="8" fill="#2b1d15" stroke="#D85A30" stroke-width="0.8"/>
+    <text x="195" y="280" text-anchor="middle" font-size="12" fill="#F5C4B3" dominant-baseline="central">Hours of known-CVE grinding</text>
+    <line x1="334" y1="280" x2="346" y2="280" stroke="#64748b" stroke-width="1" marker-end="url(#arrow)"/>
+    <rect x="350" y="254" width="270" height="52" rx="8" fill="#12291f" stroke="#1D9E75" stroke-width="0.8"/>
+    <text x="485" y="280" text-anchor="middle" font-size="12" fill="#9FE1CB" dominant-baseline="central">Patch cadence + advisory feed</text>
+  </g>
+  <g>
+    <rect x="60" y="326" width="270" height="52" rx="8" fill="#2b1d15" stroke="#D85A30" stroke-width="0.8"/>
+    <text x="195" y="352" text-anchor="middle" font-size="12" fill="#F5C4B3" dominant-baseline="central">30,000 credential guesses</text>
+    <line x1="334" y1="352" x2="346" y2="352" stroke="#64748b" stroke-width="1" marker-end="url(#arrow)"/>
+    <rect x="350" y="326" width="270" height="52" rx="8" fill="#12291f" stroke="#1D9E75" stroke-width="0.8"/>
+    <text x="485" y="352" text-anchor="middle" font-size="12" fill="#9FE1CB" dominant-baseline="central">Rate-limit + key-only SSH</text>
+  </g>
+  <g>
+    <rect x="60" y="398" width="270" height="52" rx="8" fill="#2b1d15" stroke="#D85A30" stroke-width="0.8"/>
+    <text x="195" y="424" text-anchor="middle" font-size="12" fill="#F5C4B3" dominant-baseline="central">Reverse shell needs egress</text>
+    <line x1="334" y1="424" x2="346" y2="424" stroke="#64748b" stroke-width="1" marker-end="url(#arrow)"/>
+    <rect x="350" y="398" width="270" height="52" rx="8" fill="#12291f" stroke="#1D9E75" stroke-width="0.8"/>
+    <text x="485" y="424" text-anchor="middle" font-size="12" fill="#9FE1CB" dominant-baseline="central">Default-deny outbound egress</text>
+  </g>
+  <g>
+    <rect x="60" y="470" width="270" height="52" rx="8" fill="#2b1d15" stroke="#D85A30" stroke-width="0.8"/>
+    <text x="195" y="496" text-anchor="middle" font-size="12" fill="#F5C4B3" dominant-baseline="central">Auto-import file persistence</text>
+    <line x1="334" y1="496" x2="346" y2="496" stroke="#64748b" stroke-width="1" marker-end="url(#arrow)"/>
+    <rect x="350" y="470" width="270" height="52" rx="8" fill="#12291f" stroke="#1D9E75" stroke-width="0.8"/>
+    <text x="485" y="496" text-anchor="middle" font-size="12" fill="#9FE1CB" dominant-baseline="central">Integrity-watch Python paths</text>
+  </g>
+  <g>
+    <rect x="60" y="542" width="270" height="52" rx="8" fill="#2b1d15" stroke="#D85A30" stroke-width="0.8"/>
+    <text x="195" y="568" text-anchor="middle" font-size="12" fill="#F5C4B3" dominant-baseline="central">Your own agents are dual-use</text>
+    <line x1="334" y1="568" x2="346" y2="568" stroke="#64748b" stroke-width="1" marker-end="url(#arrow)"/>
+    <rect x="350" y="542" width="270" height="52" rx="8" fill="#12291f" stroke="#1D9E75" stroke-width="0.8"/>
+    <text x="485" y="568" text-anchor="middle" font-size="12" fill="#9FE1CB" dominant-baseline="central">Sandbox agent permissions</text>
+  </g>
+
+  <g>
+    <rect x="60" y="628" width="560" height="92" rx="12" fill="#161b26" stroke="#334155" stroke-width="0.8"/>
+    <text x="340" y="656" text-anchor="middle" font-size="12" fill="#94a3b8">CISA, November 30: five agentic offensive frameworks in the wild —</text>
+    <text x="340" y="680" text-anchor="middle" font-size="12" fill="#FAC775">ARTEX · Cairn · PentAGI · HexStrike · Cyber Strike AI</text>
+    <text x="340" y="704" text-anchor="middle" font-size="12" fill="#94a3b8">Elastic's review: none of the five enforces authorization in code.</text>
+  </g>
+</svg>
