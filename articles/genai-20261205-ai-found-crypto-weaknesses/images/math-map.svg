@@ -1,0 +1,66 @@
+<svg width="1440" height="860" viewBox="0 0 1440 860" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="1440" height="860" fill="#0f172a"/>
+  <text x="60" y="66" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="30" font-weight="700" fill="#e2e8f0">The math under strain — and the math that doesn't share the weakness</text>
+  <text x="60" y="98" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="15" fill="#94a3b8">The Dec 5 statement: post-quantum standards "rely on different math principles that do not share the same weaknesses"</text>
+
+  <!-- Left column: under strain -->
+  <g>
+    <rect x="60" y="140" width="610" height="560" rx="14" fill="#1e1e2e" stroke="#7f1d1d" stroke-width="1"/>
+    <rect x="84" y="164" width="220" height="32" rx="16" fill="#3d1a1a"/>
+    <text x="194" y="185" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" font-weight="600" fill="#f87171">ASSUME IN SCOPE</text>
+    <text x="646" y="185" text-anchor="end" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" fill="#94a3b8">per Prince, Dec 3</text>
+
+    <rect x="84" y="220" width="562" height="118" rx="10" fill="#232338" stroke="#334155" stroke-width="1"/>
+    <text x="108" y="252" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="16" font-weight="700" fill="#f87171">RSA</text>
+    <text x="108" y="282" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">TLS certificates, code signing, firmware</text>
+    <text x="108" y="304" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">and update signatures across the web</text>
+
+    <rect x="84" y="354" width="562" height="118" rx="10" fill="#232338" stroke="#334155" stroke-width="1"/>
+    <text x="108" y="386" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="16" font-weight="700" fill="#f87171">Elliptic curve</text>
+    <text x="108" y="416" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">X25519 and P-256/P-384 key exchange; ECDSA</text>
+    <text x="108" y="438" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">signatures — bitcoin's are an unconfirmed question</text>
+
+    <rect x="84" y="488" width="562" height="118" rx="10" fill="#232338" stroke="#334155" stroke-width="1"/>
+    <text x="108" y="520" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="16" font-weight="700" fill="#f87171">Legacy finite-field DH</text>
+    <text x="108" y="550" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">Deprecated for years — the NSA memo says strip</text>
+    <text x="108" y="572" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">it from server configurations outright</text>
+
+    <text x="108" y="650" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#f87171">Harvest now, decrypt later: traffic copied today</text>
+    <text x="108" y="672" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#f87171">can be read later if the math falls — NSA, Dec 2</text>
+  </g>
+
+  <!-- Center label -->
+  <text x="720" y="430" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" fill="#64748b">weaknesses do</text>
+  <text x="720" y="450" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" fill="#64748b">not transfer</text>
+
+  <!-- Right column: different math -->
+  <g>
+    <rect x="770" y="140" width="610" height="560" rx="14" fill="#1e1e2e" stroke="#134e4a" stroke-width="1"/>
+    <rect x="794" y="164" width="260" height="32" rx="16" fill="#0e3a34"/>
+    <text x="924" y="185" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" font-weight="600" fill="#2dd4bf">DIFFERENT MATH · SAFE</text>
+    <text x="1356" y="185" text-anchor="end" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13" fill="#94a3b8">per Dec 5 statement</text>
+
+    <rect x="794" y="220" width="562" height="118" rx="10" fill="#232338" stroke="#334155" stroke-width="1"/>
+    <text x="818" y="252" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="16" font-weight="700" fill="#2dd4bf">ML-KEM (lattices)</text>
+    <text x="818" y="282" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">Key encapsulation — hybrid X25519MLKEM768 in TLS;</text>
+    <text x="818" y="304" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">CNSA 2.0 specifies ML-KEM-1024</text>
+
+    <rect x="794" y="354" width="562" height="118" rx="10" fill="#232338" stroke="#334155" stroke-width="1"/>
+    <text x="818" y="386" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="16" font-weight="700" fill="#2dd4bf">ML-DSA (lattices)</text>
+    <text x="818" y="416" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">Signatures — CNSA 2.0: ML-DSA-87. Firefox already</text>
+    <text x="818" y="438" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">ships formally verified implementations</text>
+
+    <rect x="794" y="488" width="562" height="118" rx="10" fill="#232338" stroke="#334155" stroke-width="1"/>
+    <text x="818" y="520" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="16" font-weight="700" fill="#2dd4bf">Symmetric crypto</text>
+    <text x="818" y="550" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">AES-256, SHA-384/512 — untouched by this class</text>
+    <text x="818" y="572" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">of advance; keep keys modern</text>
+
+    <text x="818" y="650" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#2dd4bf">Caveat: no publicly trusted post-quantum certificate</text>
+    <text x="818" y="672" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#2dd4bf">authorities yet — key exchange first, certs later</text>
+  </g>
+
+  <!-- Bottom band -->
+  <rect x="60" y="730" width="1320" height="80" rx="10" fill="#16233b"/>
+  <text x="720" y="764" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="14.5" fill="#7dd3fc">Mozilla's interim rule: prefer hybrid X25519MLKEM768 everywhere you can; where it can't ship,</text>
+  <text x="720" y="788" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="14.5" fill="#7dd3fc">promote P-384 over P-256/X25519 — a setting even TLS 1.2 servers can flip today.</text>
+</svg>

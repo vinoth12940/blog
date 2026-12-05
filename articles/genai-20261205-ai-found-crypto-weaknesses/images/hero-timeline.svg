@@ -1,0 +1,91 @@
+<svg width="1440" height="880" viewBox="0 0 1440 880" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="1440" height="880" fill="#0f172a"/>
+  <text x="60" y="66" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="30" font-weight="700" fill="#e2e8f0">One week in December: the internet rehearsed a crypto crisis</text>
+  <text x="60" y="98" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="15" fill="#94a3b8">November 27 – December 5, 2026 · how an AI-found cryptographic weakness surfaced, spread, and got contained</text>
+
+  <!-- Card 1: Nov 27 rumor -->
+  <g>
+    <rect x="60" y="210" width="420" height="270" rx="12" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+    <rect x="60" y="210" width="5" height="270" rx="2" fill="#fbbf24"/>
+    <rect x="84" y="234" width="130" height="30" rx="15" fill="#3a2c10"/>
+    <text x="149" y="254" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" font-weight="600" fill="#fbbf24">NOV 27</text>
+    <text x="84" y="298" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="17" font-weight="700" fill="#e2e8f0">The rumor starts</text>
+    <text x="84" y="330" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">An unverified claim that AI-lab math work</text>
+    <text x="84" y="352" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">could crack RSA starts circulating. Cloudflare's</text>
+    <text x="84" y="374" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">CEO Matthew Prince is already using the</text>
+    <text x="84" y="396" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">phrase "post-AI cryptography."</text>
+  </g>
+
+  <!-- Card 2: Nov 28-29 leak -->
+  <g>
+    <rect x="510" y="210" width="420" height="270" rx="12" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+    <rect x="510" y="210" width="5" height="270" rx="2" fill="#fbbf24"/>
+    <rect x="534" y="234" width="150" height="30" rx="15" fill="#3a2c10"/>
+    <text x="609" y="254" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" font-weight="600" fill="#fbbf24">NOV 28–29</text>
+    <text x="534" y="298" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="17" font-weight="700" fill="#e2e8f0">Leaks outrun the research</text>
+    <text x="534" y="330" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">Titles from Anthropic's unpublished lattice</text>
+    <text x="534" y="352" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">papers spread on Hacker News, scoring 400+</text>
+    <text x="534" y="374" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">points. Publication is delayed to Nov 30 to</text>
+    <text x="534" y="396" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">get ahead of the speculation.</text>
+  </g>
+
+  <!-- Card 3: Nov 30 papers -->
+  <g>
+    <rect x="960" y="210" width="420" height="270" rx="12" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+    <rect x="960" y="210" width="5" height="270" rx="2" fill="#a78bfa"/>
+    <rect x="984" y="234" width="110" height="30" rx="15" fill="#2a2350"/>
+    <text x="1039" y="254" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" font-weight="600" fill="#a78bfa">NOV 30</text>
+    <text x="984" y="298" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="17" font-weight="700" fill="#e2e8f0">The papers go public</text>
+    <text x="984" y="330" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">Anthropic publishes four lattice-crypto</text>
+    <text x="984" y="352" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">papers plus a Lean 4 formalization — the</text>
+    <text x="984" y="374" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">results discovered by an unreleased Claude</text>
+    <text x="984" y="396" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">research model. Asymptotic results; ML-KEM</text>
+    <text x="984" y="418" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">and ML-DSA parameter sets stay practical.</text>
+  </g>
+
+  <!-- Card 4: Dec 2 government -->
+  <g>
+    <rect x="60" y="520" width="420" height="270" rx="12" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+    <rect x="60" y="520" width="5" height="270" rx="2" fill="#60a5fa"/>
+    <rect x="84" y="544" width="110" height="30" rx="15" fill="#132a47"/>
+    <text x="139" y="564" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" font-weight="600" fill="#60a5fa">DEC 2</text>
+    <text x="84" y="608" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="17" font-weight="700" fill="#e2e8f0">Government moves</text>
+    <text x="84" y="640" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">NSA memo "Immediate Actions to Push Toward</text>
+    <text x="84" y="662" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">Post-Quantum": national-security systems told</text>
+    <text x="84" y="684" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">to accelerate now. NSA + CISA + ONCD assess</text>
+    <text x="84" y="706" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">no immediate, widespread threat. Eight tech</text>
+    <text x="84" y="728" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">giants issue a joint statement.</text>
+  </g>
+
+  <!-- Card 5: Dec 3 markets -->
+  <g>
+    <rect x="510" y="520" width="420" height="270" rx="12" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+    <rect x="510" y="520" width="5" height="270" rx="2" fill="#f87171"/>
+    <rect x="534" y="544" width="110" height="30" rx="15" fill="#3d1a1a"/>
+    <text x="589" y="564" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" font-weight="600" fill="#f87171">DEC 3</text>
+    <text x="534" y="608" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="17" font-weight="700" fill="#e2e8f0">Markets panic, industry accelerates</text>
+    <text x="534" y="640" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">Bitcoin plunges 7.9% intraday to $50,903;</text>
+    <text x="534" y="662" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">roughly $200B leaves crypto in the week.</text>
+    <text x="534" y="684" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">Cloudflare pulls its 2029 PQC deadline to</text>
+    <text x="534" y="706" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">2027 (shares +10–12%); Mozilla accelerates</text>
+    <text x="534" y="728" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">its own transition the same day.</text>
+  </g>
+
+  <!-- Card 6: Dec 5 confirmation -->
+  <g>
+    <rect x="960" y="520" width="420" height="270" rx="12" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+    <rect x="960" y="520" width="5" height="270" rx="2" fill="#2dd4bf"/>
+    <rect x="984" y="544" width="110" height="30" rx="15" fill="#0e3a34"/>
+    <text x="1039" y="564" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" font-weight="600" fill="#2dd4bf">DEC 5</text>
+    <text x="984" y="608" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="17" font-weight="700" fill="#e2e8f0">The labs confirm</text>
+    <text x="984" y="640" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">OpenAI and Anthropic: researchers testing</text>
+    <text x="984" y="662" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">unreleased models separately found real</text>
+    <text x="984" y="684" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">weaknesses in some internet cryptography.</text>
+    <text x="984" y="706" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">Their own migration deadline: first half</text>
+    <text x="984" y="728" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">of 2027.</text>
+  </g>
+
+  <!-- Bottom stat strip -->
+  <rect x="60" y="820" width="1320" height="36" rx="8" fill="#16233b"/>
+  <text x="720" y="844" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" fill="#7dd3fc">$200B out of crypto · BTC −25% for the week · 9 companies · 2 labs · 1 tested disclosure playbook</text>
+</svg>

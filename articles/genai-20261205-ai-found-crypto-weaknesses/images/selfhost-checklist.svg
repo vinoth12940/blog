@@ -1,0 +1,69 @@
+<svg width="1440" height="920" viewBox="0 0 1440 920" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0" y="0" width="1440" height="920" fill="#0f172a"/>
+  <text x="60" y="66" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="30" font-weight="700" fill="#e2e8f0">The self-hoster's weekend playbook</text>
+  <text x="60" y="98" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="15" fill="#94a3b8">Five moves, in order — drawn from the NSA's Dec 2 memo and Mozilla's Dec 3 transition post</text>
+
+  <!-- Row 1 -->
+  <g>
+    <rect x="60" y="150" width="1320" height="124" rx="12" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+    <rect x="84" y="178" width="48" height="48" rx="12" fill="#0e3a34"/>
+    <text x="108" y="212" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="22" font-weight="700" fill="#2dd4bf">1</text>
+    <text x="152" y="184" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="17.5" font-weight="700" fill="#e2e8f0">Turn on hybrid post-quantum key exchange</text>
+    <text x="152" y="214" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">Enable X25519MLKEM768 on your TLS endpoints — CDN, reverse proxy, mail. The client side is already ahead:</text>
+    <text x="152" y="236" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">52% of Firefox handshakes negotiate post-quantum today. Servers are the bottleneck.</text>
+    <rect x="1240" y="170" width="116" height="26" rx="13" fill="#0e3a34"/>
+    <text x="1298" y="188" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12" fill="#2dd4bf">Mozilla</text>
+  </g>
+
+  <!-- Row 2 -->
+  <g>
+    <rect x="60" y="288" width="1320" height="124" rx="12" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+    <rect x="84" y="316" width="48" height="48" rx="12" fill="#132a47"/>
+    <text x="108" y="350" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="22" font-weight="700" fill="#60a5fa">2</text>
+    <text x="152" y="322" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="17.5" font-weight="700" fill="#e2e8f0">Where PQ can't ship, raise the classical floor</text>
+    <text x="152" y="352" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">Prefer P-384 key exchange — it works even on TLS 1.2 — and strip deprecated DH groups and weak curves.</text>
+    <text x="152" y="374" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">CNSA 1.0 algorithms are the NSA's sanctioned stopgap for systems that can't move yet.</text>
+    <rect x="1240" y="308" width="116" height="26" rx="13" fill="#132a47"/>
+    <text x="1298" y="326" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12" fill="#60a5fa">NSA+Mozilla</text>
+  </g>
+
+  <!-- Row 3 -->
+  <g>
+    <rect x="60" y="426" width="1320" height="124" rx="12" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+    <rect x="84" y="454" width="48" height="48" rx="12" fill="#3a2c10"/>
+    <text x="108" y="488" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="22" font-weight="700" fill="#fbbf24">3</text>
+    <text x="152" y="460" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="17.5" font-weight="700" fill="#e2e8f0">Inventory what you actually run</text>
+    <text x="152" y="490" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">TLS, IPsec, SSH, PKI, Wi-Fi, credentials, code signing. Flag anything below CNSA 1.0.</text>
+    <text x="152" y="512" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">Prioritize internet-facing systems — and anything whose secrets must stay secret for years.</text>
+    <rect x="1240" y="446" width="116" height="26" rx="13" fill="#3a2c10"/>
+    <text x="1298" y="464" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12" fill="#fbbf24">NSA memo</text>
+  </g>
+
+  <!-- Row 4 -->
+  <g>
+    <rect x="60" y="564" width="1320" height="124" rx="12" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+    <rect x="84" y="592" width="48" height="48" rx="12" fill="#2a2350"/>
+    <text x="108" y="626" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="22" font-weight="700" fill="#a78bfa">4</text>
+    <text x="152" y="598" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="17.5" font-weight="700" fill="#e2e8f0">Enable, don't build</text>
+    <text x="152" y="628" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">Many post-quantum capabilities already ship inside routine software updates — the job is flipping them on.</text>
+    <text x="152" y="650" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">Anything that can't be updated goes on a mitigation plan, not a wish list.</text>
+    <rect x="1240" y="584" width="116" height="26" rx="13" fill="#2a2350"/>
+    <text x="1298" y="602" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12" fill="#a78bfa">NSA memo</text>
+  </g>
+
+  <!-- Row 5 -->
+  <g>
+    <rect x="60" y="702" width="1320" height="124" rx="12" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+    <rect x="84" y="730" width="48" height="48" rx="12" fill="#143528"/>
+    <text x="108" y="764" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="22" font-weight="700" fill="#34d399">5</text>
+    <text x="152" y="736" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="17.5" font-weight="700" fill="#e2e8f0">Automate certificate rotation now</text>
+    <text x="152" y="766" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">No publicly trusted post-quantum certificate authorities exist yet. Running ACME (Caddy, certbot,</text>
+    <text x="152" y="788" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="13.5" fill="#cbd5e1">Traefik) means you can swap certificates the day usable ones arrive.</text>
+    <rect x="1240" y="722" width="116" height="26" rx="13" fill="#143528"/>
+    <text x="1298" y="740" text-anchor="middle" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12" fill="#34d399">Mozilla</text>
+  </g>
+
+  <!-- Footer band -->
+  <rect x="60" y="846" width="1320" height="44" rx="10" fill="#16233b"/>
+  <text x="720" y="874" text-anchor="middle" font-family="Inter, 'DejaVu Sans', sans-serif" font-size="14.5" fill="#7dd3fc">Priority signal: harvest-now-decrypt-later is no longer only a quantum problem — classical advances shorten the clock too.</text>
+</svg>
