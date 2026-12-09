@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" font-family="Inter, 'DejaVu Sans', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1 1L8 5L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="720" fill="#0f172a"/>
+
+  <text x="60" y="64" font-size="26" font-weight="700" fill="#f1f5f9">Inside Cloudflare's security-audit-skill: scripts in charge, models on a leash</text>
+  <text x="60" y="94" font-size="15" fill="#94a3b8">The December 9 rewrite after the original let one model hallucinate an exploit and a second rubber-stamp it</text>
+
+  <!-- Row 1 -->
+  <g>
+    <rect x="60" y="130" width="340" height="170" rx="12" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+    <text x="84" y="162" font-size="15" font-weight="600" fill="#e2e8f0">1 · The repository</text>
+    <text x="84" y="192" font-size="13" fill="#94a3b8">Your code, plus an optional</text>
+    <text x="84" y="212" font-size="13" fill="#94a3b8">THREAT-MODEL.md describing</text>
+    <text x="84" y="232" font-size="13" fill="#94a3b8">attackers and properties to keep.</text>
+    <text x="84" y="264" font-size="12.5" fill="#64748b">Guidance mode: quick answers, no audit files.</text>
+
+    <rect x="430" y="130" width="340" height="170" rx="12" fill="#1e1e2e" stroke="#0f766e" stroke-width="1"/>
+    <text x="454" y="162" font-size="15" font-weight="600" fill="#5eead4">2 · Scripts plan the work</text>
+    <text x="454" y="192" font-size="13" fill="#94a3b8">Code split into small groups of files;</text>
+    <text x="454" y="212" font-size="13" fill="#94a3b8">relevant attack classes attached to</text>
+    <text x="454" y="232" font-size="13" fill="#94a3b8">each unit — a catalogue of ~500,</text>
+    <text x="454" y="252" font-size="13" fill="#94a3b8">built from 2 years of disclosures.</text>
+    <text x="454" y="281" font-size="12.5" fill="#64748b">Deterministic. No agent improv.</text>
+
+    <rect x="800" y="130" width="340" height="170" rx="12" fill="#1e1e2e" stroke="#7c3aed" stroke-width="1"/>
+    <text x="824" y="162" font-size="15" font-weight="600" fill="#c4b5fd">3 · Read-only unit reviewers</text>
+    <text x="824" y="192" font-size="13" fill="#94a3b8">One reviewer per unit, two passes:</text>
+    <text x="824" y="216" font-size="13" fill="#94a3b8">· pass 1 — the code paths that exist</text>
+    <text x="824" y="240" font-size="13" fill="#94a3b8">· pass 2 — controls that should exist</text>
+    <text x="824" y="264" font-size="13" fill="#94a3b8">but are missing</text>
+    <text x="824" y="288" font-size="12.5" fill="#64748b">Finds bugs present, then bugs absent.</text>
+  </g>
+
+  <line x1="400" y1="215" x2="424" y2="215" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr4)"/>
+  <line x1="770" y1="215" x2="794" y2="215" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr4)"/>
+
+  <!-- serpentine arrow -->
+  <path d="M 970 300 L 970 330 L 230 330 L 230 358" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr4)"/>
+
+  <!-- Row 2 -->
+  <g>
+    <rect x="60" y="362" width="340" height="170" rx="12" fill="#1e1e2e" stroke="#7c3aed" stroke-width="1"/>
+    <text x="84" y="394" font-size="15" font-weight="600" fill="#c4b5fd">4 · Cross-unit pass</text>
+    <text x="84" y="424" font-size="13" fill="#94a3b8">Weaknesses that span files:</text>
+    <text x="84" y="444" font-size="13" fill="#94a3b8">the safety check in one module</text>
+    <text x="84" y="464" font-size="13" fill="#94a3b8">that another path walks around.</text>
+    <text x="84" y="496" font-size="12.5" fill="#64748b">The failure mode single-file review misses.</text>
+
+    <rect x="430" y="362" width="340" height="170" rx="12" fill="#1e1e2e" stroke="#b45309" stroke-width="1"/>
+    <text x="454" y="394" font-size="15" font-weight="600" fill="#fcd34d">5 · Independent checker</text>
+    <text x="454" y="424" font-size="13" fill="#94a3b8">A separate model must establish</text>
+    <text x="454" y="444" font-size="13" fill="#94a3b8">who controls the input, the real</text>
+    <text x="454" y="464" font-size="13" fill="#94a3b8">effect, and the prerequisites.</text>
+    <text x="454" y="488" font-size="12.5" fill="#fcd34d">Unresolved is marked "unclear" — never guessed.</text>
+
+    <rect x="800" y="362" width="340" height="170" rx="12" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+    <text x="824" y="394" font-size="15" font-weight="600" fill="#e2e8f0">6 · Merged report</text>
+    <text x="824" y="424" font-size="13" fill="#94a3b8">Each finding: attack path, impact,</text>
+    <text x="824" y="444" font-size="13" fill="#94a3b8">a fix, and the second check's</text>
+    <text x="824" y="464" font-size="13" fill="#94a3b8">verdict. Chained defects report</text>
+    <text x="824" y="484" font-size="13" fill="#94a3b8">one link: the simplest to break.</text>
+    <text x="824" y="510" font-size="12.5" fill="#64748b">Immediate exploits separated from primitives.</text>
+  </g>
+
+  <line x1="400" y1="447" x2="424" y2="447" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr4)"/>
+  <line x1="770" y1="447" x2="794" y2="447" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr4)"/>
+
+  <!-- principles band -->
+  <g>
+    <rect x="60" y="572" width="1080" height="96" rx="12" fill="#134e4a"/>
+    <text x="600" y="608" font-size="17" font-weight="700" fill="#5eead4" text-anchor="middle">Scripts orchestrate. Models only read and judge. No code executes by default.</text>
+    <text x="600" y="640" font-size="14" fill="#99f6e4" text-anchor="middle">Blind test on 10 real Cloudflare repos: 7 of 10 previously fixed vulnerabilities found in one run, the critical part of an 8th identified.</text>
+  </g>
+
+  <text x="60" y="700" font-size="12" fill="#64748b">Source: Cloudflare security-audit-skill README and Unite.AI, December 9, 2026. MIT-licensed, Node.js 18+, requires a sub-agent harness.</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" font-family="Inter, 'DejaVu Sans', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1 1L8 5L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="675" fill="#0f172a"/>
+
+  <text x="60" y="70" font-size="27" font-weight="700" fill="#f1f5f9">Who is burning the tokens?</text>
+  <text x="60" y="100" font-size="15" fill="#94a3b8">Share of tokens on OpenRouter, Dec 2025 vs Nov 2026 — agent-classified API keys vs human-driven keys</text>
+
+  <!-- December 2025 bar -->
+  <g>
+    <text x="60" y="165" font-size="16" font-weight="600" fill="#e2e8f0">December 2025</text>
+    <rect x="60" y="185" width="1080" height="88" rx="10" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+    <rect x="60" y="185" width="205" height="88" rx="10" fill="#134e4a"/>
+    <rect x="205" y="185" width="60" height="88" fill="#134e4a"/>
+    <rect x="265" y="185" width="875" height="88" rx="10" fill="#1e1e2e"/>
+    <text x="95" y="222" font-size="26" font-weight="700" fill="#5eead4">19%</text>
+    <text x="95" y="250" font-size="13" fill="#99f6e4">agents</text>
+    <text x="720" y="222" font-size="26" font-weight="700" fill="#94a3b8">81%</text>
+    <text x="720" y="250" font-size="13" fill="#64748b">humans</text>
+  </g>
+
+  <!-- arrow between bars -->
+  <line x1="600" y1="288" x2="600" y2="330" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="620" y="316" font-size="13" fill="#fbbf24">12 months</text>
+
+  <!-- November 2026 bar -->
+  <g>
+    <text x="60" y="365" font-size="16" font-weight="600" fill="#e2e8f0">November 2026</text>
+    <rect x="60" y="385" width="1080" height="88" rx="10" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+    <rect x="60" y="385" width="853" height="88" rx="10" fill="#134e4a"/>
+    <rect x="793" y="385" width="120" height="88" fill="#134e4a"/>
+    <text x="420" y="422" font-size="26" font-weight="700" fill="#5eead4">79%</text>
+    <text x="420" y="450" font-size="13" fill="#99f6e4">agents</text>
+    <text x="1000" y="422" font-size="26" font-weight="700" fill="#94a3b8">21%</text>
+    <text x="1000" y="450" font-size="13" fill="#64748b">humans</text>
+  </g>
+
+  <!-- stat chips -->
+  <g>
+    <rect x="60" y="515" width="336" height="110" rx="12" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+    <text x="228" y="565" font-size="30" font-weight="700" fill="#5eead4" text-anchor="middle">3.13 quadrillion</text>
+    <text x="228" y="598" font-size="14" fill="#94a3b8" text-anchor="middle">tokens processed, Nov 2025 – Nov 2026</text>
+
+    <rect x="432" y="515" width="336" height="110" rx="12" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+    <text x="600" y="565" font-size="30" font-weight="700" fill="#a78bfa" text-anchor="middle">209 billion</text>
+    <text x="600" y="598" font-size="14" fill="#94a3b8" text-anchor="middle">API requests in the same period</text>
+
+    <rect x="804" y="515" width="336" height="110" rx="12" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+    <text x="972" y="565" font-size="30" font-weight="700" fill="#fbbf24" text-anchor="middle">25x growth</text>
+    <text x="972" y="598" font-size="14" fill="#94a3b8" text-anchor="middle">year over year — half of it in the last 8 weeks</text>
+  </g>
+
+  <text x="60" y="655" font-size="12" fill="#64748b">Source: OpenRouter, State of AI 2026 (December 8, 2026). "Agent" = behavioral classification of API-key traffic, not proof of autonomy.</text>
+</svg>

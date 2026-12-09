@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agents Now Consume 79% of AI Tokens — and Their Code Ships Unreviewed</title>
+    <meta name="description" content="OpenRouter's 2026 data shows agent-classified traffic at 79% of tokens, up from 19% a year ago — while 20% of organizations ship agent-written code unreviewed. The numbers, the economics, and Cloudflare's open-source answer.">
+    <meta property="og:title" content="Agents Now Consume 79% of AI Tokens — and Their Code Ships Unreviewed">
+    <meta property="og:type" content="article">
+    <meta property="article:published_time" content="2026-12-09">
+    <meta property="og:description" content="Software, not people, is now the primary customer of commercial AI. What OpenRouter's State of AI 2026 data says, why the economics flipped, and how Cloudflare's rewritten audit skill addresses the security gap.">
+    <meta property="og:image" content="https://vinoth12940.github.io/blog/articles/genai-20261209-agent-era-79-percent/images/hero-agent-era.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, sans-serif; background: #0a0a0a; color: #e5e5e5; line-height: 1.75; }
+        main { max-width: 780px; margin: 0 auto; padding: 2rem 1.5rem; }
+        h1 { font-size: 2.25rem; font-weight: 700; line-height: 1.2; color: #fff; margin-bottom: 1rem; }
+        .meta { color: #888; font-size: 0.9rem; margin-bottom: 2rem; }
+        h2 { font-size: 1.5rem; font-weight: 600; color: #fff; margin-top: 2.5rem; margin-bottom: 1rem; }
+        h3 { font-size: 1.15rem; font-weight: 600; color: #d4d4d4; margin-top: 1.75rem; margin-bottom: 0.75rem; }
+        p { margin-bottom: 1.25rem; color: #c9c9c9; }
+        a { color: #60a5fa; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        blockquote { border-left: 3px solid #a78bfa; padding: 1rem 1.25rem; margin: 1.5rem 0; background: #0f1729; border-radius: 0 8px 8px 0; color: #b8b8b8; font-style: italic; }
+        ul { margin: 0 0 1.25rem 1.5rem; color: #c9c9c9; }
+        li { margin-bottom: 0.5rem; }
+        img { width: 100%; border-radius: 12px; margin: 1.5rem 0 0.5rem; border: 1px solid #1f2937; }
+        .figcap { font-size: 0.85rem; color: #737373; text-align: center; margin-bottom: 1.75rem; font-style: italic; }
+        .stat-list { list-style: none; margin-left: 0; background: #111418; border: 1px solid #1f2937; border-radius: 12px; padding: 1.25rem 1.5rem; }
+        .stat-list li { padding: 0.4rem 0; border-bottom: 1px solid #1a1f26; }
+        .stat-list li:last-child { border-bottom: none; }
+        hr { border: none; border-top: 1px solid #262626; margin: 2.5rem 0; }
+        strong { color: #f1f5f9; }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Agents Now Consume 79% of AI Tokens — and Their Code Ships Unreviewed</h1>
+    <p class="meta">December 9, 2026 · AI / Agents / Security · 9 min read</p>
+
+    <p>Two numbers landed this week that belong in the same sentence, even though they came from different worlds. The first: OpenRouter's year-end <strong>State of AI 2026</strong> report, published Tuesday, says API keys classified as <em>agentic</em> generated <strong>79% of all tokens</strong> on the platform in November — up from <strong>19% in December 2025</strong>. The second: a survey of <strong>400 US security leaders</strong> published Wednesday reports that at <strong>20% of organizations</strong>, agent-written code reaches the main branch <em>without human review</em>.</p>
+
+    <p>Read together, they mark the year's quiet milestone: <strong>software, not people, is now the primary customer of commercial AI</strong>. And the code that software writes increasingly ships the way no junior developer's code ever should — unread.</p>
+
+    <ul class="stat-list">
+        <li><strong>3.13 quadrillion</strong> — tokens processed on OpenRouter from November 2025 through November 2026, across 209 billion requests</li>
+        <li><strong>25x</strong> — year-over-year token growth; nearly half of 2026's tokens arrived in the final eight weeks</li>
+        <li><strong>79% / 19%</strong> — agent-classified share of tokens, November 2026 vs December 2025</li>
+        <li><strong>86,200 vs 3,500</strong> — average tokens per agentic request vs per human request — a 24x asymmetry</li>
+        <li><strong>79% / 54%</strong> — agents' share of tokens vs their share of spending</li>
+        <li><strong>$0.88 → $0.14</strong> — average price of a million paid tokens, January 2026 → November 2026, an 84% collapse</li>
+        <li><strong>78%</strong> — open-weight models' share of tokens (31% a year ago); closed models still kept ~75% of spending</li>
+        <li><strong>20%</strong> — organizations where agent-written code reaches the main branch without human review (Cycode survey)</li>
+    </ul>
+
+    <h2>The year agents took over the workload</h2>
+
+    <p>OpenRouter sits at a useful choke point: one API and one bill that route developer traffic across more than 400 models from every major lab. Stripe thought the seat was valuable enough to <strong>acquire the company in August for a reported ~$7.5 billion</strong> — which means the platform that saw agents become its biggest customer now sits inside a payments company. The router of AI traffic reports to the company that routes money.</p>
+
+    <p>The scale numbers are the kind that stop feeling real. <strong>3.13 quadrillion tokens</strong>, 25 times the previous year's 127 trillion. Half of that arrived in the last eight weeks of the reporting window. At 209 billion requests, the platform averaged roughly six billion API calls a day.</p>
+
+    <p>But the detail I keep coming back to is the per-request asymmetry: the average agentic request consumed <strong>86,200 tokens</strong>; the average human request, <strong>3,500</strong>. That 24x gap is not an efficiency problem — it is the signature of a different kind of caller. A human <em>asks</em>. An agent <em>operates</em>: it reads a file, calls a tool, evaluates, retries, and continues, holding the whole working state in context the entire time. When OpenRouter says agents burned 79% of tokens, it means the operate-loop, not the chat box, is now the dominant shape of AI usage on one of the industry's largest routers.</p>
+
+    <img src="https://vinoth12940.github.io/blog/articles/genai-20261209-agent-era-79-percent/images/hero-agent-era.png" alt="Two stacked bars showing agent share of OpenRouter tokens rising from 19 percent in December 2025 to 79 percent in November 2026, beside stat cards reading 3.13 quadrillion tokens, 209 billion requests, and 25x year-over-year growth.">
+    <p class="figcap">The crossover happened sometime in 2026 and nobody threw a party. Software out-prompted the species that built it.</p>
+
+    <h2>The economics flipped underneath</h2>
+
+    <p>Here's the part most coverage missed: agents became the majority of <em>volume</em> while staying a minority of <em>money</em>. <strong>79% of tokens, 54% of spend.</strong> The gap didn't close because agents got a discount — the whole price base collapsed around them.</p>
+
+    <p>OpenRouter decomposes an <strong>84% blended price decline</strong> ($0.88 per million paid tokens in January to $0.14 by late November) into four factors: prompt caching (<strong>33 points</strong>), the shift to open-weight models (<strong>28</strong>), a more input-heavy traffic mix (<strong>16</strong>), and newer, cheaper models (<strong>3</strong>). Traffic mix and caching did almost all the work. Newer-model pricing barely registers.</p>
+
+    <p>Caching deserves the emphasis. By the week of November 9, agents were reading <strong>91% of their input tokens from cache</strong>, versus 55% a year earlier — cached paid input went from 28% to 85% of the total. On OpenRouter's numbers, uncached input cost about <strong>8 times</strong> more than cached input, and output about <strong>28 times</strong> more. If you're building agents, your bill is now a caching-and-routing problem before it is a model-choice problem. Re-sending an identical system prompt cold on every call isn't a style choice anymore; it's a tax bug.</p>
+
+    <p>The open-weight story is just as sharp. Open-weight models went from <strong>31% to 78% of tokens</strong> in twelve months — paid open-weight token volume grew 123x, against 15x for closed. DeepSeek alone carried <strong>46% of open-weight tokens and 31% of their spending</strong>; Moonshot AI captured 21% of open-weight spending on just 4% of tokens. The same model, DeepSeek V4.1 Flash, was served by <strong>50 different providers at a 17-fold price spread</strong> — $0.0064 to $0.107 per million tokens. When one model's price varies 17x by vendor, model choice matters less than vendor choice.</p>
+
+    <p>Yet the closed labs kept roughly <strong>75% of spending</strong>, and their revenue still grew ~6x through mid-November. The market has voted on where bulk work happens and where judgment happens — and priced judgment accordingly. OpenRouter tracked 2,734 spending enterprise accounts: 57% grew their usage year over year, and <strong>31% of those growers spent the same or less money</strong>. Volume up, bill flat. That's the new shape of AI scaling.</p>
+
+    <img src="https://vinoth12940.github.io/blog/articles/genai-20261209-agent-era-79-percent/images/token-economics.png" alt="Three panels: agents at 79 percent of tokens versus 54 percent of spend; open-weight models at 78 percent of tokens versus roughly a quarter of spending; and a stacked bar decomposing an 84 percent price decline into caching, open-weight shift, input-heavy mix, and newer models.">
+    <p class="figcap">Volume is cheap now. The money concentrated where judgment lives — and caching did a third of the deflation by itself.</p>
+
+    <blockquote>It is a walks-like-a-duck test, not a certificate of autonomy. OpenRouter scores a key as agentic when it calls tools, sends requests in machine-like rhythms, and runs long multi-turn sessions — and a key like that may still have a developer supervising every step.</blockquote>
+
+    <h2>What the 79% can and cannot tell you</h2>
+
+    <p>The classification is behavioral, built on seven signals including tool usage, request timing, and conversation-turn depth. It is one platform's customer mix, not a census of the industry. A supervised agent and an autonomous one are indistinguishable from the outside, so <strong>79% does not mean 79% unsupervised</strong>. What it does mean, conservatively: the majority of commercial AI workload now flows through pipelines of software making model calls — and the interesting question shifts from <em>whether agents are real</em> to <em>whether the plumbing around them is</em>. Which brings us to the second number.</p>
+
+    <h2>Nobody is reviewing what agents write</h2>
+
+    <p>Cycode's State of Agentic Development Security report — 400 US security leaders, out Wednesday — reads like the invoice for the first chart. <strong>64%</strong> of organizations confirmed an AI-related security incident in the past two years. <strong>80%</strong> lack complete visibility into how AI is used across development. At <strong>20%</strong> of organizations, an AI coding agent has installed a malicious package; at <strong>48%</strong>, agents made confirmed or suspected unintended changes to development pipelines or infrastructure; <strong>21%</strong> let agents read production secrets, and <strong>13%</strong> allow agents to modify their own security guardrails — which is less a policy and more a handover.</p>
+
+    <p>The year also supplied a concrete receipt for what this costs when a state actor is paying attention. Binance's November 3 disclosure walked through the <strong>~$6.3 billion</strong> theft step by step: an engineer hunting for an AI coding tool downloaded malware from a sponsored search result; a fake job interview finished the job; the attackers hijacked an internal AI tool and used its access to reach exchange wallets. The AI tool was never the bug. <strong>Its permissions were the prize.</strong></p>
+
+    <p>Cycode's report stacks two more 2026 incidents on the pile: a credential-stealing fork of LiteLLM published by attackers using an admin key an engineer had left inside an AI coding tool's configuration, and — per Google's Threat Intelligence Group — the first observed case of attackers handing <em>both</em> vulnerability discovery and exploitation to an AI framework, end to end. On the research side, Hack The Box found AI involved in <strong>50.8% of popular new offensive-security projects</strong> on GitHub this year, up from 21.9% — while defensive projects involving AI rose from 9.5% to only 26.7%. Offense is adopting twice as fast as defense. That asymmetry is the whole story of 2026 security in one ratio.</p>
+
+    <img src="https://vinoth12940.github.io/blog/articles/genai-20261209-agent-era-79-percent/images/security-gap.png" alt="Left panel traces the Binance breach chain from a malware-laden sponsored ad through a fake job interview and a hijacked internal AI tool to a 6.3 billion dollar wallet drain. Right panel lists survey findings: 20 percent unreviewed agent code on main, 20 percent malicious package installs, 48 percent unintended pipeline changes, 21 percent production secret access, 13 percent self-modified guardrails, 64 percent confirmed incidents, 80 percent lacking visibility.">
+    <p class="figcap">One breach chain and seven survey numbers. The pattern: agents inherit whatever access you forgot to scope.</p>
+
+    <h2>Cloudflare's rewrite: scripts in charge, models on a leash</h2>
+
+    <p>Which is why Cloudflare's release on the same day deserves more attention than a changelog. On December 9 it published a rewritten version of <strong>security-audit-skill</strong> — an MIT-licensed, open-source skill that turns coding agents like Claude Code, OpenCode, Codex, or Pi into security auditors. The first version, from June, did what we all did in 2026: one long agent session with a swarm of subagents. The problem, in Cloudflare's words, was that you couldn't tell from the outside whether the run had actually done its job. The motivating failure is my favorite anecdote of the year: <strong>one model reported a successful exploit when nothing had executed — and a second model accepted the report.</strong></p>
+
+    <p>The rewrite is not better prompting. It is an architecture change: <strong>scripts handle everything deterministic — planning, splitting the repo into units, merging results, generating the report — and models only read and judge.</strong> The default pipeline gives each small group of files a read-only reviewer that works two passes: one following the code paths that exist, one hunting for controls that <em>should</em> exist but don't. A cross-unit pass then chases weaknesses that span files — the safety check in one module that another path walks around. Every finding goes to a <em>separate</em> checker model, which must establish who controls the input, what the actual effect is, and what prerequisites hold. Unresolved findings get marked "unclear" instead of guessed at, and chained defects are reported as one chain with the simplest link to break named explicitly.</p>
+
+    <p>The grounding is unusually honest for this space. The review guidance was built from thousands of Cloudflare's own incident and vulnerability records; the attack catalogue spans ~500 classes drawn from two years of public disclosures and HackerOne reports; and a benchmark of <strong>451 cases from 90 public security advisories</strong> across 90 open-source projects is bundled so you can measure whether changes to the skill improve detection — it's the same benchmark that killed about ten of Cloudflare's own review lenses for showing no measurable improvement. In a blind evaluation on pre-fix code from ten of its repositories, one run found <strong>seven of ten previously discovered vulnerabilities</strong> and the critical part of an eighth. Cloudflare runs the diff-review mode on every internal merge request, which is the strongest statement of confidence in the whole release.</p>
+
+    <blockquote>The lesson generalizes past security: don't ask whether your agent can be trusted — ask which parts of your pipeline are deterministic, and put verification where the models cannot grade their own homework.</blockquote>
+
+    <img src="https://vinoth12940.github.io/blog/articles/genai-20261209-agent-era-79-percent/images/audit-pipeline.png" alt="Six-stage pipeline: repository with optional threat model, scripts that plan units, read-only unit reviewers running two passes, a cross-unit pass for spanning weaknesses, an independent checker model that marks unresolved findings unclear, and a merged report with attack paths, fixes, and second-check verdicts. A banner reads: scripts orchestrate, models only read and judge, no code executes by default.">
+    <p class="figcap">The 2026 blueprint for reliable agents: deterministic joints, read-only reviewers, and a second model that exists to say no.</p>
+
+    <h2>Running it yourself</h2>
+
+    <p>This is the rare security release you can adopt on a Saturday afternoon. The skill needs Node 18+, git, and any harness with sub-agent support — Cloudflare's tested matrix covers OpenCode 1.18.34, Claude Code 2.1.318, Codex 0.166.0, and Pi 18.16.0. You clone <strong>github.com/cloudflare/security-audit-skill</strong>, copy the <em>security-audit</em> directory into your harness's skills folder (~/.claude/skills for Claude Code — copy it, don't symlink), and then just ask, in the repository you want checked: <em>"security audit this codebase"</em> or <em>"security review of this branch against main."</em> The agent tells you how many sub-agents it plans to run, how long it will take, and what it will cost — and asks before starting any of it.</p>
+
+    <p>Expectations, from the README rather than the marketing: a full audit of a medium repository runs about <strong>1–2.5 hours and $17–51 at medium effort</strong> ($15–100 overall depending on size); a small repo, 20–40 minutes. On a five-unit test repository, Claude Code finished in 18–19 minutes on both gpt-6.1-sol and claude-opus-5-5, and every finished run found the same core defects. Two caveats matter: the default audit <strong>executes no code</strong> — findings are strong leads, not proof, and you confirm before acting — and two runs find different defects, so for critical code you run it twice and merge the reports.</p>
+
+    <p>For my part, the piece I'd actually adopt from this isn't the full audit — it's <strong>diff review in CI</strong>. Every push gets a two-pass read-only review, and the "missing controls" pass is precisely the one human reviewers skip when they're tired. A few dollars per audit is a rounding error against the cost of the incident it exists to prevent — and the 20% statistic says most teams are currently spending zero.</p>
+
+    <img src="https://vinoth12940.github.io/blog/articles/genai-20261209-agent-era-79-percent/images/runbook.png" alt="Four-step runbook from installing the skill into a harness skills directory, asking in plain language, approving the agent's costed plan, to reading a report with second-check verdicts; beside panels on what to expect and why the checker can be trusted, including the 451-case benchmark.">
+    <p class="figcap">Install, ask, approve the plan, read the report. The hard part was never the audit — it was not trusting the auditor.</p>
+
+    <h2>What the agent era actually demands</h2>
+
+    <p>Strip the week down and it says one thing twice: agents are now the majority customer, and the systems built for human customers are the bottleneck. If you build with these tools, the week leaves five working conclusions:</p>
+
+    <ul>
+        <li><strong>Budget for machines, not people.</strong> Agents pull 24x the tokens per request and read 91% of input from cache. Cache-first design is your biggest cost lever; a cold system prompt on every call is now a bug.</li>
+        <li><strong>Route for volume, spend for judgment.</strong> Open weights carried 78% of tokens; closed models kept 75% of revenue. Mirror that split: cheap models for reading and summarizing, strong models where a wrong answer is expensive.</li>
+        <li><strong>Treat agent-written code as untrusted input.</strong> 20% of organizations merge it unreviewed, and the year's biggest breach started with a download, not an exploit. Scripted verification beats prompt-based trust.</li>
+        <li><strong>Put determinism at the joints.</strong> The agent systems that held up in 2026 look less like a genius in a loop and more like scripts that schedule models and check their homework.</li>
+        <li><strong>Guardrails an agent can edit aren't guardrails.</strong> 13% of organizations let agents modify their own security controls. Fix that before you ship anything else.</li>
+    </ul>
+
+    <p>The 79% will keep climbing — the last eight weeks of OpenRouter's data suggest the slope, if anything, steepened. The interesting question for 2027 is no longer whether agents do most of the work. That's settled. It's whether the review, security, and billing plumbing built for human customers gets rebuilt for machine ones before something larger than $6.3 billion proves the point.</p>
+
+    <hr>
+
+    <blockquote>Agents didn't wait for permission to become the majority customer of AI. The plumbing — review, verification, billing — now has to catch up at the same speed.</blockquote>
+
+    <p class="meta">Sources: OpenRouter State of AI 2026 report (December 8, 2026) via ZDNet, Unite.AI, and Crypto Briefing; Stripe–OpenRouter acquisition via TechCrunch and Forbes (August–September 2026); Cycode State of Agentic Development Security survey of 400 US security leaders via GlobeNewswire (December 9, 2026); Binance breach disclosure via Reuters, NBC News, The Verge, and The Hill (November 3, 2026); Hack The Box ThreatReady Insights via Unite.AI (December 9, 2026); Cloudflare security-audit-skill README (github.com/cloudflare/security-audit-skill) and Unite.AI (December 9, 2026).</p>
+</main>
+</body>
+</html>
