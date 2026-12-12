@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" font-family="Inter, 'DejaVu Sans', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1 1L8 5L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="675" fill="#0f172a"/>
+
+  <text x="60" y="62" font-size="26" font-weight="700" fill="#f1f5f9">The road to the TRACE Act: capability scares turned into an identity bill</text>
+  <text x="60" y="92" font-size="15" fill="#94a3b8">Six months from a housekeeping bill to KYC on the open-source AI ecosystem</text>
+
+  <!-- timeline spine -->
+  <line x1="80" y1="180" x2="1120" y2="180" stroke="#334155" stroke-width="2"/>
+
+  <!-- Jun 2026 -->
+  <circle cx="130" cy="180" r="9" fill="#1e1e2e" stroke="#64748b" stroke-width="2"/>
+  <text x="130" y="146" font-size="14" font-weight="700" fill="#94a3b8" text-anchor="middle">June 2026</text>
+  <text x="130" y="212" font-size="13" font-weight="600" fill="#e2e8f0" text-anchor="middle">Cloud Security Act</text>
+  <text x="130" y="234" font-size="12.5" fill="#94a3b8" text-anchor="middle">Same two sponsors;</text>
+  <text x="130" y="252" font-size="12.5" fill="#94a3b8" text-anchor="middle">cloud-focused precursor</text>
+
+  <!-- Dec 2 -->
+  <circle cx="325" cy="180" r="9" fill="#1e1e2e" stroke="#64748b" stroke-width="2"/>
+  <text x="325" y="146" font-size="14" font-weight="700" fill="#94a3b8" text-anchor="middle">Dec 2</text>
+  <text x="325" y="212" font-size="13" font-weight="600" fill="#e2e8f0" text-anchor="middle">NSA / ONCD / CISA</text>
+  <text x="325" y="234" font-size="12.5" fill="#94a3b8" text-anchor="middle">Urges faster migration to</text>
+  <text x="325" y="252" font-size="12.5" fill="#94a3b8" text-anchor="middle">post-quantum standards</text>
+
+  <!-- Dec 5 -->
+  <circle cx="520" cy="180" r="9" fill="#1e1e2e" stroke="#5eead4" stroke-width="2"/>
+  <text x="520" y="146" font-size="14" font-weight="700" fill="#5eead4" text-anchor="middle">Dec 5</text>
+  <text x="520" y="212" font-size="13" font-weight="600" fill="#e2e8f0" text-anchor="middle">AI labs&apos; crypto disclosure</text>
+  <text x="520" y="234" font-size="12.5" fill="#94a3b8" text-anchor="middle">Anthropic + OpenAI: models found</text>
+  <text x="520" y="252" font-size="12.5" fill="#94a3b8" text-anchor="middle">weaknesses in internet cryptography</text>
+
+  <!-- Dec 8 -->
+  <circle cx="715" cy="180" r="9" fill="#1e1e2e" stroke="#c4b5fd" stroke-width="2"/>
+  <text x="715" y="146" font-size="14" font-weight="700" fill="#c4b5fd" text-anchor="middle">Dec 8</text>
+  <text x="715" y="212" font-size="13" font-weight="600" fill="#e2e8f0" text-anchor="middle">Brad Smith blog post</text>
+  <text x="715" y="234" font-size="12.5" fill="#94a3b8" text-anchor="middle">AI &quot;slipping beyond our control&quot;;</text>
+  <text x="715" y="252" font-size="12.5" fill="#94a3b8" text-anchor="middle">calls for risk-based ID verification</text>
+
+  <!-- Dec 9 -->
+  <circle cx="910" cy="180" r="10" fill="#2a1215" stroke="#fca5a5" stroke-width="2.5"/>
+  <text x="910" y="146" font-size="14" font-weight="700" fill="#fca5a5" text-anchor="middle">Dec 9</text>
+  <text x="910" y="212" font-size="13" font-weight="600" fill="#fca5a5" text-anchor="middle">TRACE Act introduced</text>
+  <text x="910" y="234" font-size="12.5" fill="#94a3b8" text-anchor="middle">KYC for uploads and downloads of</text>
+  <text x="910" y="252" font-size="12.5" fill="#94a3b8" text-anchor="middle">covered models on HF and GitHub</text>
+
+  <!-- Dec 9-10 -->
+  <circle cx="1090" cy="180" r="9" fill="#1e1e2e" stroke="#fbbf24" stroke-width="2"/>
+  <text x="1070" y="146" font-size="14" font-weight="700" fill="#fbbf24" text-anchor="middle">Dec 9-10</text>
+  <text x="1070" y="212" font-size="13" font-weight="600" fill="#e2e8f0" text-anchor="middle">Backlash wave</text>
+  <text x="1070" y="234" font-size="12.5" fill="#94a3b8" text-anchor="middle">Coin Center, HF CEO, Ng,</text>
+  <text x="1070" y="252" font-size="12.5" fill="#94a3b8" text-anchor="middle">China&apos;s AI sector</text>
+
+  <!-- reaction ratio callout -->
+  <rect x="80" y="310" width="500" height="150" rx="12" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+  <text x="104" y="344" font-size="15" font-weight="600" fill="#fcd34d">The reaction ratio</text>
+  <text x="104" y="376" font-size="34" font-weight="700" fill="#f1f5f9">1,200+ : ~110</text>
+  <text x="104" y="408" font-size="13" fill="#94a3b8">replies to likes on the bill&apos;s announcement post —</text>
+  <text x="104" y="428" font-size="13" fill="#94a3b8">the open-source community showed up angry, in public,</text>
+  <text x="104" y="448" font-size="13" fill="#94a3b8">within hours.</text>
+
+  <rect x="620" y="310" width="520" height="150" rx="12" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+  <text x="644" y="344" font-size="15" font-weight="600" fill="#5eead4">Why December?</text>
+  <text x="644" y="374" font-size="13" fill="#94a3b8">The crypto disclosure gave policymakers a concrete story:</text>
+  <text x="644" y="394" font-size="13" fill="#94a3b8">AI models advancing faster than the safeguards around them.</text>
+  <text x="644" y="414" font-size="13" fill="#94a3b8">The bill&apos;s framing — traceable tools, critical infrastructure,</text>
+  <text x="644" y="434" font-size="13" fill="#94a3b8">state-backed adversaries — rode that wave within days.</text>
+
+  <text x="60" y="520" font-size="14" fill="#94a3b8">The 2026 pattern: every capability scare produces a policy response within the same news cycle — and this cycle&apos;s</text>
+  <text x="60" y="544" font-size="14" fill="#94a3b8">response targets identity, not capability. The people who pull weights from Hugging Face are the ones it names.</text>
+</svg>

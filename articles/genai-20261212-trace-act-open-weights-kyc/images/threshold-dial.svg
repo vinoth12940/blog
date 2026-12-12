@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" font-family="Inter, 'DejaVu Sans', 'Segoe UI', sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1 1L8 5L1 9" fill="none" stroke="#64748b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1200" height="675" fill="#0f172a"/>
+
+  <text x="60" y="62" font-size="26" font-weight="700" fill="#f1f5f9">The Commerce knob: one threshold decides everything</text>
+  <text x="60" y="92" font-size="15" fill="#94a3b8">The bill names no parameter counts, no benchmarks, no capability tests — an agency will decide all of it later</text>
+
+  <!-- funnel: bill text -> commerce rules -> ecosystems -->
+  <rect x="60" y="140" width="300" height="150" rx="12" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+  <text x="210" y="176" font-size="15" font-weight="600" fill="#e2e8f0" text-anchor="middle">The bill, as introduced</text>
+  <text x="210" y="206" font-size="13" fill="#94a3b8" text-anchor="middle">&quot;models above size or</text>
+  <text x="210" y="226" font-size="13" fill="#94a3b8" text-anchor="middle">capability thresholds&quot;</text>
+  <text x="210" y="246" font-size="13" fill="#94a3b8" text-anchor="middle">— undefined</text>
+  <text x="210" y="274" font-size="12.5" fill="#64748b" text-anchor="middle">No published text yet</text>
+
+  <line x1="360" y1="215" x2="430" y2="215" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="395" y="202" font-size="12.5" fill="#94a3b8" text-anchor="middle">delegates</text>
+
+  <rect x="440" y="140" width="300" height="150" rx="12" fill="#1a1f2e" stroke="#fbbf24" stroke-width="1.5"/>
+  <text x="590" y="176" font-size="15" font-weight="600" fill="#fcd34d" text-anchor="middle">Commerce Department</text>
+  <text x="590" y="206" font-size="13" fill="#94a3b8" text-anchor="middle">writes and enforces the rules;</text>
+  <text x="590" y="226" font-size="13" fill="#94a3b8" text-anchor="middle">sets size and capability</text>
+  <text x="590" y="246" font-size="13" fill="#94a3b8" text-anchor="middle">thresholds by regulation</text>
+  <text x="590" y="274" font-size="12.5" fill="#64748b" text-anchor="middle">Unelected, revisable, durable</text>
+
+  <line x1="740" y1="215" x2="810" y2="215" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
+
+  <!-- two outcomes -->
+  <rect x="820" y="120" width="320" height="120" rx="12" fill="#1e1e2e" stroke="#5eead4" stroke-width="1"/>
+  <text x="980" y="150" font-size="14.5" font-weight="600" fill="#5eead4" text-anchor="middle">TIGHT definition</text>
+  <text x="980" y="176" font-size="13" fill="#94a3b8" text-anchor="middle">Only frontier-adjacent weights gated;</text>
+  <text x="980" y="196" font-size="13" fill="#94a3b8" text-anchor="middle">7B-family fine-tunes and tooling stay open;</text>
+  <text x="980" y="216" font-size="13" fill="#94a3b8" text-anchor="middle">research flows as usual</text>
+
+  <rect x="820" y="270" width="320" height="120" rx="12" fill="#1e1e2e" stroke="#fca5a5" stroke-width="1"/>
+  <text x="980" y="300" font-size="14.5" font-weight="600" fill="#fca5a5" text-anchor="middle">LOOSE definition</text>
+  <text x="980" y="326" font-size="13" fill="#94a3b8" text-anchor="middle">Most open-weight releases gated;</text>
+  <text x="980" y="346" font-size="13" fill="#94a3b8" text-anchor="middle">KYC before every significant download;</text>
+  <text x="980" y="366" font-size="13" fill="#94a3b8" text-anchor="middle">hobbyists become compliance subjects</text>
+
+  <!-- escape hatch -->
+  <rect x="60" y="330" width="680" height="150" rx="12" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+  <text x="84" y="364" font-size="15" font-weight="600" fill="#c4b5fd">The escape hatch everyone already sees</text>
+  <text x="84" y="394" font-size="13" fill="#94a3b8">KYC gates platforms, not weights. The files themselves don&apos;t change.</text>
+  <text x="84" y="416" font-size="13" fill="#94a3b8">Peer-to-peer distribution needs no platform at all — AntSeed, a P2P</text>
+  <text x="84" y="436" font-size="13" fill="#94a3b8">inference network, is already marketing itself as the way around:</text>
+  <text x="84" y="458" font-size="13" font-style="italic" fill="#e2e8f0">&quot;The largest AI provider will be all of us.&quot;</text>
+
+  <!-- bottom takeaway -->
+  <rect x="60" y="520" width="1080" height="105" rx="12" fill="#1a1f2e" stroke="#334155" stroke-width="1"/>
+  <text x="84" y="556" font-size="15" font-weight="700" fill="#f1f5f9">Why builders should care even if they never download a Chinese model</text>
+  <text x="84" y="584" font-size="13.5" fill="#cbd5e1">Threshold regimes written for one adversary rarely stay narrow. Whatever Commerce defines becomes the compliance</text>
+  <text x="84" y="606" font-size="13.5" fill="#cbd5e1">surface for every platform that hosts weights — and the bill&apos;s own sponsors decide nothing about scope after the vote.</text>
+</svg>
