@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The AI Attack Chain Arrives: ARTEX, 80 Government Sites, and a 69-Second Breach</title>
+    <meta name="description" content="An open-source AI pentesting framework called ARTEX is now the engine behind the fastest breach campaigns ever documented: 80 US government sites in days, a vCenter identity estate dumped in 69 seconds, and intrusions that go from targeting to privileged access in under three hours.">
+    <meta property="og:title" content="The AI Attack Chain Arrives: ARTEX, 80 Government Sites, and a 69-Second Breach">
+    <meta property="og:type" content="article">
+    <meta property="article:published_time" content="2026-12-16">
+    <meta property="og:description" content="ARTEX is an open-source agentic hacking framework. The FBI says intrusions now reach privileged access in under three hours. This week it hit a vCenter server in 69 seconds — and 80 government sites before that.">
+    <meta property="og:image" content="https://vinoth12940.github.io/blog/articles/genai-20261216-artex-ai-attack-chain/images/hero-attack-chain.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, sans-serif; background: #0a0a0a; color: #e5e5e5; line-height: 1.75; }
+        main { max-width: 780px; margin: 0 auto; padding: 2rem 1.5rem; }
+        h1 { font-size: 2.25rem; font-weight: 700; line-height: 1.2; color: #fff; margin-bottom: 1rem; }
+        .meta { color: #888; font-size: 0.9rem; margin-bottom: 2rem; }
+        h2 { font-size: 1.5rem; font-weight: 600; color: #fff; margin-top: 2.5rem; margin-bottom: 1rem; }
+        h3 { font-size: 1.15rem; font-weight: 600; color: #d4d4d4; margin-top: 1.75rem; margin-bottom: 0.75rem; }
+        p { margin-bottom: 1.25rem; color: #c9c9c9; }
+        a { color: #60a5fa; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        blockquote { border-left: 3px solid #a78bfa; padding: 1rem 1.25rem; margin: 1.5rem 0; background: #0f1729; border-radius: 0 8px 8px 0; color: #b8b8b8; font-style: italic; }
+        ul { margin: 0 0 1.25rem 1.5rem; color: #c9c9c9; }
+        li { margin-bottom: 0.5rem; }
+        img { width: 100%; border-radius: 12px; margin: 1.5rem 0 0.5rem; border: 1px solid #1f2937; }
+        .figcap { font-size: 0.85rem; color: #737373; text-align: center; margin-bottom: 1.75rem; font-style: italic; }
+        .stat-list { list-style: none; margin-left: 0; background: #111418; border: 1px solid #1f2937; border-radius: 12px; padding: 1.25rem 1.5rem; }
+        .stat-list li { padding: 0.4rem 0; border-bottom: 1px solid #1a1f26; }
+        .stat-list li:last-child { border-bottom: none; }
+        hr { border: none; border-top: 1px solid #262626; margin: 2.5rem 0; }
+        strong { color: #f1f5f9; }
+    </style>
+</head>
+<body>
+<main>
+    <h1>The AI Attack Chain Arrives: ARTEX, 80 Government Sites, and a 69-Second Breach</h1>
+    <p class="meta">December 16, 2026 · AI / Security / DevOps · 9 min read</p>
+
+    <p>For two years, "AI-powered cyberattacks" has mostly been a conference keynote phrase. This month it became a specific thing you can name, download, and watch operate. The engine is called <strong>ARTEX</strong> — an open-source, agentic penetration-testing framework released on GitHub in July 2026. The FBI now says it has powered intrusions that go from initial targeting to privileged access <strong>in under three hours</strong>. On Tuesday, CISA put a critical VMware vCenter bug on its Known Exploited Vulnerabilities catalog after an AI-assisted attack dumped an entire identity estate <strong>69 seconds</strong> after first exploitation. And between those two events: roughly 80 US government sites breached in a single campaign.</p>
+
+    <p>I've written before about <a href="https://vinoth12940.github.io/blog/articles/genai-20261202-cairn-agentic-zero-day/">AI agents finding zero-days in minutes</a> and about <a href="https://vinoth12940.github.io/blog/articles/genai-20261212-trace-act-open-weights-kyc/">Congress reaching for identity checks</a> because politicians can feel this wave coming. This is the article about the wave itself — what the attack chain actually looks like now, broken down from incident reports published this week. It reads like a system architecture diagram, because that's what it is.</p>
+
+    <ul class="stat-list">
+        <li><strong>Under 3 hours</strong> — targeting to privileged access in ARTEX-enabled intrusions, per FBI FLASH advisory, Nov 13</li>
+        <li><strong>80 government sites</strong> — breached in one campaign: 7 federal agencies, federal courts, 10 state agencies, 45 municipal bodies</li>
+        <li><strong>5 days</strong> — from vCenter CVE disclosure to a production appliance owned via an AI-modified exploit</li>
+        <li><strong>69 seconds</strong> — from first exploitation to the full SSO directory dumped: 1,500+ entries</li>
+        <li><strong>1,600+</strong> — publicly exposed ARTEX operator consoles found by researchers, early November</li>
+        <li><strong>DeepSeek Flash</strong> — the model family dominating observed attacker usage, per the FBI</li>
+    </ul>
+
+    <img src="https://vinoth12940.github.io/blog/articles/genai-20261216-artex-ai-attack-chain/images/hero-attack-chain.png" alt="Architecture of the ARTEX agentic offensive framework: an operator types one plain-language goal, a goals model breaks it into verifiable objectives, a planner agent reads a shared knowledge graph and issues short attack intents, and parallel worker agents run real shells and offensive tools for reconnaissance, exploitation, and verification, writing findings back to the graph. A model-agnostic LLM pool spans DeepSeek Flash, Claude, GPT, GLM, Grok, and Kimi with failover on quota or errors.">
+    <p class="figcap">The attack chain, as architecture: operator sets a goal, agents do everything else.</p>
+
+    <h2>Meet ARTEX: an open-source framework that runs the whole chain</h2>
+
+    <p>ARTEX started the way a lot of security tooling does: a developer named <strong>Autumn-27</strong> published an AI autonomous penetration-testing system on GitHub in July 2026, nominally for authorized testing. It reached an estimated 1,500–2,000 stars within ten weeks. The architecture is genuinely good engineering — a Go backend coordinating multiple LLM agents, a Next.js console, PostgreSQL storage. That quality is exactly the problem.</p>
+
+    <p>Here's the loop. The operator types a goal in plain language. A <strong>goals model</strong> breaks the engagement into objectives that can be verified. A <strong>planner agent</strong> continuously reviews a knowledge graph of discovered assets and findings, then issues short attack directives called <em>intents</em>. <strong>Worker agents</strong> claim those intents and execute them with a real shell and integrated offensive tools — web vulnerability exploitation covering SQL injection, server-side template injection, XXE, file upload flaws, authentication bypasses, and IDOR. Everything they learn gets written back to the graph, and the planner adapts.</p>
+
+    <p>Two design details move this from "cool demo" to "threat intelligence briefing material." First, ARTEX is <strong>model-agnostic with a failover pool</strong>: if one provider refuses, rate-limits, errors, or runs out of quota, the campaign switches to the next key, in a configurable priority order, with cooldowns. The FBI's analysis of attacker-controlled instances found <strong>DeepSeek Flash family models dominating</strong> — cheap, capable, and with few observable guardrails when the task is framed as penetration testing. Second, Microsoft notes operators can plug in open-weight or deliberately <em>abliterated</em> models — guardrails stripped out — meaning <strong>ARTEX activity is not constrained by any single provider's safety controls or visible in any single provider's telemetry</strong>.</p>
+
+    <blockquote>From the FBI's FLASH advisory, November 13: ARTEX lets threat actors with minimal technical expertise run complex, multi-target operations simultaneously — fundamentally accelerating attack velocity and expanding operational scale.</blockquote>
+
+    <p>The original repo came down on October 8 after abuse reports. It did not matter. The FBI documents proliferation through community forks, archived copies, localized variants, and a commercial version called <strong>ARTEX PRO</strong>. By early November, researchers had counted <strong>over 1,600 publicly exposed ARTEX consoles</strong> — operators running their hacking infrastructure so carelessly that anyone can find it. Total deployments, including firewalled ones, are likely far higher.</p>
+
+    <p>Who's using it? Microsoft's threat intelligence names four groups integrating ARTEX into their tooling: <strong>Storm-0940</strong> (China-aligned), <strong>Pearl Sleet</strong>, <strong>Crystal Typhoon</strong>, and <strong>Salt Typhoon</strong> — a mix of state-sponsored and financially motivated actors. The documented campaigns include a ConnectWise Cloud Backup supply-chain compromise that hit attempted sign-ins across <strong>2,250+ downstream tenants at about 2,900 attempts per minute</strong>, and attacks on South Korean financial institutions that exfiltrated personal data of roughly <strong>67,000 people</strong>.</p>
+
+    <h2>The wave: one IIS bug, 80 government sites, nine days</h2>
+
+    <p>Now zoom out from the tool to the campaign it enabled. On December 8, Microsoft disclosed <strong>NemesIIS (CVE-2026-142748)</strong> — a CVSS 9.8, unauthenticated remote code execution in the ASP.NET runtime compilation pipeline affecting .NET Framework 3.5 through 4.8.1. No user interaction required; a crafted HTTP request executes code with the web application's permissions. .NET 5+ and .NET Core are not affected, which matters if you're auditing your own exposure.</p>
+
+    <p>The timeline after disclosure is the part that should rewire your patch cadence:</p>
+
+    <ul>
+        <li><strong>Dec 8</strong> — Microsoft advisory published. At publication, no exploitation detected.</li>
+        <li><strong>Dec 9</strong> — CISA adds it to the KEV catalog the same day. VulnCheck publishes PoC material. GreyNoise observes in-the-wild exploitation. Searchlight Cyber releases full technical analysis.</li>
+        <li><strong>Dec 9–11</strong> — Rapid7 sees weaponized enumeration commands ("NEMESIIS-RCE" markers) across customer environments, followed by <strong>ASP.NET machine-key theft</strong> and Cobalt Strike beacon deployment.</li>
+        <li><strong>Dec 11</strong> — Infrawatch, a UK firm mapping internet traffic, counts <strong>80 government sites</strong> hit, including the Department of Energy.</li>
+        <li><strong>Dec 16</strong> — the Justice Department confirms it is investigating a cyberattack on its own legacy emergency alert system.</li>
+    </ul>
+
+    <p>That machine-key theft deserves a sentence of its own, because it's the detail most people will skip and the one that bites hardest. The attackers didn't just pop shells — they pulled ASP.NET <strong>machine keys</strong> from config files and the registry. Those keys let an attacker forge application state and maintain access that <strong>survives patching</strong>. Rapid7's guidance is explicit: patch on an emergency basis, outside normal cycles, and investigate internet-facing systems for compromise — because a patch alone doesn't evict an attacker holding your machine keys.</p>
+
+    <p>The victim list from Infrawatch, per CNN: seven federal agencies (three with national-security responsibilities), multiple federal courts, ten state agencies — some of which had to take unemployment benefits systems offline — and 45 municipal government bodies. The hackers planted web shells and built backup access paths in case they lost the first foothold. Infrawatch believes the same AI toolset was behind a recent hack of an unclassified system used by the CIA and the Office of the Director of National Intelligence.</p>
+
+    <blockquote>"This is one of the fastest and most widespread intrusions I've seen in my career. What previously might have taken a team of skilled hackers days or weeks can now be accomplished by a single actor in a matter of hours." — Lloyd Davies, CEO, Infrawatch</blockquote>
+
+    <img src="https://vinoth12940.github.io/blog/articles/genai-20261216-artex-ai-attack-chain/images/nemesiis-wave.png" alt="Timeline of the NemesIIS campaign: Microsoft advisory December 8, CISA KEV listing plus public PoC and in-the-wild exploitation December 9, enumeration tokens and machine-key theft with Cobalt Strike December 9 to 11, Infrawatch counting 80 government sites December 11, and the Justice Department confirming an investigation into its legacy alert system December 16. Stat cards break down the victims: 7 federal agencies, 10 state agencies, 45 municipal bodies, 80 sites total including Energy.">
+    <p class="figcap">Nine days from advisory to the DOJ — each step below ran at machine speed.</p>
+
+    <h2>The vCenter attack: five days from patch to owned</h2>
+
+    <p>The government wave ran on one vulnerability at scale. The second incident this week is a study in what happens when an agentic attacker gets a fresh CVE. On November 24, Broadcom patched <strong>CVE-2026-123903</strong> — CVSS 9.8, an authentication bypass in VMware Directory Service, the identity backbone of vCenter. A proof-of-concept exploit was published immediately after disclosure.</p>
+
+    <p>Five days later, on November 29, an unattributed threat actor cloned that PoC onto a rented VPS — and <strong>removed its safety checks and automatic rollback</strong>, turning a researcher's tool into a persistent attack weapon. SecurityWeek's report, based on Hive Pro's incident analysis, describes this as an AI-assisted attack. Think about what that modification actually means: the time between "public PoC exists" and "AI-refactored weapon exists" is now <strong>under a week, and the refactoring itself is automated</strong>.</p>
+
+    <p>The target was a single unpatched, web-accessible vCenter appliance in Japan. The attack chain, step by step:</p>
+
+    <ul>
+        <li><strong>The bypass</strong> — the exploit plants an access token for an administrator identity inside a failed LDAP SASL bind. The server rejects the bind but never clears the claimed identity from the session. Every subsequent request on that connection runs as administrator.</li>
+        <li><strong>The persistence</strong> — the attacker created a new user named "Service Monitor" (svcmon) in the built-in Administrators group. That account survives the CVE patch. Patching the vulnerability does not remove the attacker.</li>
+        <li><strong>The haul</strong> — within <strong>69 seconds</strong> of first exploitation, the actor dumped the entire SSO directory over the same LDAP session: 1,500+ entries covering users, groups, service principals, ACLs, certificates, identity-provider settings, and license keys.</li>
+        <li><strong>The keys</strong> — they extracted the raw bytes of the Kerberos master key and the STS SAML signing private key. With those, forging valid SAML tokens for any vCenter user is possible. No forgery was observed this time. The capability is banked.</li>
+    </ul>
+
+    <p>What stopped full compromise was almost comic: the appliance's clock and backend services were already broken, so the attacker couldn't get hands-on through the vSphere Client, REST API, or VAMI, and live-guessed SSH passwords failed. An AI-accelerated attack was defeated in part by a broken server. That's not a defense strategy; that's luck with a good alibi.</p>
+
+    <img src="https://vinoth12940.github.io/blog/articles/genai-20261216-artex-ai-attack-chain/images/vcenter-timeline.png" alt="Timeline of the vCenter attack: Broadcom patches CVE-2026-123903 on November 24 with the PoC published immediately, an AI-assisted attacker clones the PoC onto a rented VPS and strips safety checks and rollback on November 29, exploits a failed LDAP bind identity carry-over and creates the svcmon admin user for persistence, dumps the entire SSO directory in 69 seconds with 1500 plus entries, and CISA adds the CVE to the KEV catalog on December 15 with a federal patch deadline of December 18.">
+    <p class="figcap">Disclosure to owned: five days. Disclosure to federal patch deadline: three weeks. The attacker doesn't wait for your calendar.</p>
+
+    <img src="https://vinoth12940.github.io/blog/articles/genai-20261216-artex-ai-attack-chain/images/vcenter-blast.png" alt="Blast radius of the 69-second vCenter attack: the dumped SSO directory covered users, groups, service principals, access control lists, certificates, identity provider settings, license keys, and SRP password verifiers for 28 accounts; the extracted key material includes the raw Kerberos master key and the STS SAML signing private key, enabling token forgery capabilities that were not observed in use. Persistence came from a rogue Service Monitor administrator account that survives patching, while broken appliance services and failed SSH password guessing limited hands-on access.">
+    <p class="figcap">The blast radius: identity map stolen, mint-new-identity keys extracted, persistence installed.</p>
+
+    <h2>Why this is a step-change, not another headline</h2>
+
+    <p>I've been tracking AI-security claims long enough to be skeptical of keynote numbers. What convinces me here is the specificity of the incident data — timestamps, session logs, entry counts — from four independent sources: the FBI, Microsoft, Hive Pro via SecurityWeek, and Infrawatch via CNN. The step-change isn't that AI can write exploits. It's three structural shifts:</p>
+
+    <ul>
+        <li><strong>The loop closed.</strong> Goal setting, planning, execution, and verification used to be human work at every stage. ARTEX-style frameworks made every stage agent-driven, with the human only typing the objective. That's why one actor now does a team's work in hours.</li>
+        <li><strong>Guardrails became a routing problem.</strong> When a model refuses, the framework doesn't stop — it fails over to another provider, another key, or a locally hosted abliterated model. Safety controls still work per-model; they just no longer constrain the campaign.</li>
+        <li><strong>The weaponization lag collapsed.</strong> PoC to AI-modified persistent weapon: five days. Advisory to mass exploitation: one day. The patch cycles most organizations actually run — quarterly, monthly, "when we get to it" — are now slower than the attack lifecycle.</li>
+    </ul>
+
+    <img src="https://vinoth12940.github.io/blog/articles/genai-20261216-artex-ai-attack-chain/images/model-pool.png" alt="Why model guardrails do not stop ARTEX: the console runs a priority-ordered LLM pool with cooldown timers that switches on quota, error, invalid key, or refusal. DeepSeek Flash family models dominate observed attacker usage because they are cheap, capable, and have few observable guardrails when framed as penetration testing. Frontier APIs like Claude and GPT apply safety controls until operators jailbreak or abliterate models, and open-weight GLM, Grok, and Kimi models run guardrail-free and invisible to any provider. The result is that no single provider sees the whole campaign, so detection must be behavioral. FBI stat cards: under three hours to privileged access, 1600 plus exposed consoles, 2250 plus tenants hit in the ConnectWise compromise, and four named threat actor groups.">
+    <p class="figcap">The failover pool is the reason "the lab will catch it" stopped being true.</p>
+
+    <blockquote>Microsoft's framing, November 25: the most reliable and durable signal of ARTEX activity is behavioral — bursts of machine-speed, exhaustively iterating attack traffic — because threat actors vary IPs and user agents to defeat static signatures.</blockquote>
+
+    <p>There's a defensive mirror image too, and it landed the same week. On December 15, Anthropic published its disruption of a Russian recruitment operation that used Claude to build its back office — CRM, recruiter scripts, a visa app — across 12+ accounts and 52+ people. The telling detail: individual prompts looked like ordinary small-business software work. Anthropic caught it by examining activity <em>collectively</em>, and published a YARA rule and indicators so other defenders can hunt the same pattern. OpenAI's parallel report counted roughly ten AI models and sixty services involved. Both labs are building exactly the behavioral, cross-account detection that machine-speed offense forces.</p>
+
+    <h2>What you should actually do this week</h2>
+
+    <p>If you run infrastructure — a homelab with exposed services, a startup's cloud, a company's vSphere estate — here's the prioritized list, straight from the advisories:</p>
+
+    <ul>
+        <li><strong>Patch NemesIIS on an emergency basis.</strong> .NET Framework 3.5–4.8.1 with ASP.NET runtime compilation is the exposure. Install the December 8 update and restart. .NET 5+/Core-only stacks are not affected. If you run third-party ASP.NET applications, you need the vendor's fixed build.</li>
+        <li><strong>Assume key theft if you were exposed.</strong> Internet-facing ASP.NET systems that were unpatched before December 9 should rotate ASP.NET machine keys and application secrets — patching alone leaves attacker-forged state alive.</li>
+        <li><strong>Patch vCenter before December 18.</strong> Versions 9.1.2, 9.0.2.0300, and 8.0 U3m carry the CVE-2026-123903 fix. That's the CISA deadline for federal agencies; treat it as your own.</li>
+        <li><strong>Hunt for rogue administrators.</strong> The vCenter attacker created "Service Monitor" (svcmon) in the built-in Administrators group. Audit your identity stores for accounts you didn't create, especially innocuous-sounding monitoring-style names. If you find one, reset all credentials and secrets — the directory dump means everything is compromised.</li>
+        <li><strong>Get management planes off the internet.</strong> Both incidents started with web-accessible infrastructure: an exposed ASP.NET app and a web-accessible vCenter appliance. And 1,600 people are running ARTEX consoles on the public internet — don't be the 1,601st with anything, ever.</li>
+        <li><strong>Detect behavior, not signatures.</strong> The durable signal is machine-speed bursts: exhaustive recon, rapid retry loops, enumeration-to-exploitation in seconds. If your monitoring only alerts on known-bad IPs and user agents, it was built for the previous war.</li>
+    </ul>
+
+    <hr>
+
+    <p>My take: the security industry has spent 2026 debating whether AI meaningfully helps attackers, and the answer arrived as receipts. A framework built by one developer, tuned by its community, became shared infrastructure for state-aligned groups and common criminals alike — the same open-source dynamic that gave us Linux and, unfortunately, this. The defensive lesson isn't panic; it's cadence. Patch 9.8s with public PoCs in days, not cycles. Rotate keys after exposure instead of trusting the patch. Watch behavior instead of signatures. The attackers have already re-architected around agents. The defenders' architecture — human-speed, signature-based, patch-by-quarter — is the thing that actually needs the rewrite.</p>
+
+    <p class="meta">Sources: FBI IC3 FLASH-20261113-001, Threat Overview of ARTEX (November 13, 2026); Microsoft Security Blog, "What defenders need to know about ARTEX" (November 25, 2026) and Storm-0940/ConnectWise analysis (October 21, 2026); Hive Pro incident analysis via SecurityWeek, "Critical VMware vCenter Flaw Exploited in AI-Assisted Attack" (December 16, 2026); Rapid7 Emergent Threat Response on NemesIIS CVE-2026-142748 (December 9, 2026); CNN reporting on Infrawatch's 80-site findings (December 11–12, 2026); Politico and Reuters on the DOJ investigation (December 16, 2026); Anthropic threat-intelligence disclosure via Unite.AI (December 15, 2026); GitHub BaaRai/ARTEX repository description.</p>
+</main>
+</body>
+</html>
