@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" font-family="Inter, 'DejaVu Sans', 'Segoe UI', sans-serif">
+  <rect x="0" y="0" width="1200" height="675" fill="#0f172a"/>
+
+  <text x="60" y="58" font-size="26" font-weight="700" fill="#f1f5f9">Open weights went from a third of AI consumption to most of it</text>
+  <text x="60" y="88" font-size="15" fill="#94a3b8">Share of AI tokens consumed via open-weight models on OpenRouter - data cited by WIRED, December 2026</text>
+
+  <!-- Left: growth bars -->
+  <line x1="120" y1="590" x2="520" y2="590" stroke="#334155" stroke-width="1.5"/>
+  <rect x="170" y="456" width="110" height="134" rx="8" fill="#334155"/>
+  <text x="225" y="440" font-size="22" font-weight="700" fill="#94a3b8" text-anchor="middle">31%</text>
+  <text x="225" y="618" font-size="13.5" fill="#94a3b8" text-anchor="middle">end of 2025</text>
+
+  <line x1="300" y1="400" x2="380" y2="330" stroke="#5eead4" stroke-width="2"/>
+  <polygon points="380,330 366,334 376,344" fill="#5eead4"/>
+
+  <rect x="390" y="234" width="110" height="356" rx="8" fill="#5eead4"/>
+  <text x="445" y="218" font-size="22" font-weight="700" fill="#5eead4" text-anchor="middle">78%</text>
+  <text x="445" y="618" font-size="13.5" fill="#94a3b8" text-anchor="middle">late 2026</text>
+
+  <!-- Right: composition card -->
+  <g>
+    <rect x="620" y="130" width="520" height="230" rx="14" fill="#1e1e2e" stroke="#f87171" stroke-width="1"/>
+    <text x="650" y="172" font-size="17" font-weight="700" fill="#f87171">Who fills that demand today?</text>
+    <text x="650" y="210" font-size="30" font-weight="700" fill="#f1f5f9">83%</text>
+    <text x="780" y="210" font-size="15" fill="#cbd5e1">of open-weight usage is Chinese labs:</text>
+    <text x="780" y="234" font-size="15" fill="#cbd5e1">Moonshot (Kimi K3.1 Pro), DeepSeek, Z.ai</text>
+    <text x="650" y="280" font-size="13.5" fill="#94a3b8">Almost all of the most popular open-weight models are</text>
+    <text x="650" y="302" font-size="13.5" fill="#94a3b8">developed in China - the gap Mistral is attacking on price,</text>
+    <text x="650" y="324" font-size="13.5" fill="#94a3b8">security posture, and EU AI Act compliance.</text>
+  </g>
+
+  <!-- Right: Mistral bet card -->
+  <g>
+    <rect x="620" y="390" width="520" height="220" rx="14" fill="#1e1e2e" stroke="#5eead4" stroke-width="1"/>
+    <text x="650" y="432" font-size="17" font-weight="700" fill="#5eead4">Mistral's bet</text>
+    <text x="650" y="466" font-size="14.5" fill="#cbd5e1">Not the smartest open weights - the cheapest per unit of</text>
+    <text x="650" y="490" font-size="14.5" fill="#cbd5e1">intelligence, trained with NVIDIA on DSX AI Factory, tuned</text>
+    <text x="650" y="514" font-size="14.5" fill="#cbd5e1">for the workloads that pay bills: coding, cyber defense, finance.</text>
+    <text x="650" y="556" font-size="14" font-style="italic" fill="#94a3b8">"There is no good reason to use the Chinese models anymore."</text>
+    <text x="650" y="580" font-size="13" fill="#64748b">- Pierre Stock, VP of science operations, Mistral, to WIRED</text>
+  </g>
+</svg>

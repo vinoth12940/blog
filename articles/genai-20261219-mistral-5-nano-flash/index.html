@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mistral 5 Nano and Flash: Near-Frontier Open Weights on a Single GPU</title>
+    <meta name="description" content="Mistral's first Mistral 5 models are open-weight MoE builds with NVIDIA: Nano runs on one Hopper GPU at $0.105 per million input tokens, Flash beats their own trillion-parameter flagship on coding and cybersecurity at 40% of the weight. Specs, benchmarks, license gotchas, and a self-hoster's routing table.">
+    <meta property="og:title" content="Mistral 5 Nano and Flash: Near-Frontier Open Weights on a Single GPU">
+    <meta property="og:type" content="article">
+    <meta property="article:published_time" content="2026-12-19">
+    <meta property="og:description" content="Open weights now carry 78% of AI consumption. Mistral's answer: two small MoE models with NVIDIA that beat their own flagship at 1/11 to 2/5 the size — and Nano runs on one GPU.">
+    <meta property="og:image" content="https://vinoth12940.github.io/blog/articles/genai-20261219-mistral-5-nano-flash/images/hero-mistral5.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, sans-serif; background: #0a0a0a; color: #e5e5e5; line-height: 1.75; }
+        main { max-width: 780px; margin: 0 auto; padding: 2rem 1.5rem; }
+        h1 { font-size: 2.25rem; font-weight: 700; line-height: 1.2; color: #fff; margin-bottom: 1rem; }
+        .meta { color: #888; font-size: 0.9rem; margin-bottom: 2rem; }
+        h2 { font-size: 1.5rem; font-weight: 600; color: #fff; margin-top: 2.5rem; margin-bottom: 1rem; }
+        h3 { font-size: 1.15rem; font-weight: 600; color: #d4d4d4; margin-top: 1.75rem; margin-bottom: 0.75rem; }
+        p { margin-bottom: 1.25rem; color: #c9c9c9; }
+        a { color: #60a5fa; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        blockquote { border-left: 3px solid #a78bfa; padding: 1rem 1.25rem; margin: 1.5rem 0; background: #0f1729; border-radius: 0 8px 8px 0; color: #b8b8b8; font-style: italic; }
+        ul { margin: 0 0 1.25rem 1.5rem; color: #c9c9c9; }
+        li { margin-bottom: 0.5rem; }
+        img { width: 100%; border-radius: 12px; margin: 1.5rem 0 0.5rem; border: 1px solid #1f2937; }
+        .figcap { font-size: 0.85rem; color: #737373; text-align: center; margin-bottom: 1.75rem; font-style: italic; }
+        .stat-list { list-style: none; margin-left: 0; background: #111418; border: 1px solid #1f2937; border-radius: 12px; padding: 1.25rem 1.5rem; }
+        .stat-list li { padding: 0.4rem 0; border-bottom: 1px solid #1a1f26; }
+        .stat-list li:last-child { border-bottom: none; }
+        hr { border: none; border-top: 1px solid #262626; margin: 2.5rem 0; }
+        strong { color: #f1f5f9; }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Mistral 5 Nano and Flash: Near-Frontier Open Weights on a Single GPU</h1>
+    <p class="meta">December 19, 2026 · AI / Open Source / Self-Hosting · 9 min read</p>
+
+    <p>On December 17, Mistral shipped the first two members of its Mistral 5 family — <strong>Nano</strong> and <strong>Flash</strong> — and quietly changed the math for anyone who runs their own AI hardware. These are open-weight mixture-of-experts models, pretrained with NVIDIA's Nemotron teams on the DSX AI Factory platform and post-trained by Mistral. The weights are on Hugging Face today. The preview API starts at <strong>$0.105 per million input tokens</strong>. And Nano — the 95-billion-parameter one — runs on <strong>a single Hopper GPU</strong>.</p>
+
+    <p>The headline claim is bolder than the pricing: both models surpass <strong>Mistral Large 4</strong>, the lab's own October flagship, as the best open-weight models for coding and cybersecurity — at roughly <strong>1/11 and 2/5 of the flagship's size</strong>. If that holds up under independent testing, it's the strongest argument yet that the self-hosted tier of the AI stack just moved up a class.</p>
+
+    <ul class="stat-list">
+        <li><strong>95B total / 7B active</strong> — Mistral 5 Nano: one Hopper GPU, $0.105/M input, $0.30/M output</li>
+        <li><strong>422B total / 24B active</strong> — Mistral 5 Flash: $0.21/M input, $0.60/M output, Artificial Analysis index 40.4</li>
+        <li><strong>1/11 and 2/5</strong> — size versus Mistral Large 4 (~1.05T total, 52B active), which both models beat on coding and cybersecurity open-weight rankings</li>
+        <li><strong>40.4 / 35.6</strong> — Flash and Nano on the Artificial Analysis Intelligence Index; Mistral says Nano scores one point above Claude Haiku 5.5</li>
+        <li><strong>78%</strong> — share of AI consumption through open-weight models on OpenRouter, up from 31% at the end of 2025 (via WIRED)</li>
+        <li><strong>83%</strong> — of that open-weight usage goes to Chinese labs: Moonshot, DeepSeek, Z.ai</li>
+    </ul>
+
+    <img src="https://vinoth12940.github.io/blog/articles/genai-20261219-mistral-5-nano-flash/images/hero-mistral5.png" alt="Spec cards for Mistral 5 Nano and Mistral 5 Flash: Nano has 95 billion total parameters with 7 billion active per token, runs on one Hopper GPU, scores 35.6 on the Artificial Analysis index, and costs 0.105 dollars per million input tokens and 0.30 per million output tokens; Flash has 422 billion total parameters with 24 billion active, scores 40.4, and costs 0.21 and 0.60 dollars per million tokens. Both are released under the Ecosystem Open-Weight 5 license, described as a modified MIT license with different commercial terms for large companies and model hosters, with a one-billion-dollar revenue threshold reported by VentureBeat.">
+    <p class="figcap">Two models, one pitch: the most intelligence per dollar you can pull onto your own hardware.</p>
+
+    <h2>What actually shipped</h2>
+
+    <p>Both models are sparse <strong>mixture-of-experts</strong> builds. The number that matters for serving cost is the <em>active</em> parameter count: how much of the network fires for each token. Nano uses 7 billion of its 95 billion parameters per token; Flash uses 24 billion of its 422 billion. That's why a 95B model can run interactively on one 80GB Hopper GPU, and why Flash can price its API at a fraction of dense-model rates.</p>
+
+    <p>The development model is as interesting as the specs. Mistral didn't train these alone — the pretraining ran with NVIDIA's Nemotron teams as part of what's being called the <strong>Nemotron Coalition</strong>, an open co-development collaboration, with post-training handled in Paris. The naming continues Mistral's affectionately silly tradition: Large 4 was "Le Chonk," and the press coverage has already adopted "NanoChonks" for these two.</p>
+
+    <p>WIRED's report adds the detail that explains the size-to-capability jump. Mistral has leaned hard on <strong>recursive self-improvement</strong> — each generation of models generates ever-harder training problems for the next one, so the flagship you shipped in October becomes the teacher for the compact model you ship in December.</p>
+
+    <blockquote>"The crucial thing is that they're super small and super efficient. The level of intelligence is unprecedented for the size." — Pierre Stock, VP of science operations at Mistral, to WIRED</blockquote>
+
+    <h2>The numbers that matter</h2>
+
+    <p>On the <strong>Artificial Analysis Intelligence Index</strong>, Flash scores <strong>40.4</strong> and Nano <strong>35.6</strong>. For scale, Nano lands roughly one point above Claude Haiku 5.5 — a hosted, closed model — according to Mistral's own comparison as reported by SiliconANGLE. More pointed: WIRED confirms both models surpass Mistral Large 4, the previous flagship, as <strong>the world's best open-weight model for coding and cybersecurity</strong>. The flagship isn't obsolete — it's still the intelligence ceiling — but for the two workload classes that pay most bills, the small models now lead the open-weight field.</p>
+
+    <p>Mistral also says Flash solved <strong>77% of held-out software tasks</strong> drawn from its own repositories, up from 60% for an earlier Mistral model. Treat that number carefully: it's a company-selected task set, not an independent benchmark. CryptoBriefing adds that Flash entered the Agent Arena Index at <strong>1,162 points with a median task cost of $0.18</strong>, ranking sixth among tracked labs — again, early single-source data from a preview release.</p>
+
+    <p>The honest caveat sits in Mistral's own positioning: Flash still falls short of <strong>Kimi K3.1 Pro</strong> (Moonshot), the most capable open-weight model in the world. Nobody at Mistral is claiming the intelligence crown. The claim is that the <em>price per unit of intelligence</em> changes the decision — and that's a claim you can actually check, because the weights are downloadable.</p>
+
+    <img src="https://vinoth12940.github.io/blog/articles/genai-20261219-mistral-5-nano-flash/images/scale-comparison.png" alt="Parameter comparison bars: Mistral Large 4 at roughly 1.05 trillion total parameters with 52 billion active, Mistral 5 Flash at 422 billion total with 24 billion active or about 40 percent of the flagship, and Mistral 5 Nano at 95 billion total with 7 billion active or about 9 percent, annotated as the 2/5 and 1/11 size claims, with a callout explaining recursive self-improvement where each model generation creates harder training problems for the next.">
+    <p class="figcap">The family portrait: the October flagship, and the two December models that beat it where it counts.</p>
+
+    <h2>The economics: price is the whole pitch</h2>
+
+    <p>Preview API pricing is simple, and it's the real story:</p>
+
+    <ul>
+        <li><strong>Nano</strong> — $0.105 per million input tokens, $0.30 per million output, cached input cheaper</li>
+        <li><strong>Flash</strong> — $0.21 per million input tokens, $0.60 per million output, cached input cheaper</li>
+    </ul>
+
+    <p>Put that next to frontier pricing and the gap is hard to overstate. Gemini 4 Carbon launched in October at $2 per million input and $10 per million output — so Nano's input tokens are roughly <strong>19x cheaper</strong> and its output roughly <strong>33x cheaper</strong>. Flash undercuts the same reference by about <strong>9.5x on input</strong> and <strong>16.7x on output</strong>. When a model that beats your flagship on coding and cyber costs a tenth of a cent per thousand input tokens, entire workload classes become viable — document processing, classification, moderation, routing — that were economically silly at frontier rates.</p>
+
+    <img src="https://vinoth12940.github.io/blog/articles/genai-20261219-mistral-5-nano-flash/images/price-comparison.png" alt="Log-scale price comparison per million tokens: input prices of 0.105 dollars for Nano, 0.21 for Flash, and 2.00 for Gemini 4 Carbon; output prices of 0.30 for Nano, 0.60 for Flash, and 10.00 for Carbon, with a note that Nano's 95 billion weights occupy roughly 48 gigabytes at 4-bit quantization and fit a single 80-gigabyte Hopper GPU.">
+    <p class="figcap">Same chart, log scale — otherwise the open-weight bars would be invisible next to Carbon.</p>
+
+    <p>Self-hosting changes the math again. At 4-bit quantization, Nano's ~95B weights occupy roughly <strong>48GB</strong> plus key-value cache — comfortably inside a single 80GB Hopper GPU. Flash at 4-bit is roughly <strong>210GB</strong> of weights: multi-GPU territory for a homelab, routine for a small inference cluster. (Both figures are back-of-envelope estimates from parameter counts; real deployments add overhead for KV cache, activations, and framework overhead.) Against typical on-demand H100 rates — call it $2–3/hour, ballpark — Nano pays for itself quickly if your call volume is high and steady, while the API remains the right default for spiky or light usage.</p>
+
+    <h2>The catch: it's "modified MIT," not MIT</h2>
+
+    <p>The license is where enthusiasm needs a pause button. The weights ship under Mistral's <strong>Ecosystem Open-Weight 5</strong> license, which the company describes as a modified MIT. Download, customize, deploy — yes. But it is not unrestricted open source: <strong>large companies and model hosters face different commercial terms</strong>, and VentureBeat reports a <strong>$1 billion revenue threshold</strong> above which commercial licensing kicks in. If you're a startup or a self-hoster, that likely changes nothing for you. If you're a platform reselling inference, read the license before you build a business on it.</p>
+
+    <p>Second caveat: this is a <strong>preview</strong>. Every benchmark number above — the 40.4, the 35.6, the 77%, the Haiku comparison — is Mistral's own reporting or early third-party coverage of a days-old release. The genuinely interesting chapter comes next, when people who don't work at Mistral run these weights against their own workloads and publish what they find.</p>
+
+    <blockquote>"If you take an open-weight model, you need to guarantee that it won't act as an attack vector. You need to make sure that the model won't try to exfiltrate secrets from your systems or mess with your infrastructure." — Pierre Stock, Mistral, to WIRED</blockquote>
+
+    <h2>Why the timing matters</h2>
+
+    <p>The release lands on a market that has already flipped. OpenRouter's numbers, cited by WIRED, put <strong>open-weight models at 78% of AI consumption</strong>, up from 31% at the end of last year — businesses routing cheaper, controllable models for the bulk of their workload. But <strong>83% of that open-weight usage goes to Chinese labs</strong>: Moonshot, DeepSeek, Z.ai. That concentration is exactly what Mistral is attacking, on three axes at once: price (cheaper per unit of intelligence than the Chinese leaders, it claims), security posture (a Western vendor with high refusal rates on malicious requests and a planned vetting program for offensive-security users), and compliance (a European lab that lives under the EU AI Act it has to satisfy anyway).</p>
+
+    <blockquote>"We doubled down on recursive self-improvement. The idea is to have your current generation of models prepare the next one." — Pierre Stock, Mistral, to WIRED</blockquote>
+
+    <img src="https://vinoth12940.github.io/blog/articles/genai-20261219-mistral-5-nano-flash/images/open-weight-shift.png" alt="Open-weight models grew from 31 percent of AI consumption on OpenRouter at the end of 2025 to 78 percent in late 2026, while 83 percent of open-weight usage goes to Chinese labs including Moonshot, DeepSeek and Z.ai; Mistral's bet is competing on price per unit of intelligence, security posture, and European compliance rather than raw capability.">
+    <p class="figcap">The demand already moved to open weights. Mistral wants the supply to move too.</p>
+
+    <h2>What I'd actually do with these</h2>
+
+    <p>Strip away the benchmark theater and this release is a routing decision. Here's the table I'd use:</p>
+
+    <img src="https://vinoth12940.github.io/blog/articles/genai-20261219-mistral-5-nano-flash/images/decision-flow.png" alt="A three-column routing table for builders: high-volume simple tasks like classification, extraction, moderation and guardrails go to Mistral 5 Nano on one GPU at 19 times cheaper input than Carbon; complex coding and agent work goes to Mistral 5 Flash via API or multi-GPU self-hosting; and the hardest low-volume reasoning stays on hosted frontier APIs like Gemini 4 Carbon or Opus 5.5.">
+    <p class="figcap">Route by workload, not by loyalty. Most tokens want the cheap model.</p>
+
+    <ul>
+        <li><strong>High-volume, simple tasks → Nano.</strong> Classification, extraction, moderation, guardrails, routing — the million-calls-a-day tier. On one GPU you own, or at $0.105/M if you'd rather not own one. This is the model that makes previously "not worth automating" tasks worth automating.</li>
+        <li><strong>Complex coding and agentic work → Flash.</strong> Repo-scale changes, tool chains, vulnerability patching — via the API, or self-hosted across a small GPU cluster if data control demands it. Benchmark it against your current coding model before you migrate anything critical.</li>
+        <li><strong>Hardest reasoning, low volume → keep the frontier API.</strong> Long-horizon planning and novel research still belong on the Carbon/Opus tier. Open weights covering 78% of consumption doesn't mean the last 20% — the part that's genuinely hard — moved.</li>
+        <li><strong>Verify before committing.</strong> Run your own eval set against the downloaded weights. Preview benchmarks are vendor benchmarks until someone else reproduces them.</li>
+    </ul>
+
+    <hr>
+
+    <p>My take: the interesting thing about December 17 isn't that Mistral shipped two good models — it ships good models on schedule. It's the shape of the claim. Mistral isn't chasing Kimi K3.1 Pro's intelligence crown; it's pricing near-frontier capability at commodity rates and betting that <em>most tokens don't need the crown</em>. That bet matches where the market already went: four-fifths of AI consumption now runs on open weights, and the demand curve bends toward whoever makes capability-per-dollar boring. If independent evals confirm the launch numbers, Nano becomes the default "boring workload" model for anyone with a GPU slot — and the phrase "we pay frontier prices for that?" starts showing up in a lot more architecture reviews.</p>
+
+    <p class="meta">Sources: Mistral 5 Nano and Flash announcement coverage — SiliconANGLE (December 17, 2026); WIRED, "Mistral Thinks Its New Open-Weight AI Models Are Cheap Enough to Leapfrog China's"; TechBooky, "Mistral 5 Nano and Flash Target Cheaper, Controllable AI"; VentureBeat on the size and licensing claims; Tom's Hardware on benchmark scores; CryptoBriefing on Agent Arena Index entry; Hugging Face mistralai model listing (verified December 19, 2026); gHacks and join.dev AI news digests (December 18–19, 2026). Gemini 4 Carbon pricing from this blog's October 2026 coverage. Quantization and GPU-fit figures are labeled estimates.</p>
+</main>
+</body>
+</html>

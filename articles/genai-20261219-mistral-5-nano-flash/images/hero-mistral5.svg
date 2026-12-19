@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" font-family="Inter, 'DejaVu Sans', 'Segoe UI', sans-serif">
+  <rect x="0" y="0" width="1200" height="675" fill="#0f172a"/>
+
+  <text x="60" y="58" font-size="26" font-weight="700" fill="#f1f5f9">Mistral 5 Nano and Flash: near-frontier open weights, one GPU</text>
+  <text x="60" y="88" font-size="15" fill="#94a3b8">The first two Mistral 5 models - built with NVIDIA and the Nemotron Coalition, post-trained by Mistral - weights on Hugging Face, preview API live</text>
+
+  <!-- Nano card -->
+  <g>
+    <rect x="60" y="120" width="520" height="390" rx="14" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+    <rect x="60" y="120" width="520" height="8" rx="4" fill="#5eead4"/>
+    <text x="90" y="172" font-size="24" font-weight="700" fill="#5eead4">Mistral 5 Nano</text>
+    <text x="90" y="200" font-size="15" fill="#94a3b8">95B total parameters - 7B active per token (MoE)</text>
+    <line x1="90" y1="222" x2="550" y2="222" stroke="#334155" stroke-width="1"/>
+
+    <text x="90" y="256" font-size="15" fill="#cbd5e1">Hardware</text>
+    <text x="550" y="256" font-size="15" font-weight="700" fill="#f1f5f9" text-anchor="end">one Hopper GPU (H100 80GB class)</text>
+
+    <text x="90" y="292" font-size="15" fill="#cbd5e1">Artificial Analysis index</text>
+    <text x="550" y="292" font-size="15" font-weight="700" fill="#f1f5f9" text-anchor="end">35.6</text>
+
+    <text x="90" y="328" font-size="15" fill="#cbd5e1">Input price</text>
+    <text x="550" y="328" font-size="15" font-weight="700" fill="#f1f5f9" text-anchor="end">$0.105 per million tokens</text>
+
+    <text x="90" y="364" font-size="15" fill="#cbd5e1">Output price</text>
+    <text x="550" y="364" font-size="15" font-weight="700" fill="#f1f5f9" text-anchor="end">$0.30 per million tokens</text>
+
+    <text x="90" y="400" font-size="15" fill="#cbd5e1">Sweet spot</text>
+    <text x="550" y="400" font-size="15" font-weight="700" fill="#5eead4" text-anchor="end">high-volume, simple tasks</text>
+
+    <text x="90" y="436" font-size="15" fill="#cbd5e1">Security posture</text>
+    <text x="550" y="436" font-size="15" font-weight="700" fill="#f1f5f9" text-anchor="end">strong on vuln-patching tests</text>
+
+    <text x="90" y="474" font-size="13.5" fill="#64748b">Preview API pricing, December 2026. Benchmark figures are Mistral's,</text>
+    <text x="90" y="494" font-size="13.5" fill="#64748b">reported by SiliconANGLE and Tom's Hardware - verify on your own workload.</text>
+  </g>
+
+  <!-- Flash card -->
+  <g>
+    <rect x="620" y="120" width="520" height="390" rx="14" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+    <rect x="620" y="120" width="520" height="8" rx="4" fill="#a78bfa"/>
+    <text x="650" y="172" font-size="24" font-weight="700" fill="#a78bfa">Mistral 5 Flash</text>
+    <text x="650" y="200" font-size="15" fill="#94a3b8">422B total parameters - 24B active per token (MoE)</text>
+    <line x1="650" y1="222" x2="1110" y2="222" stroke="#334155" stroke-width="1"/>
+
+    <text x="650" y="256" font-size="15" fill="#cbd5e1">Hardware</text>
+    <text x="1110" y="256" font-size="15" font-weight="700" fill="#f1f5f9" text-anchor="end">multi-GPU self-host, or Mistral's API</text>
+
+    <text x="650" y="292" font-size="15" fill="#cbd5e1">Artificial Analysis index</text>
+    <text x="1110" y="292" font-size="15" font-weight="700" fill="#f1f5f9" text-anchor="end">40.4</text>
+
+    <text x="650" y="328" font-size="15" fill="#cbd5e1">Input price</text>
+    <text x="1110" y="328" font-size="15" font-weight="700" fill="#f1f5f9" text-anchor="end">$0.21 per million tokens</text>
+
+    <text x="650" y="364" font-size="15" fill="#cbd5e1">Output price</text>
+    <text x="1110" y="364" font-size="15" font-weight="700" fill="#f1f5f9" text-anchor="end">$0.60 per million tokens</text>
+
+    <text x="650" y="400" font-size="15" fill="#cbd5e1">Sweet spot</text>
+    <text x="1110" y="400" font-size="15" font-weight="700" fill="#a78bfa" text-anchor="end">coding + agentic work</text>
+
+    <text x="650" y="436" font-size="15" fill="#cbd5e1">Held-out repo tasks</text>
+    <text x="1110" y="436" font-size="15" font-weight="700" fill="#f1f5f9" text-anchor="end">77% solved (company-selected set)</text>
+
+    <text x="650" y="470" font-size="13.5" fill="#64748b">Matches DeepSeek, GLM and Qwen intelligence at a</text>
+    <text x="650" y="490" font-size="13.5" fill="#64748b">fraction of the weight, per Mistral - still short of</text>
+    <text x="650" y="510" font-size="13.5" fill="#64748b">Moonshot's Kimi K3.1 Pro on raw capability.</text>
+  </g>
+
+  <!-- License strip -->
+  <g>
+    <rect x="60" y="540" width="1080" height="90" rx="14" fill="#1e1e2e" stroke="#fbbf24" stroke-width="1"/>
+    <text x="90" y="576" font-size="16" font-weight="700" fill="#fbbf24">Ecosystem Open-Weight 5 license - "modified MIT"</text>
+    <text x="90" y="604" font-size="14" fill="#94a3b8">Weights are downloadable and customizable. Large companies and model hosters face different terms - a $1B revenue threshold is reported by VentureBeat.</text>
+  </g>
+</svg>

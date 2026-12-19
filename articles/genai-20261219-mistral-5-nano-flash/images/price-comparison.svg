@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" font-family="Inter, 'DejaVu Sans', 'Segoe UI', sans-serif">
+  <rect x="0" y="0" width="1200" height="675" fill="#0f172a"/>
+
+  <text x="60" y="58" font-size="26" font-weight="700" fill="#f1f5f9">Preview API pricing: open weights undercut the frontier 10-30x</text>
+  <text x="60" y="88" font-size="15" fill="#94a3b8">US dollars per million tokens, log scale - cached input is cheaper - Gemini 4 Carbon shown for scale (intro pricing, October 2026)</text>
+
+  <!-- log-scale gridlines shared by both panels: $0.1 -> y565, $1 -> y415, $10 -> y265 -->
+  <!-- INPUT panel -->
+  <text x="140" y="150" font-size="16" font-weight="700" fill="#f1f5f9" text-anchor="middle">Input price ($/M tokens)</text>
+  <line x1="90" y1="565" x2="510" y2="565" stroke="#334155" stroke-width="1"/>
+  <line x1="90" y1="415" x2="510" y2="415" stroke="#334155" stroke-width="1"/>
+  <line x1="90" y1="265" x2="510" y2="265" stroke="#334155" stroke-width="1"/>
+  <text x="80" y="570" font-size="12.5" fill="#64748b" text-anchor="end">$0.1</text>
+  <text x="80" y="420" font-size="12.5" fill="#64748b" text-anchor="end">$1</text>
+  <text x="80" y="270" font-size="12.5" fill="#64748b" text-anchor="end">$10</text>
+  <line x1="90" y1="600" x2="510" y2="600" stroke="#334155" stroke-width="1.5"/>
+
+  <rect x="120" y="562" width="90" height="38" rx="6" fill="#5eead4"/>
+  <text x="165" y="554" font-size="13.5" font-weight="700" fill="#5eead4" text-anchor="middle">$0.105</text>
+  <text x="165" y="622" font-size="13.5" font-weight="700" fill="#cbd5e1" text-anchor="middle">Nano</text>
+
+  <rect x="250" y="517" width="90" height="83" rx="6" fill="#a78bfa"/>
+  <text x="295" y="509" font-size="13.5" font-weight="700" fill="#a78bfa" text-anchor="middle">$0.21</text>
+  <text x="295" y="622" font-size="13.5" font-weight="700" fill="#cbd5e1" text-anchor="middle">Flash</text>
+
+  <rect x="380" y="370" width="90" height="230" rx="6" fill="#f87171"/>
+  <text x="425" y="362" font-size="13.5" font-weight="700" fill="#f87171" text-anchor="middle">$2.00</text>
+  <text x="425" y="622" font-size="13.5" font-weight="700" fill="#cbd5e1" text-anchor="middle">Carbon</text>
+
+  <!-- OUTPUT panel -->
+  <text x="740" y="150" font-size="16" font-weight="700" fill="#f1f5f9" text-anchor="middle">Output price ($/M tokens)</text>
+  <line x1="690" y1="565" x2="1110" y2="565" stroke="#334155" stroke-width="1"/>
+  <line x1="690" y1="415" x2="1110" y2="415" stroke="#334155" stroke-width="1"/>
+  <line x1="690" y1="265" x2="1110" y2="265" stroke="#334155" stroke-width="1"/>
+  <text x="680" y="570" font-size="12.5" fill="#64748b" text-anchor="end">$0.1</text>
+  <text x="680" y="420" font-size="12.5" fill="#64748b" text-anchor="end">$1</text>
+  <text x="680" y="270" font-size="12.5" fill="#64748b" text-anchor="end">$10</text>
+  <line x1="690" y1="600" x2="1110" y2="600" stroke="#334155" stroke-width="1.5"/>
+
+  <rect x="720" y="493" width="90" height="107" rx="6" fill="#5eead4"/>
+  <text x="765" y="485" font-size="13.5" font-weight="700" fill="#5eead4" text-anchor="middle">$0.30</text>
+  <text x="765" y="622" font-size="13.5" font-weight="700" fill="#cbd5e1" text-anchor="middle">Nano</text>
+
+  <rect x="850" y="448" width="90" height="152" rx="6" fill="#a78bfa"/>
+  <text x="895" y="440" font-size="13.5" font-weight="700" fill="#a78bfa" text-anchor="middle">$0.60</text>
+  <text x="895" y="622" font-size="13.5" font-weight="700" fill="#cbd5e1" text-anchor="middle">Flash</text>
+
+  <rect x="980" y="265" width="90" height="335" rx="6" fill="#f87171"/>
+  <text x="1025" y="257" font-size="13.5" font-weight="700" fill="#f87171" text-anchor="middle">$10.00</text>
+  <text x="1025" y="622" font-size="13.5" font-weight="700" fill="#cbd5e1" text-anchor="middle">Carbon</text>
+
+  <!-- Callout -->
+  <text x="60" y="655" font-size="14" fill="#94a3b8">Self-hosting changes the math: Nano's ~95B weights are roughly 48GB at 4-bit quantization - it fits a single 80GB Hopper GPU (estimate).</text>
+</svg>

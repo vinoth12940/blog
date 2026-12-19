@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" font-family="Inter, 'DejaVu Sans', 'Segoe UI', sans-serif">
+  <rect x="0" y="0" width="1200" height="675" fill="#0f172a"/>
+
+  <text x="60" y="58" font-size="26" font-weight="700" fill="#f1f5f9">Smaller than their own flagship - and ahead of it where it counts</text>
+  <text x="60" y="88" font-size="15" fill="#94a3b8">Total parameters per model (bar) with the active-per-token slice in bright color</text>
+  <text x="60" y="110" font-size="15" fill="#94a3b8">Both new models beat Mistral Large 4 on coding and cybersecurity open-weight rankings</text>
+
+  <!-- Bar: Mistral Large 4 -->
+  <text x="60" y="212" font-size="16" font-weight="700" fill="#f1f5f9">Mistral Large 4</text>
+  <text x="60" y="236" font-size="13.5" fill="#64748b">October 2026 flagship ("Le Chonk")</text>
+  <rect x="330" y="190" width="780" height="52" rx="10" fill="#334155"/>
+  <rect x="330" y="190" width="39" height="52" rx="8" fill="#f87171"/>
+  <text x="330" y="268" font-size="14" font-weight="700" fill="#cbd5e1">~1.05T total - 52B active</text>
+
+  <!-- Bar: Flash -->
+  <text x="60" y="352" font-size="16" font-weight="700" fill="#a78bfa">Mistral 5 Flash</text>
+  <text x="60" y="376" font-size="13.5" fill="#64748b">December 17, 2026 - preview</text>
+  <rect x="330" y="330" width="313" height="52" rx="10" fill="#312a5e"/>
+  <rect x="330" y="330" width="18" height="52" rx="8" fill="#a78bfa"/>
+  <text x="658" y="362" font-size="14" font-weight="700" fill="#cbd5e1">422B total - 24B active</text>
+  <text x="658" y="384" font-size="13.5" fill="#94a3b8">~40% of the flagship's weight (the "2/5" claim)</text>
+
+  <!-- Bar: Nano -->
+  <text x="60" y="492" font-size="16" font-weight="700" fill="#5eead4">Mistral 5 Nano</text>
+  <text x="60" y="516" font-size="13.5" fill="#64748b">December 17, 2026 - preview</text>
+  <rect x="330" y="470" width="71" height="52" rx="10" fill="#134e4a"/>
+  <rect x="330" y="470" width="7" height="52" rx="3" fill="#5eead4"/>
+  <text x="418" y="502" font-size="14" font-weight="700" fill="#cbd5e1">95B total - 7B active</text>
+  <text x="418" y="524" font-size="13.5" fill="#94a3b8">~9% of the flagship's weight (the "1/11" claim)</text>
+
+  <!-- Callout -->
+  <g>
+    <rect x="330" y="566" width="780" height="72" rx="12" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+    <text x="354" y="596" font-size="14.5" font-weight="700" fill="#fbbf24">The trick is recursive self-improvement</text>
+    <text x="354" y="620" font-size="13.5" fill="#94a3b8">Each generation creates harder training problems for the next - Mistral doubled down on it (WIRED).</text>
+  </g>
+</svg>
