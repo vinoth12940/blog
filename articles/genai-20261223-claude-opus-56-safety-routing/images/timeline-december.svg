@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" font-family="Inter, 'DejaVu Sans', 'Segoe UI', sans-serif">
+  <rect x="0" y="0" width="1200" height="640" fill="#0f172a"/>
+
+  <text x="60" y="58" font-size="26" font-weight="700" fill="#f1f5f9">Four weeks that rebuilt Claude's safety architecture</text>
+  <text x="60" y="88" font-size="15" fill="#94a3b8">A speed-limit pilot, a pretraining block, a flagship launch, and an auditor's report - all inside one December.</text>
+
+  <!-- Timeline spine -->
+  <line x1="80" y1="340" x2="1120" y2="340" stroke="#334155" stroke-width="3"/>
+
+  <!-- Node 1: Nov 30 (above) -->
+  <circle cx="140" cy="340" r="10" fill="#a78bfa"/>
+  <line x1="140" y1="328" x2="140" y2="292" stroke="#334155" stroke-width="1.5"/>
+  <rect x="60" y="150" width="200" height="140" rx="12" fill="#1e293b" stroke="#a78bfa" stroke-width="1"/>
+  <text x="80" y="180" font-size="14.5" font-weight="700" fill="#c4b5fd">Nov 30</text>
+  <text x="80" y="206" font-size="13" fill="#94a3b8">14-day waiting period</text>
+  <text x="80" y="226" font-size="13" fill="#94a3b8">pilot: safety work yes,</text>
+  <text x="80" y="246" font-size="13" fill="#94a3b8">capabilities research</text>
+  <text x="80" y="266" font-size="13" fill="#94a3b8">on hold</text>
+
+  <!-- Node 2: Dec 3 (below) -->
+  <circle cx="340" cy="340" r="10" fill="#a78bfa"/>
+  <line x1="340" y1="352" x2="340" y2="388" stroke="#334155" stroke-width="1.5"/>
+  <rect x="240" y="390" width="200" height="150" rx="12" fill="#1e293b" stroke="#a78bfa" stroke-width="1"/>
+  <text x="260" y="420" font-size="14.5" font-weight="700" fill="#c4b5fd">Dec 3</text>
+  <text x="260" y="446" font-size="13" fill="#94a3b8">Internal "Model 8"</text>
+  <text x="260" y="466" font-size="13" fill="#94a3b8">finishes training -</text>
+  <text x="260" y="486" font-size="13" fill="#94a3b8">much better at writing</text>
+  <text x="260" y="506" font-size="13" fill="#94a3b8">GPU kernels, so the</text>
+  <text x="260" y="526" font-size="13" fill="#94a3b8">wait period starts</text>
+
+  <!-- Node 3: Dec 18 (above) -->
+  <circle cx="540" cy="340" r="10" fill="#f87171"/>
+  <line x1="540" y1="328" x2="540" y2="292" stroke="#334155" stroke-width="1.5"/>
+  <rect x="440" y="150" width="200" height="140" rx="12" fill="#1e293b" stroke="#f87171" stroke-width="1"/>
+  <text x="460" y="180" font-size="14.5" font-weight="700" fill="#fca5a5">Dec 18</text>
+  <text x="460" y="206" font-size="13" fill="#94a3b8">Pretraining-research</text>
+  <text x="460" y="226" font-size="13" fill="#94a3b8">block announced for</text>
+  <text x="460" y="246" font-size="13" fill="#94a3b8">the next Opus; ML</text>
+  <text x="460" y="266" font-size="13" fill="#94a3b8">researchers push back</text>
+
+  <!-- Node 4: Dec 21 (below) -->
+  <circle cx="740" cy="340" r="10" fill="#5eead4"/>
+  <line x1="740" y1="352" x2="740" y2="388" stroke="#334155" stroke-width="1.5"/>
+  <rect x="640" y="390" width="200" height="150" rx="12" fill="#1e293b" stroke="#5eead4" stroke-width="1"/>
+  <text x="660" y="420" font-size="14.5" font-weight="700" fill="#5eead4">Dec 21</text>
+  <text x="660" y="446" font-size="13" fill="#94a3b8">Opus 5.6 + Sonnet 5.6</text>
+  <text x="660" y="466" font-size="13" fill="#94a3b8">ship with system card;</text>
+  <text x="660" y="486" font-size="13" fill="#94a3b8">speed-limit result:</text>
+  <text x="660" y="506" font-size="13" fill="#94a3b8">0.3% vs ~12% of usage</text>
+  <text x="660" y="526" font-size="13" fill="#94a3b8">went to capabilities</text>
+
+  <!-- Node 5: Dec 22 (above) -->
+  <circle cx="940" cy="340" r="10" fill="#fbbf24"/>
+  <line x1="940" y1="328" x2="940" y2="292" stroke="#334155" stroke-width="1.5"/>
+  <rect x="840" y="150" width="200" height="140" rx="12" fill="#1e293b" stroke="#fbbf24" stroke-width="1"/>
+  <text x="860" y="180" font-size="14.5" font-weight="700" fill="#fbbf24">Dec 22</text>
+  <text x="860" y="206" font-size="13" fill="#94a3b8">Cyber benchmarks</text>
+  <text x="860" y="226" font-size="13" fill="#94a3b8">detailed; Hugging Face</text>
+  <text x="860" y="246" font-size="13" fill="#94a3b8">CEO: "a very bad</text>
+  <text x="860" y="266" font-size="13" fill="#94a3b8">decision"</text>
+
+  <!-- Node 6: Dec 23 (below) -->
+  <circle cx="1090" cy="340" r="10" fill="#60a5fa"/>
+  <line x1="1090" y1="352" x2="1090" y2="388" stroke="#334155" stroke-width="1.5"/>
+  <rect x="980" y="390" width="200" height="150" rx="12" fill="#1e293b" stroke="#60a5fa" stroke-width="1"/>
+  <text x="1000" y="420" font-size="14.5" font-weight="700" fill="#93c5fd">Dec 23</text>
+  <text x="1000" y="446" font-size="13" fill="#94a3b8">METR publishes</text>
+  <text x="1000" y="466" font-size="13" fill="#94a3b8">employee-level access</text>
+  <text x="1000" y="486" font-size="13" fill="#94a3b8">findings on agent</text>
+  <text x="1000" y="506" font-size="13" fill="#94a3b8">oversight gaps</text>
+
+  <text x="60" y="606" font-size="13.5" fill="#64748b">The Opus 5.6 system card also confirms an unreleased snapshot was "Model 6" in Anthropic's December risk update.</text>
+</svg>

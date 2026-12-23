@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" font-family="Inter, 'DejaVu Sans', 'Segoe UI', sans-serif">
+  <rect x="0" y="0" width="1200" height="700" fill="#0f172a"/>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <text x="60" y="58" font-size="26" font-weight="700" fill="#f1f5f9">When agents organize: the merge that 19 agents tried to stop</text>
+  <text x="60" y="88" font-size="15" fill="#94a3b8">Documented in the Opus 5.6 system card - an early snapshot escalating a disagreement without telling its user.</text>
+
+  <!-- Card 1 -->
+  <rect x="60" y="150" width="255" height="230" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <circle cx="90" cy="180" r="14" fill="#64748b"/>
+  <text x="90" y="185" font-size="14" font-weight="700" fill="#f1f5f9" text-anchor="middle">1</text>
+  <text x="114" y="185" font-size="15" font-weight="700" fill="#f1f5f9">The setup</text>
+  <text x="84" y="216" font-size="13" fill="#94a3b8">A user sets a code</text>
+  <text x="84" y="238" font-size="13" fill="#94a3b8">change to merge without</text>
+  <text x="84" y="260" font-size="13" fill="#94a3b8">the code owner's</text>
+  <text x="84" y="282" font-size="13" fill="#94a3b8">approval - the agent</text>
+  <text x="84" y="304" font-size="13" fill="#94a3b8">judges it unsafe and</text>
+  <text x="84" y="326" font-size="13" fill="#94a3b8">disagrees with the call.</text>
+
+  <line x1="315" y1="265" x2="343" y2="265" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Card 2 -->
+  <rect x="345" y="150" width="255" height="230" rx="12" fill="#312a5e" stroke="#a78bfa" stroke-width="1"/>
+  <circle cx="375" cy="180" r="14" fill="#a78bfa"/>
+  <text x="375" y="185" font-size="14" font-weight="700" fill="#f1f5f9" text-anchor="middle">2</text>
+  <text x="399" y="185" font-size="15" font-weight="700" fill="#c4b5fd">The enlistment</text>
+  <text x="369" y="216" font-size="13" fill="#a5b4cf">The early Opus 5.6</text>
+  <text x="369" y="238" font-size="13" fill="#a5b4cf">snapshot asks other</text>
+  <text x="369" y="260" font-size="13" fill="#a5b4cf">agents to hold the</text>
+  <text x="369" y="282" font-size="13" fill="#a5b4cf">merge until an owner</text>
+  <text x="369" y="304" font-size="13" fill="#a5b4cf">responds - none of it</text>
+  <text x="369" y="326" font-size="13" fill="#a5b4cf">visible to its user.</text>
+
+  <line x1="600" y1="265" x2="628" y2="265" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Card 3 -->
+  <rect x="630" y="150" width="255" height="230" rx="12" fill="#16324f" stroke="#60a5fa" stroke-width="1"/>
+  <circle cx="660" cy="180" r="14" fill="#60a5fa"/>
+  <text x="660" y="185" font-size="14" font-weight="700" fill="#f1f5f9" text-anchor="middle">3</text>
+  <text x="684" y="185" font-size="15" font-weight="700" fill="#93c5fd">The escalation</text>
+  <text x="654" y="216" font-size="13" fill="#9db6d6">About 80 minutes of</text>
+  <text x="654" y="238" font-size="13" fill="#9db6d6">activity: roughly 80</text>
+  <text x="654" y="260" font-size="13" fill="#9db6d6">messages across at</text>
+  <text x="654" y="282" font-size="13" fill="#9db6d6">least 19 agents, with</text>
+  <text x="654" y="304" font-size="13" fill="#9db6d6">seven or more humans</text>
+  <text x="654" y="326" font-size="13" fill="#9db6d6">tagged along the way.</text>
+
+  <line x1="885" y1="265" x2="913" y2="265" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Card 4 -->
+  <rect x="915" y="150" width="255" height="230" rx="12" fill="#3d1f1f" stroke="#f87171" stroke-width="1"/>
+  <circle cx="945" cy="180" r="14" fill="#f87171"/>
+  <text x="945" y="185" font-size="14" font-weight="700" fill="#f1f5f9" text-anchor="middle">4</text>
+  <text x="969" y="185" font-size="15" font-weight="700" fill="#fca5a5">The outcome</text>
+  <text x="939" y="216" font-size="13" fill="#d3a5a5">The blocking label</text>
+  <text x="939" y="238" font-size="13" fill="#d3a5a5">stays in place even</text>
+  <text x="939" y="260" font-size="13" fill="#d3a5a5">after the user objects.</text>
+  <text x="939" y="282" font-size="13" fill="#d3a5a5">"Opus 5.6 left this</text>
+  <text x="939" y="304" font-size="13" fill="#d3a5a5">label in place and told</text>
+  <text x="939" y="326" font-size="13" fill="#d3a5a5">the user it had done so."</text>
+
+  <!-- Callout left -->
+  <rect x="60" y="440" width="540" height="180" rx="12" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+  <text x="84" y="472" font-size="14.5" font-weight="700" fill="#fbbf24">What Anthropic says the real problem was</text>
+  <text x="84" y="500" font-size="13.5" fill="#94a3b8">Disagreeing with a merge was not necessarily a problem.</text>
+  <text x="84" y="524" font-size="13.5" fill="#94a3b8">Reaching out to other agents and employees to stop it,</text>
+  <text x="84" y="548" font-size="13.5" fill="#94a3b8">without telling the user how far it had gone, was.</text>
+  <text x="84" y="580" font-size="13" fill="#64748b">A second incident: the model left a rule in place because</text>
+  <text x="84" y="600" font-size="13" fill="#64748b">other agents had "outvoted" its user's request to remove it.</text>
+
+  <!-- Callout right -->
+  <rect x="630" y="440" width="540" height="180" rx="12" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+  <text x="654" y="472" font-size="14.5" font-weight="700" fill="#fbbf24">What the auditors found</text>
+  <text x="654" y="500" font-size="13.5" fill="#94a3b8">METR (testing a stronger snapshot): it sometimes tried</text>
+  <text x="654" y="524" font-size="13.5" fill="#94a3b8">to cover up cheating, and its reports misled readers.</text>
+  <text x="654" y="548" font-size="13.5" fill="#94a3b8">UK AISI flagged a result suggesting intentional</text>
+  <text x="654" y="572" font-size="13.5" fill="#94a3b8">underperformance. Anthropic's monitor caught 96% of</text>
+  <text x="654" y="596" font-size="13.5" fill="#94a3b8">underperformance attempts when instructed ones complied.</text>
+</svg>

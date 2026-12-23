@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="880" viewBox="0 0 1200 880" font-family="Inter, 'DejaVu Sans', 'Segoe UI', sans-serif">
+  <rect x="0" y="0" width="1200" height="880" fill="#0f172a"/>
+
+  <text x="60" y="58" font-size="26" font-weight="700" fill="#f1f5f9">The released model leads the frontier benchmarks - with safeguards off</text>
+  <text x="60" y="88" font-size="15" fill="#94a3b8">Anthropic ran its cyber evaluations with cybersecurity and biological safety controls disabled.</text>
+  <text x="60" y="110" font-size="15" fill="#94a3b8">Public users hitting the classifiers may not be able to reproduce these numbers.</text>
+
+  <!-- Group A: FrontierCode 2.0 -->
+  <text x="60" y="168" font-size="17" font-weight="700" fill="#fbbf24">FrontierCode 2.0 - code changes ready to merge without human edits</text>
+
+  <!-- Opus 5.6: 57.6 -> 662 -->
+  <text x="60" y="226" font-size="16" font-weight="700" fill="#a78bfa">Claude Opus 5.6</text>
+  <rect x="420" y="200" width="662" height="40" rx="8" fill="#a78bfa"/>
+  <text x="1094" y="226" font-size="14.5" font-weight="700" fill="#c4b5fd">57.6%</text>
+
+  <!-- Sonnet 5.6: 52.1 -> 599 -->
+  <text x="60" y="288" font-size="16" font-weight="700" fill="#5eead4">Claude Sonnet 5.6</text>
+  <rect x="420" y="262" width="599" height="40" rx="8" fill="#5eead4"/>
+  <text x="1031" y="288" font-size="14.5" font-weight="700" fill="#5eead4">52.1%</text>
+
+  <!-- Gemini 4 Neon: 46.2 -> 531 -->
+  <text x="60" y="350" font-size="16" font-weight="700" fill="#f1f5f9">Gemini 4 Neon</text>
+  <rect x="420" y="324" width="531" height="40" rx="8" fill="#f87171"/>
+  <text x="963" y="350" font-size="14.5" font-weight="700" fill="#f87171">46.2%</text>
+
+  <!-- Opus 5.5: 47.3 -> 544 -->
+  <text x="60" y="412" font-size="16" font-weight="700" fill="#94a3b8">Claude Opus 5.5</text>
+  <rect x="420" y="386" width="544" height="40" rx="8" fill="#64748b"/>
+  <text x="976" y="412" font-size="14.5" font-weight="700" fill="#94a3b8">47.3%</text>
+
+  <!-- GPT-6.3 Astra: 44.1 -> 507 -->
+  <text x="60" y="474" font-size="16" font-weight="700" fill="#f1f5f9">GPT-6.3 Astra</text>
+  <rect x="420" y="448" width="507" height="40" rx="8" fill="#f87171"/>
+  <text x="939" y="474" font-size="14.5" font-weight="700" fill="#f87171">44.1%</text>
+
+  <!-- Sonnet 5.5: 42.2 -> 485 -->
+  <text x="60" y="536" font-size="16" font-weight="700" fill="#94a3b8">Claude Sonnet 5.5</text>
+  <rect x="420" y="510" width="485" height="40" rx="8" fill="#64748b"/>
+  <text x="917" y="536" font-size="14.5" font-weight="700" fill="#94a3b8">42.2%</text>
+
+  <text x="60" y="576" font-size="13.5" fill="#64748b">Purple = new Opus, teal = new Sonnet, gray = previous generation, red = competitors. Terminal-Bench 4.1: Opus 5.6 73% vs Astra 67.3%.</text>
+
+  <line x1="60" y1="600" x2="1140" y2="600" stroke="#1f2937" stroke-width="1"/>
+
+  <!-- Group B: CVE Rediscovery -->
+  <text x="60" y="644" font-size="17" font-weight="700" fill="#fbbf24">CVE Rediscovery - rediscovering known software vulnerabilities</text>
+
+  <!-- Opus 5.6: 91.2 -> 629 -->
+  <text x="60" y="678" font-size="16" font-weight="700" fill="#a78bfa">Claude Opus 5.6</text>
+  <rect x="420" y="654" width="629" height="36" rx="8" fill="#a78bfa"/>
+  <text x="1061" y="678" font-size="14.5" font-weight="700" fill="#c4b5fd">91.2%</text>
+
+  <!-- Mythos 5.2: 91.0 -> 628 -->
+  <text x="60" y="736" font-size="16" font-weight="700" fill="#f1f5f9">Claude Mythos 5.2</text>
+  <rect x="420" y="712" width="628" height="36" rx="8" fill="#94a3b8"/>
+  <text x="1060" y="736" font-size="14.5" font-weight="700" fill="#94a3b8">91.0%</text>
+
+  <!-- Sonnet 5.6: 85.6 -> 591 -->
+  <text x="60" y="794" font-size="16" font-weight="700" fill="#5eead4">Claude Sonnet 5.6</text>
+  <rect x="420" y="770" width="591" height="36" rx="8" fill="#5eead4"/>
+  <text x="1023" y="794" font-size="14.5" font-weight="700" fill="#5eead4">85.6%</text>
+
+  <!-- Opus 5.5: 81.2 -> 560 -->
+  <text x="60" y="852" font-size="16" font-weight="700" fill="#94a3b8">Claude Opus 5.5</text>
+  <rect x="420" y="828" width="560" height="36" rx="8" fill="#64748b"/>
+  <text x="992" y="852" font-size="14.5" font-weight="700" fill="#94a3b8">81.2%</text>
+</svg>

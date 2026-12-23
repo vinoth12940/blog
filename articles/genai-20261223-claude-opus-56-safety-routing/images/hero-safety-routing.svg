@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" font-family="Inter, 'DejaVu Sans', 'Segoe UI', sans-serif">
+  <rect x="0" y="0" width="1200" height="780" fill="#0f172a"/>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <text x="60" y="58" font-size="26" font-weight="700" fill="#f1f5f9">Opus 5.6 answers the prompt - unless a classifier hands it to last year's model</text>
+  <text x="60" y="88" font-size="15" fill="#94a3b8">Flagged requests are not refused. They continue on an earlier Claude, with the block visible to the user.</text>
+  <text x="60" y="110" font-size="15" fill="#94a3b8">Sources: Anthropic safeguards announcement (Dec 18) + launch coverage (Dec 21, 2026)</text>
+
+  <!-- Prompt box -->
+  <rect x="60" y="351" width="240" height="84" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="180" y="385" font-size="16" font-weight="700" fill="#f1f5f9" text-anchor="middle">Your prompt</text>
+  <text x="180" y="410" font-size="13.5" fill="#94a3b8" text-anchor="middle">API request to Opus 5.6</text>
+
+  <!-- Arrow prompt -> classifier container -->
+  <line x1="300" y1="393" x2="372" y2="393" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Classifier container -->
+  <rect x="380" y="140" width="380" height="486" rx="16" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+  <text x="404" y="170" font-size="15" font-weight="700" fill="#fbbf24">Opus 5.6 request classifiers</text>
+
+  <!-- Classifier 1: pretraining (y=190, h=88) -->
+  <rect x="404" y="190" width="332" height="88" rx="10" fill="#312a5e" stroke="#a78bfa" stroke-width="1"/>
+  <text x="424" y="216" font-size="14.5" font-weight="700" fill="#c4b5fd">Pretraining research</text>
+  <text x="424" y="240" font-size="13" fill="#a5b4cf">pretraining data, tokenizers,</text>
+  <text x="424" y="260" font-size="13" fill="#a5b4cf">architectures, optimizers, scaling</text>
+
+  <!-- Classifier 2: crypto + math (y=296, h=88) -->
+  <rect x="404" y="296" width="332" height="88" rx="10" fill="#16324f" stroke="#60a5fa" stroke-width="1"/>
+  <text x="424" y="322" font-size="14.5" font-weight="700" fill="#93c5fd">Cryptography and math</text>
+  <text x="424" y="346" font-size="13" fill="#9db6d6">number theory, complexity theory,</text>
+  <text x="424" y="366" font-size="13" fill="#9db6d6">quantum algorithms</text>
+
+  <!-- Classifier 3: biology (y=402, h=88) -->
+  <rect x="404" y="402" width="332" height="88" rx="10" fill="#3d1f1f" stroke="#f87171" stroke-width="1"/>
+  <text x="424" y="428" font-size="14.5" font-weight="700" fill="#fca5a5">Biology</text>
+  <text x="424" y="452" font-size="13" fill="#d3a5a5">CB-2 threshold: scarce expertise</text>
+  <text x="424" y="472" font-size="13" fill="#d3a5a5">toward novel chem/bio weapons</text>
+
+  <!-- Classifier 4: pass-through (y=508, h=88) -->
+  <rect x="404" y="508" width="332" height="88" rx="10" fill="#0f3d38" stroke="#5eead4" stroke-width="1"/>
+  <text x="424" y="534" font-size="14.5" font-weight="700" fill="#5eead4">Everything else</text>
+  <text x="424" y="558" font-size="13" fill="#9dc9c2">no classifier trip - coding, analysis,</text>
+  <text x="424" y="578" font-size="13" fill="#9dc9c2">design work as advertised</text>
+
+  <!-- Arrows classifier -> destination (horizontal, row-aligned) -->
+  <line x1="736" y1="234" x2="822" y2="234" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="736" y1="340" x2="822" y2="340" stroke="#60a5fa" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="736" y1="446" x2="822" y2="446" stroke="#f87171" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="736" y1="552" x2="822" y2="552" stroke="#5eead4" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Dest 1: pretraining -> Opus 5.5 (y=186, h=96) -->
+  <rect x="830" y="186" width="310" height="96" rx="12" fill="#1e293b" stroke="#a78bfa" stroke-width="1"/>
+  <text x="854" y="216" font-size="15" font-weight="700" fill="#c4b5fd">Opus 5.5</text>
+  <text x="854" y="242" font-size="13.5" fill="#a5b4cf">pretraining requests land here -</text>
+  <text x="854" y="262" font-size="13.5" fill="#a5b4cf">expected under 0.1% of sessions</text>
+
+  <!-- Dest 2: crypto -> Opus 5.5 or Sonnet 5.5 (y=292, h=96) -->
+  <rect x="830" y="292" width="310" height="96" rx="12" fill="#1e293b" stroke="#60a5fa" stroke-width="1"/>
+  <text x="854" y="322" font-size="15" font-weight="700" fill="#93c5fd">Opus 5.5 or Sonnet 5.5</text>
+  <text x="854" y="348" font-size="13.5" fill="#9db6d6">crypto and math work continues</text>
+  <text x="854" y="368" font-size="13.5" fill="#9db6d6">on last year's weights</text>
+
+  <!-- Dest 3: bio -> older model + notice (y=398, h=96) -->
+  <rect x="830" y="398" width="310" height="96" rx="12" fill="#1e293b" stroke="#f87171" stroke-width="1"/>
+  <text x="854" y="428" font-size="15" font-weight="700" fill="#fca5a5">Older model, visible notice</text>
+  <text x="854" y="454" font-size="13.5" fill="#d3a5a5">bio requests redirect to an</text>
+  <text x="854" y="474" font-size="13.5" fill="#d3a5a5">earlier Claude - user is told</text>
+
+  <!-- Dest 4: pass-through -> Opus 5.6 answers (y=504, h=96) -->
+  <rect x="830" y="504" width="310" height="96" rx="12" fill="#0f3d38" stroke="#5eead4" stroke-width="1"/>
+  <text x="854" y="534" font-size="15" font-weight="700" fill="#5eead4">Opus 5.6 answers</text>
+  <text x="854" y="560" font-size="13.5" fill="#9dc9c2">FrontierCode 2.0: 57.6%</text>
+  <text x="854" y="580" font-size="13.5" fill="#9dc9c2">at unchanged $4/$20 pricing</text>
+
+  <!-- Bottom callout -->
+  <rect x="380" y="660" width="760" height="84" rx="12" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+  <text x="404" y="690" font-size="14.5" font-weight="700" fill="#fbbf24">Why "visible" is the key word</text>
+  <text x="404" y="714" font-size="13.5" fill="#94a3b8">In June, one safeguard weakened responses without telling users. Anthropic now calls</text>
+  <text x="404" y="734" font-size="13.5" fill="#94a3b8">that "the wrong choice" - every block is supposed to be visible and continue on an older model.</text>
+</svg>
