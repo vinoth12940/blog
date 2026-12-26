@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="740" viewBox="0 0 1200 740" font-family="Inter, 'DejaVu Sans', 'Segoe UI', sans-serif">
+  <rect x="0" y="0" width="1200" height="740" fill="#0f172a"/>
+
+  <text x="60" y="58" font-size="26" font-weight="700" fill="#f1f5f9">Always, Ask, or Never — reading and acting stay separate</text>
+  <text x="60" y="88" font-size="15" fill="#94a3b8">Each agent keeps its own permissions, including when Sage hands it a job. With Ask, a card shows what would happen.</text>
+  <text x="60" y="110" font-size="15" fill="#94a3b8">Source: Intellistead documentation, Team permissions</text>
+
+  <!-- Three modes -->
+  <rect x="60" y="148" width="340" height="200" rx="14" fill="#0f3d38" stroke="#5eead4" stroke-width="1"/>
+  <text x="84" y="188" font-size="20" font-weight="700" fill="#5eead4">Always</text>
+  <text x="84" y="224" font-size="14.5" fill="#d1fae5">The agent does it without</text>
+  <text x="84" y="248" font-size="14.5" fill="#d1fae5">stopping to ask.</text>
+  <text x="84" y="284" font-size="14.5" fill="#d1fae5">Useful for reading a calendar</text>
+  <text x="84" y="308" font-size="14.5" fill="#d1fae5">you already trust it to see.</text>
+
+  <rect x="430" y="148" width="340" height="200" rx="14" fill="#16324f" stroke="#60a5fa" stroke-width="1"/>
+  <text x="454" y="188" font-size="20" font-weight="700" fill="#93c5fd">Ask</text>
+  <text x="454" y="224" font-size="14.5" fill="#bfdbfe">A card shows what would</text>
+  <text x="454" y="248" font-size="14.5" fill="#bfdbfe">happen. You decide.</text>
+  <text x="454" y="284" font-size="14.5" fill="#bfdbfe">The default for actions that</text>
+  <text x="454" y="308" font-size="14.5" fill="#bfdbfe">change something.</text>
+
+  <rect x="800" y="148" width="340" height="200" rx="14" fill="#3d1f1f" stroke="#f87171" stroke-width="1"/>
+  <text x="824" y="188" font-size="20" font-weight="700" fill="#fca5a5">Never</text>
+  <text x="824" y="224" font-size="14.5" fill="#fecaca">The agent cannot do it,</text>
+  <text x="824" y="248" font-size="14.5" fill="#fecaca">and it says so.</text>
+  <text x="824" y="284" font-size="14.5" fill="#fecaca">A new custom agent starts</text>
+  <text x="824" y="308" font-size="14.5" fill="#fecaca">with almost everything off.</text>
+
+  <!-- Boundaries -->
+  <rect x="60" y="376" width="520" height="220" rx="14" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+  <text x="84" y="416" font-size="16" font-weight="700" fill="#fbbf24">What the built-in tools cannot do</text>
+  <text x="84" y="452" font-size="14.5" fill="#cbd5e1">Mail tools read and save drafts. They cannot send.</text>
+  <text x="84" y="480" font-size="14.5" fill="#cbd5e1">Calendar tools add events. They cannot invite,</text>
+  <text x="84" y="504" font-size="14.5" fill="#cbd5e1">change, or delete an event.</text>
+  <text x="84" y="540" font-size="14.5" fill="#cbd5e1">A connector or command you allow can do more.</text>
+  <text x="84" y="564" font-size="14.5" fill="#cbd5e1">Think before you allow one.</text>
+
+  <rect x="620" y="376" width="520" height="220" rx="14" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+  <text x="644" y="416" font-size="16" font-weight="700" fill="#fbbf24">After private text is read</text>
+  <text x="644" y="452" font-size="14.5" fill="#cbd5e1">Once an agent has read mail, calendar,</text>
+  <text x="644" y="476" font-size="14.5" fill="#cbd5e1">reminders, notes, meetings, or files, that</text>
+  <text x="644" y="500" font-size="14.5" fill="#cbd5e1">conversation asks before it uses the web,</text>
+  <text x="644" y="524" font-size="14.5" fill="#cbd5e1">commands, connectors, or memory — and</text>
+  <text x="644" y="548" font-size="14.5" fill="#cbd5e1">shows you the exact words.</text>
+
+  <rect x="60" y="620" width="1080" height="84" rx="12" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+  <text x="84" y="654" font-size="14.5" font-weight="700" fill="#fbbf24">Schedules still wait for a card</text>
+  <text x="84" y="682" font-size="14" fill="#94a3b8">"Every weekday at 8" is proposed, not created, until you confirm. Jobs need the app open, the Mac awake, and a local model loaded.</text>
+</svg>
