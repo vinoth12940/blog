@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="720" viewBox="0 0 1200 720" font-family="Inter, 'DejaVu Sans', 'Segoe UI', sans-serif">
+  <rect x="0" y="0" width="1200" height="720" fill="#0f172a"/>
+
+  <text x="60" y="58" font-size="26" font-weight="700" fill="#f1f5f9">What stays on the Mac, and what leaves</text>
+  <text x="60" y="88" font-size="15" fill="#94a3b8">Private is easy to claim, so the product page lists both sides. There is no account, and Intellistead collects no usage data.</text>
+  <text x="60" y="110" font-size="15" fill="#94a3b8">Source: Intellistead product page, "What stays, and what leaves"</text>
+
+  <!-- Stays -->
+  <rect x="60" y="148" width="520" height="430" rx="16" fill="#0f3d38" stroke="#5eead4" stroke-width="1"/>
+  <text x="88" y="188" font-size="18" font-weight="700" fill="#5eead4">Stays on your Mac</text>
+  <text x="88" y="228" font-size="15" fill="#d1fae5">The models and everything you type to them</text>
+  <text x="88" y="262" font-size="15" fill="#d1fae5">Chats, attachments, pictures, and agents</text>
+  <text x="88" y="296" font-size="15" fill="#d1fae5">Calendar, reminders, notes, and mail an</text>
+  <text x="88" y="318" font-size="15" fill="#d1fae5">agent reads, through Apple's own apps</text>
+  <text x="88" y="352" font-size="15" fill="#d1fae5">The file search index</text>
+  <text x="88" y="386" font-size="15" fill="#d1fae5">Voice audio, which is never saved to disk</text>
+  <rect x="88" y="430" width="464" height="116" rx="10" fill="#134e4a" stroke="#2dd4bf" stroke-width="1"/>
+  <text x="108" y="466" font-size="14" font-weight="700" fill="#99f6e4">The default is local</text>
+  <text x="108" y="494" font-size="13.5" fill="#ccfbf1">Everyday questions, your documents, and many</text>
+  <text x="108" y="516" font-size="13.5" fill="#ccfbf1">coding tasks keep going offline, except web search.</text>
+
+  <!-- Leaves -->
+  <rect x="620" y="148" width="520" height="430" rx="16" fill="#3d2a12" stroke="#fbbf24" stroke-width="1"/>
+  <text x="648" y="188" font-size="18" font-weight="700" fill="#fcd34d">Goes out, when you use it</text>
+  <text x="648" y="228" font-size="15" fill="#fde68a">Engine and model downloads from GitHub,</text>
+  <text x="648" y="250" font-size="15" fill="#fde68a">PyPI, and Hugging Face</text>
+  <text x="648" y="284" font-size="15" fill="#fde68a">Web searches to DuckDuckGo, and the</text>
+  <text x="648" y="306" font-size="15" fill="#fde68a">pages those searches open</text>
+  <text x="648" y="340" font-size="15" fill="#fde68a">A version check to GitHub</text>
+  <text x="648" y="374" font-size="15" fill="#fde68a">A cloud model or connector, only if you</text>
+  <text x="648" y="396" font-size="15" fill="#fde68a">set one up</text>
+  <rect x="648" y="430" width="464" height="116" rx="10" fill="#4a3414" stroke="#f59e0b" stroke-width="1"/>
+  <text x="668" y="466" font-size="14" font-weight="700" fill="#fde68a">Private text needs a yes</text>
+  <text x="668" y="494" font-size="13.5" fill="#fef3c7">Mail, calendar, and other private text go to a</text>
+  <text x="668" y="516" font-size="13.5" fill="#fef3c7">cloud model only after you say yes, each chat.</text>
+
+  <rect x="60" y="600" width="1080" height="84" rx="12" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+  <text x="84" y="634" font-size="14.5" font-weight="700" fill="#fbbf24">One extra caveat</text>
+  <text x="84" y="662" font-size="14" fill="#94a3b8">Computer use is experimental and off by default. It relies on CuaDriver, whose own telemetry is on until Settings → Computer access turns it off.</text>
+</svg>

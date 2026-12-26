@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" font-family="Inter, 'DejaVu Sans', 'Segoe UI', sans-serif">
+  <rect x="0" y="0" width="1200" height="780" fill="#0f172a"/>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <text x="60" y="58" font-size="26" font-weight="700" fill="#f1f5f9">Intellistead AI: seven local agents on your Mac</text>
+  <text x="60" y="88" font-size="15" fill="#94a3b8">Local Studio is now Intellistead. Version 1.13.0 adds a team that asks before it acts, then goes back to look.</text>
+  <text x="60" y="110" font-size="15" fill="#94a3b8">Sources: Intellistead product page, documentation, and the 1.13.0 release notes (December 25, 2026)</text>
+
+  <!-- You -->
+  <rect x="60" y="300" width="200" height="120" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <text x="160" y="348" font-size="16" font-weight="700" fill="#f1f5f9" text-anchor="middle">You</text>
+  <text x="160" y="374" font-size="13.5" fill="#94a3b8" text-anchor="middle">chat, @mention,</text>
+  <text x="160" y="394" font-size="13.5" fill="#94a3b8" text-anchor="middle">or tell Sage the job</text>
+
+  <line x1="260" y1="360" x2="318" y2="360" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Sage -->
+  <rect x="326" y="268" width="230" height="184" rx="14" fill="#312a5e" stroke="#a78bfa" stroke-width="1"/>
+  <text x="441" y="312" font-size="18" font-weight="700" fill="#c4b5fd" text-anchor="middle">Sage</text>
+  <text x="441" y="338" font-size="13.5" fill="#a5b4cf" text-anchor="middle">manager</text>
+  <text x="441" y="372" font-size="13" fill="#c4b5fd" text-anchor="middle">picks the right agent,</text>
+  <text x="441" y="392" font-size="13" fill="#c4b5fd" text-anchor="middle">hands over the job,</text>
+  <text x="441" y="412" font-size="13" fill="#c4b5fd" text-anchor="middle">and reports back</text>
+
+  <line x1="556" y1="360" x2="614" y2="360" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Specialist container -->
+  <rect x="622" y="148" width="518" height="424" rx="16" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+  <text x="646" y="180" font-size="15" font-weight="700" fill="#fbbf24">One after another, on the model you have loaded</text>
+
+  <rect x="646" y="200" width="230" height="108" rx="10" fill="#16324f" stroke="#60a5fa" stroke-width="1"/>
+  <text x="666" y="230" font-size="15" font-weight="700" fill="#93c5fd">Quill</text>
+  <text x="666" y="254" font-size="13" fill="#9db6d6">meetings</text>
+  <text x="666" y="278" font-size="12.5" fill="#9db6d6">summary, decisions, tasks</text>
+
+  <rect x="886" y="200" width="230" height="108" rx="10" fill="#16324f" stroke="#60a5fa" stroke-width="1"/>
+  <text x="906" y="230" font-size="15" font-weight="700" fill="#93c5fd">Tempo</text>
+  <text x="906" y="254" font-size="13" fill="#9db6d6">calendar</text>
+  <text x="906" y="278" font-size="12.5" fill="#9db6d6">finds a time, asks, then adds</text>
+
+  <rect x="646" y="322" width="230" height="108" rx="10" fill="#0f3d38" stroke="#5eead4" stroke-width="1"/>
+  <text x="666" y="352" font-size="15" font-weight="700" fill="#5eead4">Scout</text>
+  <text x="666" y="376" font-size="13" fill="#9dc9c2">research</text>
+  <text x="666" y="400" font-size="12.5" fill="#9dc9c2">a brief, with a link for each claim</text>
+
+  <rect x="886" y="322" width="230" height="108" rx="10" fill="#0f3d38" stroke="#5eead4" stroke-width="1"/>
+  <text x="906" y="352" font-size="15" font-weight="700" fill="#5eead4">Frame</text>
+  <text x="906" y="376" font-size="13" fill="#9dc9c2">slides</text>
+  <text x="906" y="400" font-size="12.5" fill="#9dc9c2">decks you can export to PowerPoint</text>
+
+  <rect x="646" y="444" width="230" height="108" rx="10" fill="#3d2a12" stroke="#fbbf24" stroke-width="1"/>
+  <text x="666" y="474" font-size="15" font-weight="700" fill="#fcd34d">Post</text>
+  <text x="666" y="498" font-size="13" fill="#e8d5a3">email</text>
+  <text x="666" y="522" font-size="12.5" fill="#e8d5a3">sorts mail, drafts replies</text>
+
+  <rect x="886" y="444" width="230" height="108" rx="10" fill="#3d2a12" stroke="#fbbf24" stroke-width="1"/>
+  <text x="906" y="474" font-size="15" font-weight="700" fill="#fcd34d">Forge</text>
+  <text x="906" y="498" font-size="13" fill="#e8d5a3">code</text>
+  <text x="906" y="522" font-size="12.5" fill="#e8d5a3">edits, runs, then checks</text>
+
+  <!-- Bottom facts -->
+  <rect x="60" y="600" width="1080" height="140" rx="12" fill="#1e1e2e" stroke="#334155" stroke-width="1"/>
+  <text x="84" y="636" font-size="15" font-weight="700" fill="#fbbf24">What 1.13.0 actually changes</text>
+  <text x="84" y="668" font-size="14" fill="#cbd5e1">Free, no account. Models run on Apple Silicon, macOS 14 or later. Start with 16 GB; 32 GB or more is better for agents.</text>
+  <text x="84" y="696" font-size="14" fill="#cbd5e1">Reading and acting are separate: Always, Ask, or Never, for each agent. Built-in mail and calendar tools cannot send or delete.</text>
+  <text x="84" y="724" font-size="14" fill="#cbd5e1">If an agent edits a file or runs a command and has not looked, Intellistead sends it back once to check.</text>
+</svg>
