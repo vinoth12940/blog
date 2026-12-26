@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vinoth12940.github.io/blog/sitemap.xml
