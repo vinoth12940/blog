@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" font-family="Inter, 'DejaVu Sans', 'Segoe UI', sans-serif">
+  <rect x="0" y="0" width="1200" height="700" fill="#0f172a"/>
+
+  <text x="60" y="56" font-size="26" font-weight="700" fill="#f1f5f9">Sparse activation: why 125B no longer means server-class</text>
+  <text x="60" y="86" font-size="15" fill="#94a3b8">A dense model uses every parameter for every token. A MoE model uses a handful — the rest can live anywhere.</text>
+  <text x="60" y="108" font-size="14" fill="#64748b">Expert grid is illustrative. Figures: Qwen3.8-Flash-Next model card and Strata engine docs, Dec 2026</text>
+
+  <!-- Left panel: dense -->
+  <rect x="60" y="150" width="520" height="380" rx="16" fill="#1e1e2e" stroke="#ef4444" stroke-width="1"/>
+  <text x="90" y="186" font-size="16" font-weight="700" fill="#fca5a5">Dense 70B — every parameter, every token</text>
+
+  <!-- dense brick grid: all lit, 20 cols x 4 rows -->
+  <g>
+    <g fill="#7f1d1d" stroke="#ef4444" stroke-width="0.4">
+      <rect x="90" y="210" width="22" height="22" rx="3"/><rect x="114" y="210" width="22" height="22" rx="3"/><rect x="138" y="210" width="22" height="22" rx="3"/><rect x="162" y="210" width="22" height="22" rx="3"/><rect x="186" y="210" width="22" height="22" rx="3"/><rect x="210" y="210" width="22" height="22" rx="3"/><rect x="234" y="210" width="22" height="22" rx="3"/><rect x="258" y="210" width="22" height="22" rx="3"/><rect x="282" y="210" width="22" height="22" rx="3"/><rect x="306" y="210" width="22" height="22" rx="3"/><rect x="330" y="210" width="22" height="22" rx="3"/><rect x="354" y="210" width="22" height="22" rx="3"/><rect x="378" y="210" width="22" height="22" rx="3"/><rect x="402" y="210" width="22" height="22" rx="3"/><rect x="426" y="210" width="22" height="22" rx="3"/><rect x="450" y="210" width="22" height="22" rx="3"/><rect x="474" y="210" width="22" height="22" rx="3"/><rect x="498" y="210" width="22" height="22" rx="3"/><rect x="522" y="210" width="22" height="22" rx="3"/><rect x="546" y="210" width="22" height="22" rx="3"/>
+      <rect x="90" y="234" width="22" height="22" rx="3"/><rect x="114" y="234" width="22" height="22" rx="3"/><rect x="138" y="234" width="22" height="22" rx="3"/><rect x="162" y="234" width="22" height="22" rx="3"/><rect x="186" y="234" width="22" height="22" rx="3"/><rect x="210" y="234" width="22" height="22" rx="3"/><rect x="234" y="234" width="22" height="22" rx="3"/><rect x="258" y="234" width="22" height="22" rx="3"/><rect x="282" y="234" width="22" height="22" rx="3"/><rect x="306" y="234" width="22" height="22" rx="3"/><rect x="330" y="234" width="22" height="22" rx="3"/><rect x="354" y="234" width="22" height="22" rx="3"/><rect x="378" y="234" width="22" height="22" rx="3"/><rect x="402" y="234" width="22" height="22" rx="3"/><rect x="426" y="234" width="22" height="22" rx="3"/><rect x="450" y="234" width="22" height="22" rx="3"/><rect x="474" y="234" width="22" height="22" rx="3"/><rect x="498" y="234" width="22" height="22" rx="3"/><rect x="522" y="234" width="22" height="22" rx="3"/><rect x="546" y="234" width="22" height="22" rx="3"/>
+      <rect x="90" y="258" width="22" height="22" rx="3"/><rect x="114" y="258" width="22" height="22" rx="3"/><rect x="138" y="258" width="22" height="22" rx="3"/><rect x="162" y="258" width="22" height="22" rx="3"/><rect x="186" y="258" width="22" height="22" rx="3"/><rect x="210" y="258" width="22" height="22" rx="3"/><rect x="234" y="258" width="22" height="22" rx="3"/><rect x="258" y="258" width="22" height="22" rx="3"/><rect x="282" y="258" width="22" height="22" rx="3"/><rect x="306" y="258" width="22" height="22" rx="3"/><rect x="330" y="258" width="22" height="22" rx="3"/><rect x="354" y="258" width="22" height="22" rx="3"/><rect x="378" y="258" width="22" height="22" rx="3"/><rect x="402" y="258" width="22" height="22" rx="3"/><rect x="426" y="258" width="22" height="22" rx="3"/><rect x="450" y="258" width="22" height="22" rx="3"/><rect x="474" y="258" width="22" height="22" rx="3"/><rect x="498" y="258" width="22" height="22" rx="3"/><rect x="522" y="258" width="22" height="22" rx="3"/><rect x="546" y="258" width="22" height="22" rx="3"/>
+      <rect x="90" y="282" width="22" height="22" rx="3"/><rect x="114" y="282" width="22" height="22" rx="3"/><rect x="138" y="282" width="22" height="22" rx="3"/><rect x="162" y="282" width="22" height="22" rx="3"/><rect x="186" y="282" width="22" height="22" rx="3"/><rect x="210" y="282" width="22" height="22" rx="3"/><rect x="234" y="282" width="22" height="22" rx="3"/><rect x="258" y="282" width="22" height="22" rx="3"/><rect x="282" y="282" width="22" height="22" rx="3"/><rect x="306" y="282" width="22" height="22" rx="3"/><rect x="330" y="282" width="22" height="22" rx="3"/><rect x="354" y="282" width="22" height="22" rx="3"/><rect x="378" y="282" width="22" height="22" rx="3"/><rect x="402" y="282" width="22" height="22" rx="3"/><rect x="426" y="282" width="22" height="22" rx="3"/><rect x="450" y="282" width="22" height="22" rx="3"/><rect x="474" y="282" width="22" height="22" rx="3"/><rect x="498" y="282" width="22" height="22" rx="3"/><rect x="522" y="282" width="22" height="22" rx="3"/><rect x="546" y="282" width="22" height="22" rx="3"/>
+    </g>
+  </g>
+
+  <text x="90" y="345" font-size="13.5" fill="#a5b4cf">All 70B parameters participate in every step.</text>
+  <text x="90" y="368" font-size="13.5" fill="#a5b4cf">To keep speed, every weight must sit in fast</text>
+  <text x="90" y="388" font-size="13.5" fill="#a5b4cf">memory — roughly 40+ GB of VRAM at 4-bit.</text>
+  <text x="90" y="425" font-size="15" font-weight="700" fill="#fca5a5">Memory needed = total parameters</text>
+  <text x="90" y="470" font-size="13" fill="#94a3b8">Below 24 GB VRAM it swaps, crawls, or refuses</text>
+  <text x="90" y="490" font-size="13" fill="#94a3b8">to start. That wall is why big models lived in</text>
+  <text x="90" y="510" font-size="13" fill="#94a3b8">data centers for most of the last two years.</text>
+
+  <!-- Right panel: sparse MoE -->
+  <rect x="620" y="150" width="520" height="380" rx="16" fill="#1e1e2e" stroke="#a78bfa" stroke-width="1"/>
+  <text x="650" y="186" font-size="16" font-weight="700" fill="#c4b5fd">MoE 125B — 10 experts of 24,576 per token</text>
+
+  <!-- sparse grid: mostly dark, few lit -->
+  <g fill="#1a2030" stroke="#334155" stroke-width="0.4">
+    <rect x="650" y="210" width="22" height="22" rx="3"/><rect x="674" y="210" width="22" height="22" rx="3"/><rect x="698" y="210" width="22" height="22" rx="3"/><rect x="722" y="210" width="22" height="22" rx="3"/><rect x="746" y="210" width="22" height="22" rx="3"/><rect x="770" y="210" width="22" height="22" rx="3"/><rect x="794" y="210" width="22" height="22" rx="3"/><rect x="818" y="210" width="22" height="22" rx="3"/><rect x="842" y="210" width="22" height="22" rx="3"/><rect x="866" y="210" width="22" height="22" rx="3"/><rect x="890" y="210" width="22" height="22" rx="3"/><rect x="914" y="210" width="22" height="22" rx="3"/><rect x="938" y="210" width="22" height="22" rx="3"/><rect x="962" y="210" width="22" height="22" rx="3"/><rect x="986" y="210" width="22" height="22" rx="3"/><rect x="1010" y="210" width="22" height="22" rx="3"/><rect x="1034" y="210" width="22" height="22" rx="3"/><rect x="1058" y="210" width="22" height="22" rx="3"/><rect x="1082" y="210" width="22" height="22" rx="3"/><rect x="1106" y="210" width="22" height="22" rx="3"/>
+    <rect x="650" y="234" width="22" height="22" rx="3"/><rect x="674" y="234" width="22" height="22" rx="3"/><rect x="698" y="234" width="22" height="22" rx="3"/><rect x="722" y="234" width="22" height="22" rx="3"/><rect x="746" y="234" width="22" height="22" rx="3"/><rect x="770" y="234" width="22" height="22" rx="3"/><rect x="794" y="234" width="22" height="22" rx="3"/><rect x="818" y="234" width="22" height="22" rx="3"/><rect x="842" y="234" width="22" height="22" rx="3"/><rect x="866" y="234" width="22" height="22" rx="3"/><rect x="890" y="234" width="22" height="22" rx="3"/><rect x="914" y="234" width="22" height="22" rx="3"/><rect x="938" y="234" width="22" height="22" rx="3"/><rect x="962" y="234" width="22" height="22" rx="3"/><rect x="986" y="234" width="22" height="22" rx="3"/><rect x="1010" y="234" width="22" height="22" rx="3"/><rect x="1034" y="234" width="22" height="22" rx="3"/><rect x="1058" y="234" width="22" height="22" rx="3"/><rect x="1082" y="234" width="22" height="22" rx="3"/><rect x="1106" y="234" width="22" height="22" rx="3"/>
+    <rect x="650" y="258" width="22" height="22" rx="3"/><rect x="674" y="258" width="22" height="22" rx="3"/><rect x="698" y="258" width="22" height="22" rx="3"/><rect x="722" y="258" width="22" height="22" rx="3"/><rect x="746" y="258" width="22" height="22" rx="3"/><rect x="770" y="258" width="22" height="22" rx="3"/><rect x="794" y="258" width="22" height="22" rx="3"/><rect x="818" y="258" width="22" height="22" rx="3"/><rect x="842" y="258" width="22" height="22" rx="3"/><rect x="866" y="258" width="22" height="22" rx="3"/><rect x="890" y="258" width="22" height="22" rx="3"/><rect x="914" y="258" width="22" height="22" rx="3"/><rect x="938" y="258" width="22" height="22" rx="3"/><rect x="962" y="258" width="22" height="22" rx="3"/><rect x="986" y="258" width="22" height="22" rx="3"/><rect x="1010" y="258" width="22" height="22" rx="3"/><rect x="1034" y="258" width="22" height="22" rx="3"/><rect x="1058" y="258" width="22" height="22" rx="3"/><rect x="1082" y="258" width="22" height="22" rx="3"/><rect x="1106" y="258" width="22" height="22" rx="3"/>
+    <rect x="650" y="282" width="22" height="22" rx="3"/><rect x="674" y="282" width="22" height="22" rx="3"/><rect x="698" y="282" width="22" height="22" rx="3"/><rect x="722" y="282" width="22" height="22" rx="3"/><rect x="746" y="282" width="22" height="22" rx="3"/><rect x="770" y="282" width="22" height="22" rx="3"/><rect x="794" y="282" width="22" height="22" rx="3"/><rect x="818" y="282" width="22" height="22" rx="3"/><rect x="842" y="282" width="22" height="22" rx="3"/><rect x="866" y="282" width="22" height="22" rx="3"/><rect x="890" y="282" width="22" height="22" rx="3"/><rect x="914" y="282" width="22" height="22" rx="3"/><rect x="938" y="282" width="22" height="22" rx="3"/><rect x="962" y="282" width="22" height="22" rx="3"/><rect x="986" y="282" width="22" height="22" rx="3"/><rect x="1010" y="282" width="22" height="22" rx="3"/><rect x="1034" y="282" width="22" height="22" rx="3"/><rect x="1058" y="282" width="22" height="22" rx="3"/><rect x="1082" y="282" width="22" height="22" rx="3"/><rect x="1106" y="282" width="22" height="22" rx="3"/>
+  </g>
+  <g fill="#f59e0b" stroke="#fbbf24" stroke-width="0.6">
+    <rect x="674" y="210" width="22" height="22" rx="3"/>
+    <rect x="746" y="234" width="22" height="22" rx="3"/>
+    <rect x="818" y="258" width="22" height="22" rx="3"/>
+    <rect x="890" y="282" width="22" height="22" rx="3"/>
+    <rect x="962" y="210" width="22" height="22" rx="3"/>
+    <rect x="1010" y="258" width="22" height="22" rx="3"/>
+    <rect x="722" y="282" width="22" height="22" rx="3"/>
+    <rect x="866" y="234" width="22" height="22" rx="3"/>
+    <rect x="938" y="282" width="22" height="22" rx="3"/>
+    <rect x="1058" y="210" width="22" height="22" rx="3"/>
+  </g>
+  <text x="650" y="330" font-size="12.5" fill="#64748b">Amber = the 10 experts this token activates. Dark = dormant weights.</text>
+
+  <text x="650" y="368" font-size="13.5" fill="#a5b4cf">Only 6B of 125B parameters do work per token (4.8%).</text>
+  <text x="650" y="388" font-size="13.5" fill="#a5b4cf">The hot experts you keep reusing fit in VRAM; the</text>
+  <text x="650" y="408" font-size="13.5" fill="#a5b4cf">dormant ones can wait in RAM — or on disk.</text>
+  <text x="650" y="445" font-size="15" font-weight="700" fill="#c4b5fd">Memory needed = active params + your expert cache</text>
+  <text x="650" y="490" font-size="13" fill="#94a3b8">A 12 GB card plus 64 GB of ordinary RAM is now a</text>
+  <text x="650" y="510" font-size="13" fill="#94a3b8">workable 125B-class rig. The price of admission moved</text>
+  <text x="650" y="530" font-size="13" fill="#94a3b8">from a $2,000 GPU to a $200 memory upgrade.</text>
+
+  <!-- Bottom band -->
+  <rect x="60" y="580" width="1080" height="72" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="600" y="610" font-size="14.5" font-weight="700" fill="#fbbf24" text-anchor="middle">Qwen went further: 51B of Flash-Next is an n-gram embedding table — 20M bigram and trigram rows</text>
+  <text x="600" y="634" font-size="14" fill="#a5b4cf" text-anchor="middle">explicitly designed to be read from disk, not held in accelerator memory. The model was built to be split.</text>
+</svg>

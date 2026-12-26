@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820" font-family="Inter, 'DejaVu Sans', 'Segoe UI', sans-serif">
+  <rect x="0" y="0" width="1200" height="820" fill="#0f172a"/>
+
+  <text x="60" y="56" font-size="26" font-weight="700" fill="#f1f5f9">What it actually takes: three real rigs, measured</text>
+  <text x="60" y="86" font-size="15" fill="#94a3b8">Every number below comes from a community benchmark in the Strata repo, with hardware, versions and per-request JSON attached.</text>
+  <text x="60" y="108" font-size="14" fill="#64748b">Community benchmark reports: Oct-Dec 2026. tok/s = tokens per second generated (decode); ctx = context length.</text>
+
+  <!-- Card 1: integrated -->
+  <rect x="60" y="150" width="340" height="400" rx="16" fill="#1e1e2e" stroke="#34d399" stroke-width="1"/>
+  <text x="90" y="184" font-size="13" font-weight="700" fill="#6ee7b7">THE FLOOR</text>
+  <text x="90" y="214" font-size="17" font-weight="700" fill="#f1f5f9">Integrated graphics</text>
+  <line x1="90" y1="234" x2="370" y2="234" stroke="#334155" stroke-width="1"/>
+  <text x="90" y="262" font-size="14" font-weight="700" fill="#6ee7b7">Radeon 780M iGPU</text>
+  <text x="90" y="284" font-size="13" fill="#a5b4cf">Ryzen 7 8745HS, 60 GB RAM</text>
+  <text x="90" y="304" font-size="13" fill="#a5b4cf">Qwen Flash-Next Q2_0, 32K ctx</text>
+  <rect x="90" y="324" width="180" height="44" rx="8" fill="#0f2a22" stroke="#10b981" stroke-width="1"/>
+  <text x="180" y="353" font-size="19" font-weight="700" fill="#34d399" text-anchor="middle">13-14 tok/s</text>
+  <text x="90" y="396" font-size="13" fill="#a5b4cf">Zero GPU resets across the run.</text>
+  <text x="90" y="416" font-size="13" fill="#a5b4cf">Painful for chat, fine for overnight</text>
+  <text x="90" y="436" font-size="13" fill="#a5b4cf">batch jobs. But it runs — on a</text>
+  <text x="90" y="456" font-size="13" fill="#a5b4cf">laptop chip, no graphics card at all.</text>
+  <text x="90" y="500" font-size="12.5" fill="#64748b">The message: the floor is nearly any</text>
+  <text x="90" y="520" font-size="12.5" fill="#64748b">modern PC with enough RAM.</text>
+
+  <!-- Card 2: 16GB sweet spot -->
+  <rect x="430" y="150" width="340" height="400" rx="16" fill="#1e1e2e" stroke="#a78bfa" stroke-width="1"/>
+  <text x="460" y="184" font-size="13" font-weight="700" fill="#c4b5fd">THE SWEET SPOT</text>
+  <text x="460" y="214" font-size="17" font-weight="700" fill="#f1f5f9">16 GB card + 64-96 GB RAM</text>
+  <line x1="460" y1="234" x2="740" y2="234" stroke="#334155" stroke-width="1"/>
+  <text x="460" y="262" font-size="14" font-weight="700" fill="#c4b5fd">RX 9070 XT 16 GB</text>
+  <text x="460" y="284" font-size="13" fill="#a5b4cf">Ryzen 7 9700X, 96 GB RAM, Linux ROCm</text>
+  <text x="460" y="304" font-size="13" fill="#a5b4cf">Flash-Next IQ3_XXS, 128K ctx</text>
+  <rect x="460" y="324" width="180" height="44" rx="8" fill="#231d43" stroke="#7c3aed" stroke-width="1"/>
+  <text x="550" y="353" font-size="19" font-weight="700" fill="#a78bfa" text-anchor="middle">142-146 tok/s</text>
+  <text x="460" y="396" font-size="13" fill="#a5b4cf">21 of 21 requests served; prefill</text>
+  <text x="460" y="416" font-size="13" fill="#a5b4cf">about 2,300 tok/s at 30K prompts.</text>
+  <text x="460" y="436" font-size="13" fill="#a5b4cf">On a 65 W eco CPU. Faster than</text>
+  <text x="460" y="456" font-size="13" fill="#a5b4cf">reading this paragraph aloud.</text>
+  <text x="460" y="500" font-size="12.5" fill="#64748b">RX 9070 16 GB + 64 GB RAM variant:</text>
+  <text x="460" y="520" font-size="12.5" fill="#64748b">about 58 tok/s at 131K context, 6/6 needles.</text>
+
+  <!-- Card 3: 24GB -->
+  <rect x="800" y="150" width="340" height="400" rx="16" fill="#1e1e2e" stroke="#38bdf8" stroke-width="1"/>
+  <text x="830" y="184" font-size="13" font-weight="700" fill="#7dd3fc">THE COMFORT ZONE</text>
+  <text x="830" y="214" font-size="17" font-weight="700" fill="#f1f5f9">24 GB card + 93 GB RAM</text>
+  <line x1="830" y1="234" x2="1110" y2="234" stroke="#334155" stroke-width="1"/>
+  <text x="830" y="262" font-size="14" font-weight="700" fill="#7dd3fc">RTX 3090</text>
+  <text x="830" y="284" font-size="13" fill="#a5b4cf">Ryzen 7 7700X, Qwen4-35B-A3B Q4_K_M</text>
+  <text x="830" y="304" font-size="13" fill="#a5b4cf">262K ctx, MTP drafter on</text>
+  <rect x="830" y="324" width="200" height="44" rx="8" fill="#0d2437" stroke="#0ea5e9" stroke-width="1"/>
+  <text x="930" y="353" font-size="19" font-weight="700" fill="#38bdf8" text-anchor="middle">143.7 tok/s</text>
+  <text x="830" y="396" font-size="13" fill="#a5b4cf">First token in 0.23 s. Prefill 4,078</text>
+  <text x="830" y="416" font-size="13" fill="#a5b4cf">tok/s at 4K prompts; 70.7% agent</text>
+  <text x="830" y="436" font-size="13" fill="#a5b4cf">cache hit rate across a session.</text>
+  <text x="830" y="456" font-size="13" fill="#a5b4cf">A 2020 GPU out-serving cloud tier.</text>
+  <text x="830" y="500" font-size="12.5" fill="#64748b">Same rig class as 2x TITAN RTX:</text>
+  <text x="830" y="520" font-size="12.5" fill="#64748b">71-77 tok/s, needles 6/6 at 128K.</text>
+
+  <!-- Bottom band: old hardware -->
+  <rect x="60" y="590" width="1080" height="130" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="86" y="622" font-size="14.5" font-weight="700" fill="#fbbf24">The graveyard tier works too</text>
+  <text x="86" y="648" font-size="13" fill="#a5b4cf">2x Tesla P40 (2016 Pascal, 24 GB): 35 tok/s with 131K context. Old Intel Arc, Radeon VII, Quadro RTX 4000s, even an Arc iGPU</text>
+  <text x="86" y="668" font-size="13" fill="#a5b4cf">on a LattePanda board at 262K context — all have published runs. The engine compiles for CUDA, HIP, SYCL and Apple Metal.</text>
+  <text x="86" y="694" font-size="13" fill="#a5b4cf">Speculative decoding acceptance measured 33-51% across rigs; draft-model companions ship per model, on by default.</text>
+</svg>

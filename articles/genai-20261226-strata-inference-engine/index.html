@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strata Hit 70,000 GitHub Stars in 90 Days by Breaking the VRAM Wall</title>
+    <meta name="description" content="A solo developer in Slovenia shipped a local inference engine in late September. It now has 69,663 stars and 16.4 million downloads. The trick: split a 125B-parameter MoE model across your GPU, your RAM and your SSD — and let your CPU work alongside your graphics card.">
+    <meta property="og:title" content="Strata Hit 70,000 GitHub Stars in 90 Days by Breaking the VRAM Wall">
+    <meta property="og:type" content="article">
+    <meta property="article:published_time" content="2026-12-26">
+    <meta property="og:description" content="How the Strata inference engine runs Qwen3.8-Flash-Next — 125B parameters, 6B active per token — on a 12 GB graphics card and 64 GB of RAM, and what the community benchmarks actually show.">
+    <meta property="og:image" content="https://vinoth12940.github.io/blog/articles/genai-20261226-strata-inference-engine/images/hero-vram-wall.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, sans-serif; background: #0a0a0a; color: #e5e5e5; line-height: 1.75; }
+        main { max-width: 780px; margin: 0 auto; padding: 2rem 1.5rem; }
+        h1 { font-size: 2.25rem; font-weight: 700; line-height: 1.2; color: #fff; margin-bottom: 1rem; }
+        .meta { color: #888; font-size: 0.9rem; margin-bottom: 2rem; }
+        h2 { font-size: 1.5rem; font-weight: 600; color: #fff; margin-top: 2.5rem; margin-bottom: 1rem; }
+        h3 { font-size: 1.15rem; font-weight: 600; color: #d4d4d4; margin-top: 1.75rem; margin-bottom: 0.75rem; }
+        p { margin-bottom: 1.25rem; color: #c9c9c9; }
+        a { color: #60a5fa; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        blockquote { border-left: 3px solid #a78bfa; padding: 1rem 1.25rem; margin: 1.5rem 0; background: #0f1729; border-radius: 0 8px 8px 0; color: #b8b8b8; font-style: italic; }
+        ul { margin: 0 0 1.25rem 1.5rem; color: #c9c9c9; }
+        li { margin-bottom: 0.5rem; }
+        img { width: 100%; border-radius: 12px; margin: 1.5rem 0 0.5rem; border: 1px solid #1f2937; }
+        .figcap { font-size: 0.85rem; color: #737373; text-align: center; margin-bottom: 1.75rem; font-style: italic; }
+        .stat-list { list-style: none; margin-left: 0; background: #111418; border: 1px solid #1f2937; border-radius: 12px; padding: 1.25rem 1.5rem; }
+        .stat-list li { padding: 0.4rem 0; border-bottom: 1px solid #1a1f26; }
+        .stat-list li:last-child { border-bottom: none; }
+        hr { border: none; border-top: 1px solid #262626; margin: 2.5rem 0; }
+        strong { color: #f1f5f9; }
+    </style>
+</head>
+<body>
+<main>
+    <h1>Strata Hit 70,000 GitHub Stars in 90 Days by Breaking the VRAM Wall</h1>
+    <p class="meta">December 26, 2026 · AI / Local LLM / Self-Hosting · 10 min read</p>
+
+    <p>On September 24, a solo developer in Slovenia pushed the first release of an open-source inference engine called <strong>Strata</strong>. As of this morning the repository shows <strong>69,663 stars</strong>, <strong>16.4 million installer downloads</strong>, and <strong>98 releases</strong> — the last two of which shipped <em>on Christmas Day</em>. When trade press noticed the project on December 23 it had about 51,600 stars. Three days later it had passed 69,000. That is an average of roughly <strong>750 stars per day for three straight months</strong>, and it has not slowed down.</p>
+
+    <p>The pitch that earned that attention is one sentence long: run a <strong>125-billion-parameter model on a 12 GB graphics card and 64 GB of ordinary RAM</strong>, at speeds you would actually type against. For two years the local-AI answer to "can I run the big models?" has been no — big models meant data-center memory. Strata's entire reason to exist is that this stopped being true, and almost nobody noticed.</p>
+
+    <ul class="stat-list">
+        <li><strong>69,663</strong> — GitHub stars 93 days after first release, roughly 750 per day</li>
+        <li><strong>16,438,491</strong> — installer downloads across 98 releases; 342,167 for the latest build alone</li>
+        <li><strong>125B / 6B</strong> — total versus active parameters per token in Qwen3.8-Flash-Next, the flagship model it targets</li>
+        <li><strong>24,576 → 10</strong> — experts in that model versus the number each token actually activates</li>
+        <li><strong>143.7 tok/s</strong> — decode speed measured on an RTX 3090 + 93 GB RAM community rig, first token in 0.23 s</li>
+        <li><strong>MIT</strong> — engine license, built with parts of llama.cpp and ggml; the model weights carry their own license</li>
+    </ul>
+
+    <h2>The wall, and why it quietly moved</h2>
+
+    <p>Here is the constraint that defined local AI until recently: a <em>dense</em> model uses every parameter for every token. If you want a 70B dense model to run at conversational speed, all of its weights must sit in fast memory — roughly 40 GB of VRAM at 4-bit quantization. Below that, it swaps, it crawls, or it refuses to start. That equation is why "local" meant 7B to 13B models for most people, while anything bigger lived in a data center.</p>
+
+    <p>Mixture-of-Experts models broke that equation, and <strong>Qwen3.8-Flash-Next</strong> — released in August as an experimental preview of the architecture that will underpin Qwen4 — pushed the break about as far as it goes. The published model card reads: <strong>125B parameters with 6B activated per token</strong>, plus a <strong>51B-parameter n-gram embedding table</strong> and a 4B multi-token-prediction draft layer. Each token wakes <strong>10 of 24,576 experts</strong>. Only about 4.8% of the model does work at any given moment.</p>
+
+    <img src="https://vinoth12940.github.io/blog/articles/genai-20261226-strata-inference-engine/images/moe-sparse-activation.png" alt="Side-by-side comparison. Left panel, dense 70B model: a grid of fully lit red bricks representing every parameter participating in every token, with the note that memory required equals total parameters, roughly 40 or more gigabytes of VRAM at 4-bit. Right panel, sparse MoE 125B: a mostly dark grid of expert bricks with only ten amber bricks lit per token, noting that memory required equals active parameters plus your expert cache. A bottom band explains that 51 billion parameters of Flash-Next are an n-gram embedding table of 20 million bigram and trigram rows designed to be read from disk.">
+    <p class="figcap">Sparse activation turns the memory question from "how big is the model?" into "how much do I cache?"</p>
+
+    <p>Qwen went one step further and made part of the model <em>for</em> the disk. That 51B n-gram table is 20 million bigram and trigram rows at layer 2, and the model card describes it explicitly as a parameter-scaling axis that is "more amenable to offloading than Mixture-of-Experts" — efficient for "memory-constrained accelerators." In plain terms: Qwen shipped a frontier-scale model with a component designed to live on a drive. What was missing was an engine that treated your whole PC — GPU, RAM, and SSD together — as the memory system. That engine is Strata.</p>
+
+    <blockquote>For two years the question was "is my GPU big enough?" Strata's bet is that the question is now "is my RAM big enough?" — and RAM is the cheap part of your PC.</blockquote>
+
+    <h2>How Strata actually works</h2>
+
+    <img src="https://vinoth12940.github.io/blog/articles/genai-20261226-strata-inference-engine/images/hero-vram-wall.png" alt="Three-tier memory diagram. Left card lists the model on paper: 125 billion total parameters, 6 billion active per token, a 51 billion parameter n-gram embedding table, a 4 billion parameter MTP draft layer, 24,576 experts with 10 firing per token, across 48 layers. Right side stacks three tiers. GPU VRAM, 12 to 24 GB: attention and DeltaNet mixers, routers, shared experts, output head, MTP draft layer, the most-read part of the KV cache, and a hot-expert cache of about 700 experts per extra GB that adapts as the chat evolves. System RAM, 64 to 128 GB: all 24,576 experts pinned, with the CPU computing cold experts in place at the same time as the GPU. NVMe SSD: the 28.8 GB n-gram lookup table, a few small rows read per token. A bottom band reads: the ceiling stops being VRAM capacity and becomes RAM size.">
+    <p class="figcap">One model, three tiers. The engine's whole job is deciding what lives where — and re-deciding it while you type.</p>
+
+    <p>The engine documentation explains it with a kitchen metaphor: the things you use constantly stay on the counter, the rest waits in the pantry. Technically, it splits like this:</p>
+
+    <ul>
+        <li><strong>GPU VRAM (12–24 GB)</strong> holds everything needed for <em>every</em> token: attention and DeltaNet mixers, routers, shared experts, the output head, the draft layer, and the most-read part of the KV cache. Every remaining megabyte becomes a <strong>hot-expert cache</strong> — about 700 additional experts per gigabyte — which re-learns which experts your conversation actually uses as you chat.</li>
+        <li><strong>System RAM (64–128 GB)</strong> holds all 24,576 experts, pinned. When a token needs an expert the GPU has not cached, <strong>your CPU computes it right there in RAM, at the same instant the GPU works on the cached ones</strong> — AVX-512 and AVX2 kernels for the main path, ggml kernels for the i-quants. The weights never move; the compute goes to them.</li>
+        <li><strong>NVMe SSD</strong> holds the 28.8 GB n-gram table, read a few small rows per token through the OS page cache. A designed-for-disk component being used exactly as designed.</li>
+    </ul>
+
+    <p>The practical consequence flips the buying advice a generation of local-AI guides gave you. The engine docs state it plainly: <em>more VRAM matters more than a faster GPU</em> — every expert on the card is one your CPU never touches — but RAM size is what sets the ceiling on which models you can run at all.</p>
+
+    <h3>One token, two processors</h3>
+
+    <img src="https://vinoth12940.github.io/blog/articles/genai-20261226-strata-inference-engine/images/token-pipeline.png" alt="Per-token pipeline. Step one: the router picks 10 of 24,576 experts for the token. Step 2A on the GPU: attention and DeltaNet, routers, shared experts, the hot-expert cache, KV cache and output head compute the cached experts immediately. Step 2B, at the same instant on the CPU: any picked expert not in VRAM is computed in place on pinned RAM with AVX-512 or AVX2 kernels, overlapping the GPU work instead of staging a copy first. Step three: a few rows of the SSD n-gram table feed layer two. Step four: the token is written and the expert cache updates, learning the conversation. A dashed loop notes a measured 70.7 percent cache hit rate on an agent session. A side note: each extra GB of VRAM holds about 700 more experts.">
+    <p class="figcap">The trick is overlap, not staging: the CPU never waits for a PCIe copy, and the GPU never waits for the CPU.</p>
+
+    <p>Long-context work has its own path. Documents are read in chunks of up to 8,192 tokens while the next layer's experts stream over PCIe during the current layer's attention — community measurements show ingestion above <strong>1,000 tokens per second</strong> even on mid-range rigs, which matters more than decode speed if your actual workload is "summarize this 200-page PDF." After the first message, the conversation is kept and only the new tokens are processed, so follow-ups start in seconds.</p>
+
+    <h3>Guess, then check</h3>
+
+    <img src="https://vinoth12940.github.io/blog/articles/genai-20261226-strata-inference-engine/images/guess-and-check.png" alt="Speculative decoding flow. Draft stage: the 4 billion parameter MTP layer guesses the next three tokens in one cheap pass. Verify stage: one pass over all 48 layers checks all three guesses simultaneously. Keep stage: 2.4 to 3.2 tokens land per verification pass on average, with measured draft acceptance of 33 to 51 percent, and output that is bit-for-bit the same. A band notes the documented 1.6 to 1.8x speedup is a vendor figure. A second trick, prompt lookup, drafts up to 5 tokens from earlier context and speeds code edits by 6 to 11 percent.">
+    <p class="figcap">The drafter proposes; the 125B model disposes. Speed comes from parallelism, not from a smaller brain.</p>
+
+    <p>Strata also ships the speculative-decoding stack — and this is where the "draft models" in the release notes come from. The model's own 4B MTP layer drafts up to three tokens; a single verification pass over all 48 layers checks them at once; on average <strong>2.4 to 3.2 tokens land per pass</strong>. A second trick, prompt lookup, drafts up to five tokens straight from the earlier context when the reply repeats it — worth 6–11% on code edits, nothing on other text. Because the big model confirms every token, the output is unchanged: same quality, fewer passes.</p>
+
+    <blockquote>The design philosophy in one line: never make the user's output worse to make it faster. The draft layer only guesses — the 125B model decides every word.</blockquote>
+
+    <h2>The numbers on real hardware</h2>
+
+    <p>Vendor benchmarks are cheap. What makes Strata interesting is the <strong>community benchmark culture</strong> in the repository: a documented protocol, a runner that emits per-request JSON, and dozens of published reports with full hardware listings — including the failures. One report notes a cold start measuring 201 tokens per second against 682 warm and concludes the bottleneck is the SATA SSD, not the engine. Another documents a crash on a long prompt and links the issue number. That is the right culture, and it is rare.</p>
+
+    <img src="https://vinoth12940.github.io/blog/articles/genai-20261226-strata-inference-engine/images/hardware-tiers.png" alt="Three hardware cards with measured community results. The floor: Radeon 780M integrated graphics on a Ryzen 7 8745HS with 60 GB of RAM runs Flash-Next at 13 to 14 tokens per second with zero GPU resets. The sweet spot: RX 9070 XT 16 GB with 96 GB of RAM decodes at 142 to 146 tokens per second at 128K context, 21 of 21 requests served, on a 65 watt CPU. The comfort zone: RTX 3090 24 GB with 93 GB of RAM reaches 143.7 tokens per second with a first token in 0.23 seconds, prefill over 4,000 tokens per second, and a 70.7 percent agent cache hit rate. A bottom band notes 2x Tesla P40 at 35 tokens per second, 2x TITAN RTX at 71 to 77, MTP acceptance of 33 to 51 percent, and support for CUDA, HIP, SYCL and Apple Metal.">
+    <p class="figcap">Three real rigs. The spread runs from "runs at all" on integrated graphics to faster-than-reading-aloud on a 2020 GPU.</p>
+
+    <ul>
+        <li><strong>RTX 3060 12 GB + 64 GB RAM</strong> — the mass-market card — ran the full Flash-Next quantization ladder from Q2_0 to IQ3_S across prompt sweeps from 128 to 128K tokens, on the official Windows release.</li>
+        <li><strong>RX 9070 XT 16 GB + 96 GB RAM</strong> (Linux, ROCm): <strong>142–146 tok/s decode</strong> at 128K context, ~2,300 tok/s prefill, 21 of 21 requests served — on a Ryzen CPU running at 65 W.</li>
+        <li><strong>RTX 3090 24 GB + 93 GB RAM</strong>: 143.65 tok/s decode, first token in 0.23 s, and a measured <strong>70.7% expert-cache hit rate</strong> across an agent-style session — the cache genuinely learns your workload.</li>
+        <li><strong>Old iron works</strong>: dual TITAN RTX at 71–77 tok/s with perfect needle recall at 128K; dual Tesla P40 (2016 Pascal) at 35 tok/s; a Radeon 780M <em>iGPU</em> at 13–14 tok/s; even a LattePanda single-board machine with Arc integrated graphics serving 262K context.</li>
+        <li><strong>Apple Silicon and Strix Halo</strong> are first-class targets — a Ryzen AI Max+ 395 laptop with 128 GB unified memory measured 42–59 tok/s with 15-of-15 needle recall.</li>
+    </ul>
+
+    <p>Model breadth matters too. The catalog covers nine-plus models as pre-sized packs — DeepSeek-V4.1-Flash, Mistral 5 NemoChonk Nano, Ling 3.2 Air, Tencent Hy4-Flash, Thinking Machines' Inkling 2 Mini, the Qwen family — with quantizations from ISTA-DASLab, Unsloth, and Meta. The pack naming is the quietly brilliant part: <strong>SQ-64, SQ-96, SQ-128</strong> tell you the RAM the pack is built for. You do not pick a quant level and hope; you pick your RAM amount and get a pack that fits it.</p>
+
+    <h2>How it compares to what you already run</h2>
+
+    <p>Strata is not a llama.cpp rival in the petty sense — it is <em>built with</em> parts of llama.cpp and ggml (both MIT), and credits ideas from earlier MoE-offload projects. The honest comparison:</p>
+
+    <ul>
+        <li><strong>llama.cpp</strong> remains the reference engine and can offload MoE experts to CPU too — the <strong>--n-cpu-moe</strong> flag (verified in the current arg parser, with a draft-model variant alongside it) does manually what Strata automates. You choose how many expert layers stay on CPU; you tune, you measure, you re-tune.</li>
+        <li><strong>Ollama</strong> optimizes for never thinking about any of this, at the cost of knobs. If your models fit comfortably, it is still the right tool.</li>
+        <li><strong>LM Studio</strong> covers the polished-GUI niche well but is closed source.</li>
+        <li><strong>Strata</strong> automates the expert-placement problem — adaptive caching that re-learns per conversation, CPU computing cold experts in parallel, drafting built in, desktop app and CLI on top, and an <strong>OpenAI- and Anthropic-compatible API server</strong> so your existing tooling just works.</li>
+    </ul>
+
+    <p>That last point is the one I care about most. The README's supported-tools list reads like my stack: <strong>Claude Code, Codex CLI, OpenCode, Hermes Agent, OpenClaw</strong> — anything that speaks the OpenAI or Anthropic API can point at a local Strata server with "strata connect" printing the exact setup. Your agent harness does not change. The model behind it gets 20 times bigger.</p>
+
+    <blockquote>Strata is not trying to be the best engine for every model. It is a bet that sparse MoE plus commodity RAM is the local-AI mainstream — and it is engineered entirely around winning that specific bet.</blockquote>
+
+    <h2>The honest catches</h2>
+
+    <p>Three months of near-vertical growth deserves skepticism, so here is the other side of the ledger:</p>
+
+    <ul>
+        <li><strong>The drafting speedup is a vendor number.</strong> The 1.6–1.8x end-to-end figure comes from the project's own documentation. The mechanism is standard speculative decoding and the acceptance rates (33–51%) come from community measurements, but treat the headline multiplier as a claim until you bench your own rig — the repo gives you the runner to do exactly that.</li>
+        <li><strong>The benchmark protocol is marked "draft"</strong> by the project itself, pending a pilot on two hardware kinds. Numbers published before it existed "are not standard results," per the repo's own labels. The culture is honest; the methodology is still forming.</li>
+        <li><strong>Mainstream press coverage is thin</strong> relative to the star count. Growth this fast with this little coverage means word-of-mouth from practitioner communities — great signal, but it also means fewer independent deep-dives vetting the claims.</li>
+        <li><strong>RAM is the real invoice.</strong> 64 GB is the practical floor and 96–128 GB is the comfort zone. If your machine has 16 GB, no engine can fix that, and Strata's low-RAM mode trades capability, not magic. People whose machines cannot take a RAM upgrade are simply not the audience yet.</li>
+        <li><strong>Solo-developer risk.</strong> Of the top hundred contributors, the maintainer has 11,297 commits; nobody else has 200. One person is shipping nearly-daily releases across CUDA, HIP, SYCL and Metal. Impressive — and a bus factor of one.</li>
+        <li><strong>Licensing is layered.</strong> The engine is MIT; the weights are not. Flash-Next ships under the Qwen community license, and each catalog model carries its own terms. "Open source" applies to the code you run, not always to what it loads.</li>
+    </ul>
+
+    <h2>Should you actually run it?</h2>
+
+    <p>A decision rule from the benchmark data, no hype:</p>
+
+    <ul>
+        <li><strong>12 GB+ GPU and 64 GB+ RAM:</strong> yes, this is the target user. Start with a Flash-Next IQ3 pack for your RAM size and compare against your current setup with the built-in benchmark runner before believing any number, including mine.</li>
+        <li><strong>Running an agent stack:</strong> the Anthropic-compatible endpoint means you can point Claude Code or your own harness at a local 125B in an afternoon. If your workloads are privacy-sensitive — medical, legal, financial — local weights at this capability level are a genuine option for the first time on commodity hardware.</li>
+        <li><strong>16 GB-RAM laptop or mini PC:</strong> honestly, no. Run your 7–9B dense models on llama.cpp or Ollama and watch this space. Strata does not make RAM cheap; it makes RAM <em>sufficient</em>.</li>
+    </ul>
+
+    <p>My own rigs sit on both sides of that line. The MacBook Pro with 48 GB of unified memory looks viable for the compact packs — the Strix Halo results suggest unified-memory machines are a sweet spot — and it is on my bench list for January. The Linux mini PC that runs my home lab has 16 GB of RAM, and it stays exactly where it is. Knowing which of your machines is which is the whole exercise.</p>
+
+    <hr>
+
+    <p>The last time local AI moved this fast was the llama.cpp moment, and that wave came from one person shipping an unfinished thing that worked. This looks like that, aimed at a specific wall everyone else had stopped attacking. Three months in, the numbers — stars, downloads, and community benchmarks with their JSON attached — all point the same direction. The VRAM wall did not get taller. It got <em>irrelevant</em>, for anyone willing to spend on RAM instead of silicon.</p>
+
+    <h3>Primary sources</h3>
+
+    <ul>
+        <li><a href="https://github.com/Niko1221/Strata">Strata repository</a> — stars, releases and download counts pulled from the GitHub API, December 26, 2026</li>
+        <li><a href="https://github.com/Niko1221/Strata/blob/main/docs/HOW_IT_WORKS.md">How Strata works</a> — engine architecture documentation</li>
+        <li><a href="https://github.com/Niko1221/Strata/blob/main/docs/COMMUNITY_BENCHMARKS.md">Community benchmarks</a> — all hardware figures cited above, with per-request JSON</li>
+        <li><a href="https://huggingface.co/Qwen/Qwen3.8-Flash-Next">Qwen3.8-Flash-Next model card</a> — 125B/6B active, 51B n-gram embedding, 4B MTP, architecture details</li>
+        <li><a href="https://github.com/ggml-org/llama.cpp">llama.cpp</a> — the --n-cpu-moe expert-offload flag in the current arg parser</li>
+    </ul>
+</main>
+</body>
+</html>

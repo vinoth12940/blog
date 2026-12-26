@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="880" viewBox="0 0 1200 880" font-family="Inter, 'DejaVu Sans', 'Segoe UI', sans-serif">
+  <rect x="0" y="0" width="1200" height="880" fill="#0f172a"/>
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#38bdf8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <text x="60" y="56" font-size="26" font-weight="700" fill="#f1f5f9">One 125B model, three memory tiers</text>
+  <text x="60" y="86" font-size="15" fill="#94a3b8">Strata splits Qwen3.8-Flash-Next across your whole PC instead of refusing to load past your VRAM.</text>
+  <text x="60" y="108" font-size="14" fill="#64748b">Sources: Strata docs (How it works) and the Qwen3.8-Flash-Next model card on Hugging Face, Dec 2026</text>
+
+  <!-- Left: the model card -->
+  <rect x="60" y="150" width="320" height="380" rx="16" fill="#1e1e2e" stroke="#475569" stroke-width="1"/>
+  <text x="220" y="186" font-size="17" font-weight="700" fill="#f1f5f9" text-anchor="middle">The model, on paper</text>
+  <text x="220" y="208" font-size="13" fill="#94a3b8" text-anchor="middle">Qwen3.8-Flash-Next (Aug 2026)</text>
+
+  <line x1="84" y1="228" x2="356" y2="228" stroke="#334155" stroke-width="1"/>
+
+  <text x="84" y="256" font-size="14.5" font-weight="700" fill="#c4b5fd">125B</text>
+  <text x="180" y="256" font-size="13" fill="#a5b4cf">total parameters</text>
+
+  <text x="84" y="288" font-size="14.5" font-weight="700" fill="#c4b5fd">6B</text>
+  <text x="180" y="288" font-size="13" fill="#a5b4cf">active per token (4.8%)</text>
+
+  <text x="84" y="320" font-size="14.5" font-weight="700" fill="#fbbf24">51B</text>
+  <text x="180" y="320" font-size="13" fill="#a5b4cf">n-gram embedding table</text>
+
+  <text x="84" y="352" font-size="14.5" font-weight="700" fill="#fbbf24">4B</text>
+  <text x="180" y="352" font-size="13" fill="#a5b4cf">MTP draft layer</text>
+
+  <text x="84" y="384" font-size="14.5" font-weight="700" fill="#7dd3fc">24,576</text>
+  <text x="180" y="384" font-size="13" fill="#a5b4cf">experts, 10 fire per token</text>
+
+  <text x="84" y="416" font-size="14.5" font-weight="700" fill="#7dd3fc">48</text>
+  <text x="180" y="416" font-size="13" fill="#a5b4cf">layers, 12 repeat groups</text>
+
+  <text x="84" y="452" font-size="12.5" fill="#64748b">Weights live on Hugging Face as GGUF</text>
+  <text x="84" y="470" font-size="12.5" fill="#64748b">packs; Strata never ships the weights.</text>
+
+  <!-- Right: three tier cards -->
+  <!-- GPU tier -->
+  <rect x="470" y="150" width="670" height="180" rx="14" fill="#1e1e2e" stroke="#a78bfa" stroke-width="1"/>
+  <rect x="470" y="150" width="10" height="180" rx="5" fill="#7c3aed"/>
+  <text x="506" y="182" font-size="16" font-weight="700" fill="#c4b5fd">GPU VRAM — 12 to 24 GB</text>
+  <text x="506" y="206" font-size="13" fill="#a5b4cf">Attention and DeltaNet mixers, routers, shared experts,</text>
+  <text x="506" y="226" font-size="13" fill="#a5b4cf">output head, MTP draft layer, KV cache (most-read part).</text>
+  <text x="506" y="250" font-size="13" fill="#a5b4cf">The rest of VRAM is a hot-expert cache: about 700 more</text>
+  <text x="506" y="270" font-size="13" fill="#a5b4cf">experts per extra GB, re-learned as your chat evolves.</text>
+  <text x="506" y="302" font-size="12.5" font-weight="700" fill="#fbbf24">The part needed for every single token</text>
+
+  <!-- RAM tier -->
+  <rect x="470" y="360" width="670" height="180" rx="14" fill="#1e1e2e" stroke="#38bdf8" stroke-width="1"/>
+  <rect x="470" y="360" width="10" height="180" rx="5" fill="#0ea5e9"/>
+  <text x="506" y="392" font-size="16" font-weight="700" fill="#7dd3fc">System RAM — 64 to 128 GB</text>
+  <text x="506" y="416" font-size="13" fill="#a5b4cf">All 24,576 experts, pinned. When a token needs an expert</text>
+  <text x="506" y="436" font-size="13" fill="#a5b4cf">the GPU has not cached, your CPU computes it right here,</text>
+  <text x="506" y="456" font-size="13" fill="#a5b4cf">at the same time as the GPU works on the cached ones.</text>
+  <text x="506" y="480" font-size="13" fill="#a5b4cf">AVX-512 and AVX2 kernels; i-quants stay on ggml kernels.</text>
+  <text x="506" y="512" font-size="12.5" font-weight="700" fill="#fbbf24">The tier that actually sets your budget</text>
+
+  <!-- SSD tier -->
+  <rect x="470" y="570" width="670" height="180" rx="14" fill="#1e1e2e" stroke="#34d399" stroke-width="1"/>
+  <rect x="470" y="570" width="10" height="180" rx="5" fill="#10b981"/>
+  <text x="506" y="602" font-size="16" font-weight="700" fill="#6ee7b7">NVMe SSD — cheap and slow, used sparingly</text>
+  <text x="506" y="626" font-size="13" fill="#a5b4cf">The 51B n-gram table as a 28.8 GB lookup structure.</text>
+  <text x="506" y="646" font-size="13" fill="#a5b4cf">The model reads a few small rows per token through the</text>
+  <text x="506" y="666" font-size="13" fill="#a5b4cf">OS page cache — a designed-for-disk part of the model,</text>
+  <text x="506" y="686" font-size="13" fill="#a5b4cf">not a desperate spill.</text>
+  <text x="506" y="722" font-size="12.5" font-weight="700" fill="#fbbf24">Qwen put this on disk on purpose (20M n-gram rows)</text>
+
+  <!-- Arrows between tiers -->
+  <line x1="805" y1="330" x2="805" y2="352" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="1150" y="347" font-size="12" fill="#94a3b8" text-anchor="end">PCIe stream on miss</text>
+  <line x1="805" y1="540" x2="805" y2="562" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="1150" y="557" font-size="12" fill="#94a3b8" text-anchor="end">paged reads, few rows</text>
+
+  <!-- Arrows from model card to tiers -->
+  <line x1="380" y1="240" x2="462" y2="240" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrow-violet)"/>
+  <line x1="380" y1="450" x2="462" y2="450" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrow-sky)"/>
+  <line x1="380" y1="660" x2="462" y2="660" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrow-green)"/>
+
+  <!-- Bottom takeaway -->
+  <rect x="60" y="790" width="1080" height="56" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1"/>
+  <text x="600" y="825" font-size="15" font-weight="700" fill="#f1f5f9" text-anchor="middle">The ceiling stops being VRAM capacity and becomes RAM size — and RAM costs a fraction of a GPU upgrade.</text>
+</svg>
