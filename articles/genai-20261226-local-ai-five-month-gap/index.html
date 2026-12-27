@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local AI Just Closed the Gap to 5 Months: What Actually Works on a MacBook and iPhone Today</title>
+    <meta name="description" content="Epoch AI puts laptop-sized open models 5 to 7 months behind the frontier on agentic coding, and 11.2 months behind overall. What Muse Glimmer 1.5, Dory2.0, MLX 0.33.0 and Ollama 0.40.26 change on a MacBook and an iPhone.">
+    <meta property="og:title" content="Local AI Just Closed the Gap to 5 Months: What Actually Works on a MacBook and iPhone Today">
+    <meta property="og:type" content="article">
+    <meta property="article:published_time" content="2026-12-26">
+    <meta property="og:description" content="The 5-month gap is real for coding agents. The overall gap is 11.2 months and widening. Here is what fits a MacBook and an iPhone, with the memory numbers.">
+    <meta property="og:image" content="https://vinoth12940.github.io/blog/og-default.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, sans-serif; background: #0a0a0a; color: #e5e5e5; line-height: 1.75; }
+        main { max-width: 780px; margin: 0 auto; padding: 2rem 1.5rem; overflow-wrap: break-word; }
+        h1 { font-size: 2.25rem; font-weight: 700; line-height: 1.2; color: #fff; margin-bottom: 1rem; }
+        .meta { color: #888; font-size: 0.9rem; margin-bottom: 2rem; }
+        h2 { font-size: 1.5rem; font-weight: 600; color: #fff; margin-top: 2.5rem; margin-bottom: 1rem; }
+        h3 { font-size: 1.15rem; font-weight: 600; color: #d4d4d4; margin-top: 1.75rem; margin-bottom: 0.75rem; }
+        p { margin-bottom: 1.25rem; color: #c9c9c9; }
+        a { color: #60a5fa; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        code { font-family: 'JetBrains Mono', monospace; background: #1a1a2e; padding: 0.15rem 0.4rem; border-radius: 4px; font-size: 0.85em; color: #f472b6; }
+        pre { background: #111827; border: 1px solid #1f2937; border-radius: 8px; padding: 1.25rem; overflow-x: auto; margin: 1.5rem 0; max-width: 100%; }
+        pre code { background: none; padding: 0; color: #e5e7eb; font-size: 0.85rem; line-height: 1.6; }
+        blockquote { border-left: 3px solid #a78bfa; padding: 1rem 1.25rem; margin: 1.5rem 0; background: #0f1729; border-radius: 0 8px 8px 0; color: #b8b8b8; font-style: italic; }
+        ul, ol { margin: 0 0 1.25rem 1.5rem; color: #c9c9c9; }
+        li { margin-bottom: 0.5rem; }
+        img { width: 100%; border-radius: 12px; margin: 1.5rem 0 0.5rem; border: 1px solid #1f2937; }
+        .figcap { font-size: 0.85rem; color: #737373; text-align: center; margin-bottom: 1.75rem; font-style: italic; }
+        .stat-list { list-style: none; margin-left: 0; background: #111418; border: 1px solid #1f2937; border-radius: 12px; padding: 1.25rem 1.5rem; }
+        .stat-list li { padding: 0.4rem 0; border-bottom: 1px solid #1a1f26; }
+        .stat-list li:last-child { border-bottom: none; }
+        .table-wrap { width: 100%; max-width: 100%; overflow-x: auto; margin: 1.5rem 0; }
+        table { width: 100%; min-width: 540px; border-collapse: collapse; margin: 0; font-size: 0.95rem; }
+        th, td { border: 1px solid #1f2937; padding: 0.65rem 0.8rem; text-align: left; color: #c9c9c9; vertical-align: top; }
+        th { background: #111418; color: #f1f5f9; font-weight: 600; }
+        hr { border: none; border-top: 1px solid #262626; margin: 2.5rem 0; }
+        strong { color: #f1f5f9; }
+    </style>
+
+  <link rel="canonical" href="https://vinoth12940.github.io/blog/articles/genai-20261226-local-ai-five-month-gap/">
+  <link rel="icon" href="https://vinoth12940.github.io/blog/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="https://vinoth12940.github.io/blog/favicon-32.png">
+  <link rel="apple-touch-icon" href="https://vinoth12940.github.io/blog/apple-touch-icon.png">
+  <meta property="og:url" content="https://vinoth12940.github.io/blog/articles/genai-20261226-local-ai-five-month-gap/">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+<main>
+    <h1>Local AI Just Closed the Gap to 5 Months: What Actually Works on a MacBook and iPhone Today</h1>
+
+    <p class="meta">December 26, 2026 · AI / Local AI / Apple Silicon · 9 min read</p>
+
+    <p><em>Epoch AI puts laptop-sized open models 5 to 7 months behind the frontier on agentic coding. Overall, the gap averages 11.2 months and is getting wider. Here is what that means for a MacBook and an iPhone.</em></p>
+
+    <p>Five releases and reports landed between December 18 and December 23. Meta shipped <a href="https://research.meta.ai/blog/muse-glimmer-1-5">Muse Glimmer 1.5</a>, a 30B open-weight model, on December 18. <a href="https://github.com/ml-explore/mlx/releases/tag/v0.33.0">MLX 0.33.0</a> came out the same day. On December 22, Epoch AI published a <a href="https://epoch.ai/data-insights/laptop-open-models-eci-gap">data insight</a> on how far open models that fit a laptop trail the frontier, and NVIDIA released <a href="https://research.nvidia.com/labs/nemotron/dory2.0/">Dory2.0 4B</a>, a 4B model that reruns its own layers. <a href="https://github.com/ollama/ollama/releases/tag/v0.40.26">Ollama 0.40.26</a> followed on December 23 (CT).</p>
+
+    <p>The "5 months" in the headline comes from Epoch, and it applies to agentic coding and STEM benchmarks. The overall number is larger. I build three on-device apps, so I read these releases for one thing: what fits in the memory of the machines people own, and what it costs in quality.</p>
+
+    <ul class="stat-list">
+        <li><strong>11.2 months</strong>: average lag of open-weight models under 40B behind the frontier on Epoch's Capabilities Index since January 2024</li>
+        <li><strong>16.2 months</strong>: the same lag in December 2026, up from 6.3 months in January 2024</li>
+        <li><strong>5.0 to 6.7 months</strong>: lag on FrontierCode 2.0, Terminal-Bench 4.1 and CritPt v2</li>
+        <li><strong>28.5 months</strong>: lag on SimpleQA Verified, a test of factual recall</li>
+        <li><strong>~22.1 GiB</strong>: Meta's figure for Muse Glimmer 1.5 INT4 weights plus a 1M-token KV cache, before runtime buffers</li>
+    </ul>
+
+    <h2>What Epoch measured</h2>
+
+    <p>The insight is titled "Frontier AI performance arrives in laptop-sized open models approximately 11 months later," by Avery Yen. Epoch defines "laptop-sized" as open-weight models under 40 billion parameters, which it treats as small enough to fit a 48GB MacBook Pro.</p>
+
+    <p>Here is how Epoch measured it. Epoch took its Capabilities Index, or ECI, a composite of benchmark scores, as of the December 21 refit. It fit linear trends through the record-setting models since January 2024, one for all models and one for open-weight models under 40B. For each day, it measured how much later the under-40B trend reaches the level of the frontier trend. The average is 11.2 months, with a 90% confidence interval of 9.8 to 12.2. Dropping GPT-Ada, a limited-access model, moves it to 11.1.</p>
+
+    <p>The average does not show the trend over time. The frontier gained 17.2 ECI points a year, and under-40B open models gained about 13.5. So the lag grew from 6.3 months in January 2024 to 16.2 months in December 2026. The best laptop-sized model today, Muse Glimmer 1.5, scores 156.3 on the ECI. That sits near GPT-5.2 Pro at 157.2, which OpenAI released on December 11, 2025. The current top of the frontier list is GPT-Ada at 177.4.</p>
+
+    <p>The per-benchmark numbers are point-in-time lags as of December 21, 2026:</p>
+
+    <div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Benchmark</th>
+                <th>Best under-40B model</th>
+                <th>Lag</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>FrontierCode 2.0</td>
+                <td>Muse Glimmer 1.5</td>
+                <td>5.0 months, lower bound</td>
+            </tr>
+            <tr>
+                <td>Terminal-Bench 4.1</td>
+                <td>Muse Glimmer 1.5</td>
+                <td>6.4 months</td>
+            </tr>
+            <tr>
+                <td>CritPt v2</td>
+                <td>Qwen4 35B-A3B</td>
+                <td>6.7 months, lower bound</td>
+            </tr>
+            <tr>
+                <td>SimpleQA Verified</td>
+                <td>Qwen4 35B-A3B</td>
+                <td>28.5 months</td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+
+    <p>Epoch marks the FrontierCode 2.0 and CritPt v2 lags as lower bounds, because several frontier models from that period have no published scores.</p>
+
+    <p>The factual recall result matters most for app builders. The best small model on SimpleQA Verified scores 12.9%, just above Claude 3 Opus at 12.6% from February 2024. Across 29 open-weight models, the log of total parameters explains about 73% of the variance in that score. Release date explains about 2%. Small models keep getting better at coding and reasoning. Their store of facts stays tied to their size.</p>
+
+    <p>Epoch also ran one coding-agent task of about an hour on a 48GB M5 Pro MacBook Pro with the OhMyPi agent. Muse Glimmer 1.5, Inkling 2 Mini and Qwen4 35B-A3B each had at least 256,000 tokens of usable context, and all three finished the coding portion within the hour. Generation speed on that single task was 38.3 tok/s for Muse Glimmer 1.5, 71.9 for Inkling 2 Mini and 157.4 for a third-party quantized build of Qwen4 35B-A3B. Epoch says one task does not represent every workload.</p>
+
+    <p>On quantization, Epoch found small losses at 4-bit. Gemma 4 31B IT scored 145.9 at full precision and 145.4 as a 4-bit build. Meta's INT4 Muse Glimmer 1.5 scored 154.7 against 156.3. Epoch calls that 1.6-point gap within the uncertainty, and notes it has only three head-to-head comparisons. It has no data on lower bit widths.</p>
+
+    <h2>Muse Glimmer 1.5: strong at 30B, heavy for most Macs</h2>
+
+    <p>Muse Glimmer 1.5 is a 30B dense multimodal model, about 29.6B parameters including a 1.8B vision encoder. It takes text, images and video. It is Apache 2.0. It keeps the Muse Glimmer 1.0 architecture: 52 decoder layers, where every fourth layer uses full attention and the other three use a 2,048-token sliding window. Only the 13 full-attention layers keep a KV cache for the whole context. Meta's docs list the context as 1,048,576 tokens.</p>
+
+    <p>Meta's own scores, at xhigh reasoning, include 74.1 on DeepSWE v1.1 against 63.0 for Qwen4-35B-A3B, and 34.9 on Terminal-Bench 4.1-AA against 21.2. On AA-Omniscience, a knowledge benchmark, it scores -5.9, behind Qwen4-35B-A3B at 2.0. That lines up with Epoch's finding on factual recall.</p>
+
+    <p>Meta ships two quantized checkpoints, both 4-bit: INT4 for Apple Silicon and NVFP4 for NVIDIA Blackwell. Meta puts weights plus a 1M-token KV cache at about 22.1 GiB for INT4, not counting runtime buffers of about 2.5 to 3.5 GiB. With 4-bit KV-cache quantization, Meta says 32 GB of RAM is enough for a million tokens of context. In Epoch's laptop run, Muse Glimmer 1.5 generated 38.3 tok/s, the slowest of the three models tested. That is the cost of a dense 30B model, where every parameter is read for every token.</p>
+
+    <p>The 2-bit and 3-bit builds that fit smaller machines are not from Meta. They are <a href="https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF">Unsloth's GGUF files</a>. The file sizes on that repository:</p>
+
+    <div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>File</th>
+                <th>Size</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>UD-IQ2_XXS (2-bit)</td>
+                <td>10.74 GB</td>
+            </tr>
+            <tr>
+                <td>UD-Q2_K_XL (2-bit)</td>
+                <td>12.44 GB</td>
+            </tr>
+            <tr>
+                <td>UD-Q3_K_XL (3-bit)</td>
+                <td>14.12 GB</td>
+            </tr>
+            <tr>
+                <td>UD-Q4_K_XL (4-bit)</td>
+                <td>15.69 GB</td>
+            </tr>
+            <tr>
+                <td>BF16</td>
+                <td>55.73 GB</td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+
+    <p>Unsloth estimates 12 to 14 GB of memory for its 2-bit files and 14 to 15 GB for 3-bit, for short chats, and says those estimates are based on Muse Glimmer 1.0. A 16 GB Mac has to share its memory with macOS, so a 3-bit file leaves little room for context. I found no published quality comparison of these 2-bit and 3-bit files against Meta's INT4, and Epoch's quantization check stopped at 4-bit. Treat them as a way to try the model on a small Mac, and test tool calling before you rely on it.</p>
+
+    <h2>Dory2.0 4B: more compute, same memory</h2>
+
+    <p>NVIDIA's full name for the model is Nemotron-Labs Dory2.0 4B. It has 52 layers in three blocks: 14 input layers, a shared recurrent block of 24, and 14 output layers. Each request picks one to four loops. The input and output blocks run once, and the recurrent block runs once per loop, reusing the same weights. A token passes through 52 layers at one loop and 124 at four. The weights are the same size either way.</p>
+
+    <p>The layers are a hybrid: 23 Gated DeltaProduct layers, 6 attention layers and 23 MLP layers. A Gated DeltaProduct layer keeps a fixed-size state, so its memory per token does not grow with context. The context limit is 256K tokens. Dory2.0 also learns how far to move its hidden state after each loop, and it tells the recurrent block which loop it is on and how many loops were requested.</p>
+
+    <p>NVIDIA's scores, measured with its own harness:</p>
+
+    <div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Benchmark</th>
+                <th>1 loop</th>
+                <th>2 loops</th>
+                <th>4 loops</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>AIME25</td>
+                <td>74.8</td>
+                <td>91.4</td>
+                <td>94.6</td>
+            </tr>
+            <tr>
+                <td>SWE-bench Verified</td>
+                <td>47.1</td>
+                <td>61.5</td>
+                <td>65.5</td>
+            </tr>
+            <tr>
+                <td>13-benchmark average</td>
+                <td>43.3</td>
+                <td>55.0</td>
+                <td>58.6</td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+
+    <p>Most of the gain comes from the second loop. NVIDIA recommends two loops as the default. At four loops, the model writes 44% fewer output tokens than at one. The scores are NVIDIA's, and I have not seen an independent evaluation.</p>
+
+    <p>For memory, the official BF16 GGUF file is 8.24 GB, and the NVFP4 weights total about 3.5 GB. Last-loop KV caching keeps the attention cache at its one-loop size at any loop count, at a cost NVIDIA puts at about 1.4 points on average. The catch is software. The model card says llama.cpp support is in <a href="https://github.com/ggml-org/llama.cpp/pull/32766">pull request #32766</a> and vLLM support is in <a href="https://github.com/vllm-project/vllm/pull/69214">pull request #69214</a>. Until those merge, you build NVIDIA's Dory-enabled branch, which has Metal build steps for Apple Silicon. A 4B model at this size fits machines where a 30B model does not, but today it takes a custom build.</p>
+
+    <h2>MLX 0.33.0 and Ollama 0.40.26</h2>
+
+    <p>MLX 0.33.0 was published on December 18. The changes that touch local inference on a Mac are Metal kernel work:</p>
+
+    <ul>
+        <li>An int8 path for affine quantized matmul on the Neural Accelerators, behind <code>MLX_ENABLE_INT8_QMM=1</code>. A later commit in the same release, "Disable MLX_ENABLE_INT8_QMM by default," leaves it off unless you turn it on.</li>
+        <li><code>nvfp4</code> <code>global_scale</code> support in <code>quantized_matmul</code>, which matters for NVFP4 checkpoints.</li>
+        <li>A faster fused <code>gated_delta</code> kernel, plus mask support in the fused <code>gated_delta_update</code>. Gated delta layers show up in hybrid models.</li>
+        <li>Smaller attention tiles for head dimensions above 256, and use of the split attention kernel from 9 rows on chips before M3.</li>
+    </ul>
+
+    <p>The release also drops prebuilt binaries for macOS 14 and Python 3.10. You can still build from source. The release notes give no speed numbers for these changes.</p>
+
+    <p>Ollama 0.40.26 was published at 10:43 PM CT on December 23. It lists more reliable tool calling with Muse Glimmer 1.0 and 1.5. On the MLX runner, the prompt cache is now kept when a client such as Claude Code edits a reply before sending it back, which makes those follow-up responses faster. It also streams long responses faster through the OpenAI-compatible Responses API, and fixes the macOS install script failing to launch Ollama on some systems. Ollama added Muse Glimmer 1.5 in 0.40.25 on December 19. Watch the name in Ollama. The plain <code>muse-glimmer</code> tag is the 1.0 model, and 1.5 is <code>muse-glimmer-1.5</code>.</p>
+
+    <h2>What this means on the machines I build for</h2>
+
+    <p><strong>Intellistead AI on a Mac.</strong> <a href="https://github.com/vinoth12940/intellistead-releases">Intellistead AI</a> (formerly Local Studio) runs MLX models with DFlash and DSpark speculative decoding, MLX models with multi-token prediction on oMLX, and GGUF models on llama.cpp. Version 1.13.0 added a team of seven agents that share one loaded model and run one after another, because two models would not fit in most Macs. On my M4 Pro with 48 GB, Qwen3.8 27B at 4-bit goes from 15.0 tok/s with plain decoding to 41.7 tok/s with DFlash 2, which is 2.78 times faster. Qwen4 35B-A3B on oMLX with multi-token prediction writes code at 87 tok/s. The guide recommends 7B to 12B models on 16 GB, and 32 GB or more for agents, because smaller models make more mistakes. Muse Glimmer 1.5 at 4-bit is a 32 GB or larger machine's model. Dory2.0 would need llama.cpp support in a release before it could join the model library.</p>
+
+    <p><strong>EdgeMind AI on an iPhone or iPad.</strong> EdgeMind AI runs llama.cpp, MLX, LiteRT-LM and Apple Foundation Models. The hard limit is iOS memory. The code notes that foreground apps get killed at around 55 to 60% of physical RAM, and it budgets about 35% of total memory for the model, KV cache and vision tower. That is 1.2 GB on 4 GB devices, 2.2 GB on 6 GB devices, 4.5 GB on 8 GB devices and 7.0 GB on 12 GB and larger devices. The context window is set by device too: 2,048 tokens on 4 GB devices, 4,096 on 6 GB, 8,192 on 8 GB, and 16,384 on 12 GB and larger. The code calls the 40K to 256K context figures in model catalogs "aspirational" on a phone. A 30B model does not fit any of these budgets. Neither does Dory2.0's 8.24 GB BF16 file, though a 4-bit 4B model is in range for the 12 GB tier. On phones, the useful question is which 1B to 4B model fits the tier, and how much context it can hold.</p>
+
+    <p><strong>Udarpairchi on iOS and Android.</strong> Udarpairchi uses Apple's on-device Foundation Model for its meal coach on iOS, and optional Gemma 4 E2B through LiteRT-LM on Android. Apple's guidance for its roughly 3B on-device model is not to rely on it for facts or arithmetic, and Epoch's SimpleQA result shows the same weakness in larger small models. So the model never produces a calorie or nutrient number. It reads which foods and amounts a message or photo mentions. The app looks each food up in a bundled USDA database of 13,594 foods and does the math. A food the database does not know gets "Did you mean" or "Enter it myself," never a guess. On Android, Gemma 4 E2B is a 2.6 GB download, offered on 64-bit phones with about 6 GB of RAM or more. It uses about 2.3 GB of memory while chatting and about 3.2 GB while reading a photo, with a 4,096-token context. Phones below that stay on the built-in Smart Engine.</p>
+
+    <h2>Where that leaves a MacBook and an iPhone</h2>
+
+    <ul>
+        <li><strong>48 GB MacBook Pro:</strong> Muse Glimmer 1.5 at Meta's INT4, Qwen4 35B-A3B and Inkling 2 Mini all run, with room for long contexts. This is the machine Epoch tested.</li>
+        <li><strong>32 GB Mac:</strong> Muse Glimmer 1.5 at 4-bit fits, and Meta says 32 GB holds a million tokens with a 4-bit KV cache.</li>
+        <li><strong>16 GB Mac:</strong> 7B to 12B models are the practical choice. Muse Glimmer 1.5 fits only as a 2-bit or 3-bit Unsloth file with short context. Dory2.0 fits on size, once you build the branch.</li>
+        <li><strong>iPhone and iPad:</strong> models in the 1B to 4B range, with contexts of 2K to 16K tokens depending on the device's memory. Pair them with a database or search when the answer depends on facts.</li>
+    </ul>
+
+    <hr>
+
+    <p><strong>My take:</strong> the 5-month figure is real for coding agents, and that is the part I care about for local work. It does not describe local AI as a whole. The overall lag is 11.2 months on average and 16.2 months now, and factual recall is stuck near early 2024 for models this size. For the apps I build, that sets the design. Use the local model for reasoning, tool calls and writing, and keep facts in a database, a file index or search. Then check the memory budget of the device before picking the model.</p>
+
+    <hr>
+
+    <h3>Sources</h3>
+
+    <ul>
+        <li><a href="https://epoch.ai/data-insights/laptop-open-models-eci-gap">Epoch AI, "Frontier AI performance arrives in laptop-sized open models approximately 11 months later"</a> (Avery Yen, December 22, 2026)</li>
+        <li><a href="https://research.meta.ai/blog/muse-glimmer-1-5">Meta, "Muse Glimmer 1.5: Pushing the Frontier of Local Agentic Models"</a> (December 18, 2026)</li>
+        <li><a href="https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B">Muse Glimmer 1.5 model card</a></li>
+        <li><a href="https://dev.meta.ai/docs/muse-glimmer">Meta Muse Glimmer docs</a></li>
+        <li><a href="https://huggingface.co/unsloth/Muse-Glimmer-1.5-30B-GGUF">Unsloth Muse Glimmer 1.5 GGUF files</a></li>
+        <li><a href="https://research.nvidia.com/labs/nemotron/dory2.0/">NVIDIA, "Dory2.0 4B: A Looped Language Model That Teaches Itself"</a> (December 22, 2026)</li>
+        <li><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-GGUF">Dory2.0 4B GGUF model card</a></li>
+        <li><a href="https://github.com/ml-explore/mlx/releases/tag/v0.33.0">MLX v0.33.0 release</a></li>
+        <li><a href="https://github.com/ollama/ollama/releases/tag/v0.40.26">Ollama v0.40.26 release</a></li>
+        <li>Intellistead AI guide and 1.13.0 release notes, EdgeMind AI source (<code>DeviceTier.swift</code>), and Udarpairchi iOS and Android READMEs.</li>
+    </ul>
+</main>
+</body>
+</html>
